@@ -31,7 +31,7 @@ html {
 
 body {
     font-family: 'Space Grotesk', sans-serif;
-    background-color: #050505;
+    background-color: transparent;
     color: var(--text-main);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -114,7 +114,7 @@ body.tech-mode::after {
 }
 
 body {
-    background-color: var(--bg-app);
+    background-color: transparent;
     color: var(--text-primary);
     font-family: var(--font-primary);
     transition: background-color var(--transition-speed), color var(--transition-speed);

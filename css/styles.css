@@ -121,16 +121,22 @@ body {
 }
 
 .card {
-    background: var(--bg-panel);
-    border-radius: var(--border-radius-lg);
-    border: var(--card-border-width) var(--card-border-style) var(--border-color);
-    box-shadow: var(--shadow-elevation);
-    padding: 20px;
+    background: rgba(10, 12, 28, 0.65);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.07);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+    padding: 1.6rem;
     font-family: var(--font-primary);
-    backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     position: relative;
     overflow: hidden;
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s, border-color 0.35s;
+}
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,242,255,0.22);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,242,255,0.08);
 }
 
 /* Warehouse Card: Beveled Crate feel */
@@ -417,41 +423,50 @@ nav {
 .nav-links {
     display: flex;
     align-items: center;
+    gap: 0.2rem;
 }
 
-.theme-controls {
+.nav-right {
     display: flex;
-    gap: 1rem;
     align-items: center;
-    margin-right: 2rem;
-}
-
-select {
-    background: var(--glass-bg);
-    color: var(--text-main);
-    border: 1px solid var(--glass-border);
-    padding: 0.5rem;
-    border-radius: 5px;
-    cursor: pointer;
-    font-family: inherit;
+    gap: 0.8rem;
+    margin-left: 1.5rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid rgba(255,255,255,0.1);
 }
 
 #mode-toggle {
     background: none;
-    border: none;
+    border: 1px solid rgba(255,255,255,0.15);
     color: var(--text-main);
-    font-size: 1.2rem;
+    font-size: 1rem;
     cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.3s, background 0.3s;
+    padding: 0;
+}
+#mode-toggle:hover {
+    border-color: var(--primary);
+    background: rgba(0,242,255,0.08);
 }
 
 .nav-links a {
     color: var(--text-muted);
     text-decoration: none;
-    margin-left: 2rem;
-    transition: color 0.3s;
-    font-size: 0.9rem;
+    padding: 0.4rem 0.75rem;
+    transition: color 0.25s;
+    font-size: 0.87rem;
+    border-radius: 5px;
 }
-.nav-links a:hover { color: var(--primary); }
+.nav-links a:hover {
+    color: var(--primary);
+    background: rgba(0,242,255,0.06);
+}
 
 /* --- HERO SECTION --- */
 .hero {
@@ -482,24 +497,81 @@ select {
 
 .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
 
+/* --- HERO STATS GRID --- */
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 1.8rem 0;
+    max-width: 520px;
+}
+.stat-card {
+    background: rgba(0, 242, 255, 0.05);
+    border: 1px solid rgba(0, 242, 255, 0.18);
+    border-radius: 10px;
+    padding: 1.1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.stat-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.15);
+}
+.stat-number {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+}
+.stat-unit {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-left: 1px;
+}
+.stat-label {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* --- BUTTONS --- */
 .btn {
-    padding: 1rem 2.5rem;
+    padding: 0.9rem 2.2rem;
     border: 1px solid var(--primary);
-    background: rgba(0, 242, 255, 0.1);
+    background: rgba(0, 242, 255, 0.12);
     color: var(--primary);
     font-family: inherit;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 0.8rem;
+    transition: all 0.25s ease;
+    letter-spacing: 1px;
+    font-size: 0.82rem;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
 }
-
 .btn:hover {
     background: var(--primary);
     color: #000;
-    box-shadow: 0 0 30px var(--primary);
+    box-shadow: 0 0 28px rgba(0, 242, 255, 0.4);
+    transform: translateY(-1px);
+}
+.btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: rgba(255,255,255,0.18);
+}
+.btn-ghost:hover {
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    border-color: rgba(255,255,255,0.4);
+    box-shadow: none;
 }
 
 /* --- SECTIONS GENERAL --- */
@@ -508,10 +580,23 @@ section {
 }
 
 .section-title {
-    font-size: 2.5rem;
+    font-size: 2.4rem;
+    font-weight: 900;
     margin-bottom: 3rem;
     display: inline-block;
-    border-bottom: 2px solid var(--secondary);
+    border-bottom: none;
+    position: relative;
+    padding-left: 1.2rem;
+}
+.section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    bottom: 0.15em;
+    width: 4px;
+    background: var(--primary);
+    border-radius: 2px;
 }
 
 /* --- SKILLS --- */
@@ -540,9 +625,62 @@ section {
 /* --- PROJECTS --- */
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.8rem;
 }
+
+/* Card list (replaces inline style li lists in project backs) */
+.card-list {
+    list-style: none;
+    padding: 0;
+    font-size: 0.88rem;
+    line-height: 2;
+    color: var(--text-muted);
+}
+.card-list li::before {
+    content: '▹';
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+/* --- CSS CARD ICONS (no emoji) --- */
+.card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+.card-icon--ai    { background: linear-gradient(135deg, rgba(112,0,255,0.3), rgba(0,242,255,0.3)); border-color: rgba(112,0,255,0.5); }
+.card-icon--security { background: linear-gradient(135deg, rgba(0,180,80,0.2), rgba(0,242,255,0.2)); border-color: rgba(0,200,100,0.4); }
+.card-icon--chart { background: linear-gradient(135deg, rgba(0,242,255,0.2), rgba(0,100,255,0.2)); border-color: rgba(0,242,255,0.4); }
+.card-icon--event { background: linear-gradient(135deg, rgba(255,0,127,0.2), rgba(112,0,255,0.2)); border-color: rgba(255,0,127,0.4); }
+.card-icon--erp   { background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(255,60,0,0.2)); border-color: rgba(245,158,11,0.4); }
+.card-icon--forklift { background: linear-gradient(135deg, rgba(245,158,11,0.3), rgba(20,20,20,0.3)); border-color: rgba(245,158,11,0.5); }
+.card-icon--truck { background: linear-gradient(135deg, rgba(0,242,255,0.2), rgba(0,80,200,0.2)); border-color: rgba(0,200,255,0.4); }
+.card-icon--medical { background: linear-gradient(135deg, rgba(255,80,80,0.2), rgba(255,255,255,0.1)); border-color: rgba(255,100,100,0.4); }
+.card-icon--db    { background: linear-gradient(135deg, rgba(0,100,255,0.2), rgba(112,0,255,0.2)); border-color: rgba(0,150,255,0.4); }
+.card-icon--game  { background: linear-gradient(135deg, rgba(255,160,0,0.2), rgba(255,50,0,0.2)); border-color: rgba(255,140,0,0.4); }
+.card-icon--cloud { background: linear-gradient(135deg, rgba(50,200,255,0.2), rgba(0,80,180,0.2)); border-color: rgba(50,200,255,0.4); }
+.card-icon--logic { background: linear-gradient(135deg, rgba(0,255,80,0.2), rgba(0,100,40,0.2)); border-color: rgba(0,255,80,0.4); }
+/* Inner shape for each icon */
+.card-icon--ai::after    { content:'N'; font-size:18px; font-weight:900; color:#a855f7; }
+.card-icon--security::after { content:'\25A0'; font-size:14px; color:#00c864; }
+.card-icon--chart::after { content:'\2197'; font-size:20px; color:#00f2ff; }
+.card-icon--event::after { content:'\2605'; font-size:18px; color:#ff007f; }
+.card-icon--erp::after   { content:'E'; font-size:18px; font-weight:900; color:#f59e0b; }
+.card-icon--forklift::after { content:'\21D3'; font-size:18px; color:#f59e0b; }
+.card-icon--truck::after { content:'\2794'; font-size:16px; color:#00f2ff; }
+.card-icon--medical::after { content:'+'; font-size:22px; font-weight:900; color:#ff5050; }
+.card-icon--db::after    { content:'\25C6'; font-size:14px; color:#3b82f6; }
+.card-icon--game::after  { content:'\25B6'; font-size:14px; color:#fb923c; }
+.card-icon--cloud::after { content:'\2601'; font-size:16px; color:#38bdf8; }
+.card-icon--logic::after { content:'\2227'; font-size:18px; color:#22c55e; }
 
 .card h3 {
     font-size: 1.5rem;

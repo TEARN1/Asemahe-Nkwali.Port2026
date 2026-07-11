@@ -2,1120 +2,1096 @@ import * as THREE from 'https://cdn.skypack.dev/three@0.136.0';
 import { FontLoader } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/loaders/FontLoader.js';
 import { TextGeometry } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/geometries/TextGeometry.js';
 
-// --- CONFIGURATION & CONSTANTS ---
-const WAREHOUSE_DEPTH = 300;
-const FLOOR_Y = -25;
-const CEILING_Y = 35;
+// ─── CONSTANTS ───────────────────────────────────────────────────────────────
+const FLOOR_Y  = -22;
+const CEIL_Y   = 32;
+const W_HALF   = 58;  // half-width of warehouse
+const DEPTH    = 280; // total z-length each side
 
-// --- STATE ---
-let scrollY = 0;
-let scrollPercent = 0;
-let smoothScrollPercent = 0;
-let mouseX = 0;
-let mouseY = 0;
-let currentBrand = 'default';
-let isDarkMode = true;
-let systemFont = null;
-let textParticles = [];
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let scrollPercent     = 0;
+let smoothScroll      = 0;
+let mouseX = 0, mouseY = 0;
+let conveyorBoxes     = [];
+let agvRobots         = [];
+let serverLEDs        = [];
+let networkPackets    = [];
+let dustParticles     = null;
+let laserLine         = null;
+let gantryCrane       = null;
+let cargoGlows        = [];
+let floatingLabels    = [];
+let systemFont        = null;
 
-// Animations arrays
-let conveyorBoxes = [];
-let agvRobots = [];
-let serverLEDs = [];
-let networkPackets = [];
-let ambientLight, pointLight1, pointLight2, pointLight3, spotlight;
-let laserSweepMesh;
-let gantryCraneMesh;
-let warehouseGroup = new THREE.Group();
-let cargoBoxes = [];
-let codingGridParticles = null;
+// Zone ambient point lights (one per zone)
+let zoneLight1, zoneLight2, zoneLight3, zoneLight4, zoneLight5;
+let ambientLight, sunLight;
 
 // Holographic panels
-let wmsPanelMesh, cokePanelMesh, aiPanelMesh;
+let panels = [];
 
-const codingWords = [
-    'MSD 365', 'WMS', 'ERP', 'SQL', 'TypeScript', 'Node.js', 'React', 'Docker',
-    'Python', 'Blue Yonder', 'NeuralNet', 'SymbolicLogic', 'GenAI', 'Agentic'
-];
-
-// --- SETUP SCENE & RENDERER ---
+// ─── SCENE / RENDERER ────────────────────────────────────────────────────────
 const container = document.getElementById('canvas-container');
-const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x0a0a16, 0.007); // High-tech atmospheric haze
+const scene     = new THREE.Scene();
+scene.background = new THREE.Color(0x04010d);
+scene.fog        = new THREE.Fog(0x04010d, 60, 220);
 
-const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.set(0, 15, 120);
+const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.3, 600);
+camera.position.set(0, 10, 110);
 
-const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled  = true;
+renderer.shadowMap.type     = THREE.PCFSoftShadowMap;
+renderer.outputEncoding     = THREE.sRGBEncoding;
+renderer.toneMapping        = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.9;
 container.appendChild(renderer.domElement);
 
+const warehouseGroup = new THREE.Group();
 scene.add(warehouseGroup);
 
-// --- MATRIX RAIN CANVAS (Legacy Compatibility) ---
-const matrixCanvas = document.getElementById('matrix-canvas');
-const mCtx = matrixCanvas ? matrixCanvas.getContext('2d') : null;
-let matrixColumns = [];
-
-function resizeMatrix() {
-    if (!matrixCanvas) return;
-    matrixCanvas.width = window.innerWidth;
-    matrixCanvas.height = window.innerHeight;
-    const fontSize = 14;
-    const columns = matrixCanvas.width / fontSize;
-    matrixColumns = Array(Math.floor(columns)).fill(1);
-}
-resizeMatrix();
-
-function drawMatrixRain() {
-    if (!mCtx || !matrixCanvas) return;
-    mCtx.fillStyle = 'rgba(0, 0, 0, 0.08)';
-    mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-    mCtx.fillStyle = '#00FF41';
-    mCtx.font = '14px monospace';
-
-    for(let i = 0; i < matrixColumns.length; i++) {
-        const text = String.fromCharCode(0x30A0 + Math.random() * 96);
-        mCtx.fillText(text, i * 14, matrixColumns[i] * 14);
-        if(matrixColumns[i] * 14 > matrixCanvas.height && Math.random() > 0.985) {
-            matrixColumns[i] = 0;
-        }
-        matrixColumns[i]++;
-    }
-}
-
-// --- LIGHTING ---
+// ─── LIGHTING ────────────────────────────────────────────────────────────────
 function initLights() {
-    ambientLight = new THREE.AmbientLight(0xffffff, 0.15);
+    ambientLight = new THREE.AmbientLight(0x151525, 1.0);
     scene.add(ambientLight);
 
-    pointLight1 = new THREE.PointLight(0x00f2ff, 3, 120); // Cyan logistics light
-    pointLight1.position.set(-20, 10, 40);
-    scene.add(pointLight1);
+    // Main directional fill from above
+    sunLight = new THREE.DirectionalLight(0xc8d8ff, 0.4);
+    sunLight.position.set(0, 50, 50);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 1;
+    sunLight.shadow.camera.far  = 300;
+    sunLight.shadow.camera.left = -80;
+    sunLight.shadow.camera.right = 80;
+    sunLight.shadow.camera.top  = 60;
+    sunLight.shadow.camera.bottom = -60;
+    scene.add(sunLight);
 
-    pointLight2 = new THREE.PointLight(0x7000ff, 3, 120); // Purple core tech light
-    pointLight2.position.set(20, 10, -40);
-    scene.add(pointLight2);
+    // Zone 1 – Hero: cool blue-white industrial
+    zoneLight1 = new THREE.PointLight(0x7fc8ff, 6, 160);
+    zoneLight1.position.set(0, CEIL_Y - 5, 90);
+    scene.add(zoneLight1);
 
-    pointLight3 = new THREE.PointLight(0x00ff41, 2, 80); // Green operational signal
-    pointLight3.position.set(0, -10, 0);
-    scene.add(pointLight3);
+    // Zone 2 – WMS Scan: red scanner glow
+    zoneLight2 = new THREE.PointLight(0xff2244, 8, 100);
+    zoneLight2.position.set(-20, 5, 40);
+    scene.add(zoneLight2);
 
-    // Spotlight pointing down the central aisle
-    spotlight = new THREE.SpotLight(0xffffff, 4, 180, Math.PI / 4, 0.5, 1);
-    spotlight.position.set(0, 30, 100);
-    spotlight.target.position.set(0, 0, -100);
-    scene.add(spotlight);
-    scene.add(spotlight.target);
+    // Zone 3 – Coke Conveyor: warm amber/red
+    zoneLight3 = new THREE.PointLight(0xff6020, 8, 120);
+    zoneLight3.position.set(0, 0, -5);
+    scene.add(zoneLight3);
+
+    // Zone 4 – Mainframe: electric blue/violet
+    zoneLight4 = new THREE.PointLight(0x4040ff, 10, 130);
+    zoneLight4.position.set(0, 10, -80);
+    scene.add(zoneLight4);
+
+    // Zone 5 – Network Map: cyan-green
+    zoneLight5 = new THREE.PointLight(0x00ffcc, 8, 140);
+    zoneLight5.position.set(0, -10, -140);
+    scene.add(zoneLight5);
+
+    // Fluorescent tube lights above aisles (added as part of structural build)
 }
 initLights();
 
-// --- TEXTURE HELPER FOR HOLOGRAPHIC PANELS ---
-function createTextTexture(lines, colorStr) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 512; canvas.height = 256;
-    const ctx = canvas.getContext('2d');
-    
-    // Transparent black background
-    ctx.fillStyle = 'rgba(0, 6, 15, 0.85)';
+// ─── TEXTURE HELPERS ─────────────────────────────────────────────────────────
+function makeHUDTexture(title, lines, accentHex) {
+    const c  = document.createElement('canvas');
+    c.width  = 512; c.height = 256;
+    const ctx = c.getContext('2d');
+
+    // Dark background
+    ctx.fillStyle = 'rgba(4, 6, 20, 0.92)';
     ctx.fillRect(0, 0, 512, 256);
-    
-    // Draw border
-    ctx.strokeStyle = colorStr;
-    ctx.lineWidth = 6;
-    ctx.strokeRect(10, 10, 492, 236);
-    
-    // Inner border lines for details
-    ctx.strokeStyle = colorStr;
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(18, 18, 476, 220);
 
-    // Header bar
-    ctx.fillStyle = colorStr;
-    ctx.fillRect(18, 18, 476, 40);
+    // Outer border
+    ctx.strokeStyle = accentHex;
+    ctx.lineWidth   = 5;
+    ctx.strokeRect(8, 8, 496, 240);
 
-    ctx.fillStyle = '#000000';
-    ctx.font = 'bold 22px monospace';
+    // Title bar
+    ctx.fillStyle = accentHex;
+    ctx.fillRect(8, 8, 496, 42);
+    ctx.fillStyle = '#000';
+    ctx.font = 'bold 20px monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(lines[0], 256, 46);
+    ctx.fillText(title, 256, 36);
 
-    // Content lines
-    ctx.fillStyle = colorStr;
-    ctx.font = 'bold 24px monospace';
-    lines.slice(1).forEach((line, index) => {
-        ctx.fillText(line, 256, 110 + index * 50);
+    // Content rows
+    ctx.fillStyle = accentHex;
+    ctx.font = 'bold 18px monospace';
+    lines.forEach((ln, i) => {
+        ctx.fillText(ln, 256, 95 + i * 52);
     });
-    
-    const texture = new THREE.CanvasTexture(canvas);
-    return texture;
+
+    // Corner decorators
+    const cs = 16;
+    [[8,8],[504,8],[8,248],[504,248]].forEach(([x,y]) => {
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth   = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x - cs, y); ctx.lineTo(x + cs, y);
+        ctx.moveTo(x, y - cs); ctx.lineTo(x, y + cs);
+        ctx.stroke();
+    });
+
+    return new THREE.CanvasTexture(c);
 }
 
-// --- 3D WAREHOUSE CONVERTER & BUILDER ---
+function makeFloorLaneTexture() {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const ctx = c.getContext('2d');
 
-function createStructuralShell() {
-    // Floor grid (Logistics zones)
-    const floorHelper = new THREE.GridHelper(400, 40, 0x00f2ff, 0x112233);
-    floorHelper.position.y = FLOOR_Y;
-    floorHelper.material.opacity = 0.35;
-    floorHelper.material.transparent = true;
-    warehouseGroup.add(floorHelper);
+    ctx.fillStyle = '#1c1c22';
+    ctx.fillRect(0, 0, 512, 512);
 
-    // Ceiling trusses (Structural grid)
-    const ceilingHelper = new THREE.GridHelper(400, 40, 0x7000ff, 0x111122);
-    ceilingHelper.position.y = CEILING_Y;
-    ceilingHelper.material.opacity = 0.15;
-    ceilingHelper.material.transparent = true;
-    warehouseGroup.add(ceilingHelper);
+    // Yellow aisle lane markings
+    ctx.fillStyle = '#f59e0b';
+    ctx.fillRect(0, 244, 512, 12);
+    ctx.fillRect(0, 256, 512, 12);
 
-    // Side Walls - Glowing conduits
-    const lineMat = new THREE.LineBasicMaterial({ color: 0x00f2ff, transparent: true, opacity: 0.15 });
-    const wallLinesGeo = new THREE.BufferGeometry();
-    const wallPositions = [];
-    for (let z = -WAREHOUSE_DEPTH; z <= WAREHOUSE_DEPTH; z += 15) {
-        // Vertical pillars
-        wallPositions.push(-55, FLOOR_Y, z, -55, CEILING_Y, z);
-        wallPositions.push(55, FLOOR_Y, z, 55, CEILING_Y, z);
-        // Horizontal connectors
-        if (z < WAREHOUSE_DEPTH) {
-            wallPositions.push(-55, FLOOR_Y + 10, z, -55, FLOOR_Y + 10, z + 15);
-            wallPositions.push(55, FLOOR_Y + 10, z, 55, FLOOR_Y + 10, z + 15);
-            wallPositions.push(-55, CEILING_Y - 10, z, -55, CEILING_Y - 10, z + 15);
-            wallPositions.push(55, CEILING_Y - 10, z, 55, CEILING_Y - 10, z + 15);
+    // White boundary lines
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    ctx.fillRect(0, 0, 4, 512);
+    ctx.fillRect(508, 0, 4, 512);
+
+    return new THREE.CanvasTexture(c);
+}
+
+function makeCrateFaceTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const ctx = c.getContext('2d');
+
+    // Red face
+    ctx.fillStyle = '#dc2626';
+    ctx.fillRect(0, 0, 256, 256);
+
+    // Ribbed slats
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    for (let y = 0; y < 256; y += 36) {
+        ctx.fillRect(0, y, 256, 5);
+    }
+
+    // White label rectangle
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(40, 80, 176, 96);
+
+    // Coca‑Cola text simulation
+    ctx.fillStyle = '#dc2626';
+    ctx.font = 'bold 24px serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Coca-Cola', 128, 128);
+
+    ctx.fillStyle = '#111';
+    ctx.font = '12px monospace';
+    ctx.fillText('SKU: CCBSA-330ML', 128, 155);
+
+    return new THREE.CanvasTexture(c);
+}
+
+function makeServerFaceTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 64;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#050d1a';
+    ctx.fillRect(0, 0, 256, 64);
+
+    ctx.strokeStyle = '#1e3a5f';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(2, 2, 252, 60);
+
+    // LED dots
+    const cols = ['#00ff41','#00f2ff','#f59e0b','#00ff41','#00f2ff','#ff0040'];
+    cols.forEach((col, i) => {
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(20 + i * 36, 32, 4, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    ctx.fillStyle = '#1e3a5f';
+    ctx.font = '9px monospace';
+    ctx.fillText('MSD-365 NODE', 6, 12);
+    ctx.fillText('ONLINE', 200, 12);
+
+    return new THREE.CanvasTexture(c);
+}
+
+// ─── FLOOR ───────────────────────────────────────────────────────────────────
+function buildFloor() {
+    const laneTexture = makeFloorLaneTexture();
+    laneTexture.wrapS = laneTexture.wrapT = THREE.RepeatWrapping;
+    laneTexture.repeat.set(6, 30);
+
+    const geo = new THREE.PlaneGeometry(W_HALF * 2, DEPTH * 2);
+    const mat = new THREE.MeshStandardMaterial({
+        map:          laneTexture,
+        roughness:    0.85,
+        metalness:    0.05,
+    });
+    const floor = new THREE.Mesh(geo, mat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y  = FLOOR_Y;
+    floor.receiveShadow = true;
+    warehouseGroup.add(floor);
+
+    // Reflective gloss strip down center aisle
+    const stripGeo = new THREE.PlaneGeometry(6, DEPTH * 2);
+    const stripMat = new THREE.MeshStandardMaterial({
+        color: 0x00f2ff, transparent: true, opacity: 0.04,
+        roughness: 0.1, metalness: 0.9, emissive: 0x00f2ff, emissiveIntensity: 0.03
+    });
+    const strip = new THREE.Mesh(stripGeo, stripMat);
+    strip.rotation.x = -Math.PI / 2;
+    strip.position.set(0, FLOOR_Y + 0.02, 0);
+    warehouseGroup.add(strip);
+}
+
+// ─── STRUCTURAL SHELL ─────────────────────────────────────────────────────────
+function buildShell() {
+    const beamMat = new THREE.MeshStandardMaterial({ color: 0x2a2a3a, roughness: 0.7, metalness: 0.5 });
+    const height  = CEIL_Y - FLOOR_Y;
+
+    // Vertical columns every 20 units along Z
+    for (let z = -DEPTH; z <= DEPTH; z += 20) {
+        for (const x of [-W_HALF, W_HALF]) {
+            const geo = new THREE.BoxGeometry(0.8, height, 0.8);
+            const col = new THREE.Mesh(geo, beamMat);
+            col.position.set(x, (FLOOR_Y + CEIL_Y) / 2, z);
+            col.castShadow = true;
+            warehouseGroup.add(col);
         }
     }
-    wallLinesGeo.setAttribute('position', new THREE.Float32BufferAttribute(wallPositions, 3));
-    const wallGrid = new THREE.LineSegments(wallLinesGeo, lineMat);
-    warehouseGroup.add(wallGrid);
+
+    // I-beam ceiling trusses across every 20 units
+    for (let z = -DEPTH; z <= DEPTH; z += 20) {
+        // Horizontal cross-beam (flange)
+        const flangeGeo = new THREE.BoxGeometry(W_HALF * 2, 0.5, 0.4);
+        const flange    = new THREE.Mesh(flangeGeo, beamMat);
+        flange.position.set(0, CEIL_Y, z);
+        flange.castShadow = true;
+        warehouseGroup.add(flange);
+
+        // Web of I-beam
+        const webGeo = new THREE.BoxGeometry(W_HALF * 2, 1.8, 0.15);
+        const web    = new THREE.Mesh(webGeo, beamMat);
+        web.position.set(0, CEIL_Y - 1.0, z);
+        warehouseGroup.add(web);
+
+        // Bottom flange
+        const bfGeo = new THREE.BoxGeometry(W_HALF * 2, 0.4, 0.55);
+        const bf    = new THREE.Mesh(bfGeo, beamMat);
+        bf.position.set(0, CEIL_Y - 2.0, z);
+        warehouseGroup.add(bf);
+
+        // Bolt connectors at columns
+        for (const x of [-W_HALF, 0, W_HALF]) {
+            const boltGeo = new THREE.CylinderGeometry(0.25, 0.25, 0.6, 8);
+            const bolt    = new THREE.Mesh(boltGeo, new THREE.MeshStandardMaterial({ color: 0x555566, metalness: 0.9 }));
+            bolt.rotation.z = Math.PI / 2;
+            bolt.position.set(x, CEIL_Y - 0.05, z);
+            warehouseGroup.add(bolt);
+        }
+
+        // Fluorescent tube light above aisles
+        addFluorescentTube(0, CEIL_Y - 3, z);
+    }
 }
 
-// Generate Racking systems
+function addFluorescentTube(x, y, z) {
+    const tubeGeo = new THREE.CylinderGeometry(0.08, 0.08, 8, 8);
+    const tubeMat = new THREE.MeshBasicMaterial({ color: 0xe8f0ff });
+    const tube    = new THREE.Mesh(tubeGeo, tubeMat);
+    tube.rotation.z = Math.PI / 2;
+    tube.position.set(x, y, z);
+    warehouseGroup.add(tube);
+
+    // Light emitted downward
+    const ptLight = new THREE.PointLight(0xd8e8ff, 1.5, 35);
+    ptLight.position.set(x, y - 1, z);
+    warehouseGroup.add(ptLight);
+
+    // Glow halo
+    const haloGeo = new THREE.PlaneGeometry(10, 0.6);
+    const haloMat = new THREE.MeshBasicMaterial({
+        color: 0xd8e8ff, transparent: true, opacity: 0.06, side: THREE.DoubleSide
+    });
+    const halo = new THREE.Mesh(haloGeo, haloMat);
+    halo.rotation.x = Math.PI / 2;
+    halo.position.set(x, y - 0.3, z);
+    warehouseGroup.add(halo);
+}
+
+// ─── RACKING SYSTEM ───────────────────────────────────────────────────────────
+const RACK_X   = [-42, -28, 28, 42];
+const SHELF_Y  = [-14, -4, 6, 16];
+const CRATE_TEX = makeCrateFaceTexture();
+
 function buildRacks() {
-    const rackWidth = 6;
-    const rackLength = 120;
-    
-    // Positions of racks flanking the central and outer aisles
-    const rackXPositions = [-35, -18, 18, 35];
-    
-    rackXPositions.forEach((x, index) => {
-        const zRanges = [[-130, -10], [10, 130]];
-        zRanges.forEach(([zStart, zEnd]) => {
-            const rack = createSingleRack(x, zStart, zEnd, rackWidth);
-            warehouseGroup.add(rack);
-        });
+    RACK_X.forEach((rx, ri) => {
+        for (let z = -DEPTH + 10; z <= DEPTH - 10; z += 22) {
+            buildRackBay(rx, z, ri);
+        }
     });
 }
 
-function createSingleRack(x, zStart, zEnd, width) {
-    const group = new THREE.Group();
-    const height = CEILING_Y - FLOOR_Y - 12;
-    const shelfLevels = [-15, -5, 5, 15]; // Shelf Heights Y levels
-    
-    const postGeo = new THREE.BoxGeometry(0.6, height, 0.6);
-    const postMat = new THREE.MeshPhongMaterial({ color: 0x1f232b, shininess: 30 });
-    
-    const beamGeo = new THREE.BoxGeometry(0.3, 0.4, zEnd - zStart);
-    const beamMat = new THREE.MeshPhongMaterial({ color: 0x3a4050 });
-    
-    const bays = 4;
-    const zStep = (zEnd - zStart) / bays;
-    
-    for (let i = 0; i <= bays; i++) {
-        const z = zStart + i * zStep;
-        
-        // Column posts
-        const colF = new THREE.Mesh(postGeo, postMat);
-        colF.position.set(x - width/2, (FLOOR_Y + CEILING_Y)/2 - 5, z);
-        group.add(colF);
-        
-        const colB = new THREE.Mesh(postGeo, postMat);
-        colB.position.set(x + width/2, (FLOOR_Y + CEILING_Y)/2 - 5, z);
-        group.add(colB);
+function buildRackBay(rx, z, rackIndex) {
+    const postMat  = new THREE.MeshStandardMaterial({ color: 0x23243a, roughness: 0.6, metalness: 0.7 });
+    const beamMat  = new THREE.MeshStandardMaterial({ color: 0xee6611, roughness: 0.5, metalness: 0.4 }); // Safety orange cross-beams
 
-        // Cross bracing diagonal rods
-        if (i < bays) {
-            const braceMat = new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.5 });
-            const braceGeo = new THREE.BufferGeometry().setFromPoints([
-                new THREE.Vector3(x - width/2, FLOOR_Y, z),
-                new THREE.Vector3(x + width/2, CEILING_Y - 12, z + zStep)
-            ]);
-            group.add(new THREE.Line(braceGeo, braceMat));
-        }
+    const height = CEIL_Y - FLOOR_Y - 8;
+
+    // Front & back post
+    for (const dz of [-9, 9]) {
+        const postGeo = new THREE.BoxGeometry(0.5, height, 0.5);
+        const post    = new THREE.Mesh(postGeo, postMat);
+        post.position.set(rx, (FLOOR_Y + CEIL_Y) / 2 - 3, z + dz);
+        post.castShadow = true;
+        warehouseGroup.add(post);
     }
-    
-    // Horizontal beams and wire shelves
-    shelfLevels.forEach(level => {
-        const beamF = new THREE.Mesh(beamGeo, beamMat);
-        beamF.position.set(x - width/2, level, (zStart + zEnd)/2);
-        group.add(beamF);
-        
-        const beamB = new THREE.Mesh(beamGeo, beamMat);
-        beamB.position.set(x + width/2, level, (zStart + zEnd)/2);
-        group.add(beamB);
-        
-        const shelfGeo = new THREE.BoxGeometry(width, 0.1, zEnd - zStart);
-        const shelfMesh = new THREE.Mesh(shelfGeo, new THREE.MeshBasicMaterial({ color: 0x111622, wireframe: true }));
-        shelfMesh.position.set(x, level, (zStart + zEnd)/2);
-        group.add(shelfMesh);
 
-        // Populate shelves with either normal cargo or AI Server motherboards (based on Z position)
-        if (zStart < -50 && (x === -18 || x === 18)) {
-            // Zone 4: Neuro-Symbolic Mainframe Server modules
-            buildServerModule(x, zStart, zEnd, level, width, zStep, bays, group);
+    // Shelf beams + cargo
+    SHELF_Y.forEach(sy => {
+        // Front beam
+        const beamGeo = new THREE.BoxGeometry(0.3, 0.4, 18);
+        const beam    = new THREE.Mesh(beamGeo, beamMat);
+        beam.position.set(rx, sy, z);
+        warehouseGroup.add(beam);
+
+        // Shelf deck
+        const deckGeo = new THREE.BoxGeometry(3.5, 0.08, 17);
+        const deckMat = new THREE.MeshStandardMaterial({ color: 0x1a1a28, roughness: 0.9 });
+        const deck    = new THREE.Mesh(deckGeo, deckMat);
+        deck.position.set(rx, sy + 0.25, z);
+        deck.receiveShadow = true;
+        warehouseGroup.add(deck);
+
+        // Populate cargo
+        const isServerZone = (z < -55) && (rackIndex === 1 || rackIndex === 2);
+        if (isServerZone) {
+            addServerDrawer(rx, sy + 0.6, z);
         } else {
-            // Standard inventory cargo
-            populateShelfCargo(x, zStart, zEnd, level, width, zStep, bays);
+            const chance = Math.random();
+            if (chance > 0.15) {
+                addCargoCrate(rx, sy + 0.3, z + (Math.random() - 0.5) * 10, rackIndex === 0 || rackIndex === 3);
+            }
         }
     });
-    
-    return group;
 }
 
-// Populate shelves with boxes
-function populateShelfCargo(x, zStart, zEnd, level, rackWidth, zStep, bays) {
-    const boxSize = 2.4;
-    const colors = [0x00f2ff, 0x7000ff, 0xff007f, 0x00ff41, 0xffb700, 0x94a3b8];
+function addCargoCrate(x, y, z, isCoke) {
+    const w = 2.0 + Math.random() * 0.8;
+    const h = 1.4 + Math.random() * 0.6;
+    const d = 2.0 + Math.random() * 0.8;
+    const geo = new THREE.BoxGeometry(w, h, d);
 
-    for (let bay = 0; bay < bays; bay++) {
-        const bayZCenter = zStart + (bay * zStep) + (zStep / 2);
-        const count = Math.floor(Math.random() * 2) + 1;
-        const spacing = zStep / (count + 1);
+    let mat;
+    if (isCoke && Math.random() > 0.5) {
+        mat = new THREE.MeshStandardMaterial({ map: CRATE_TEX, roughness: 0.6, metalness: 0.1 });
+    } else {
+        const cols = [0x2563eb, 0x7c3aed, 0x059669, 0xd97706, 0x6b7280];
+        const col  = cols[Math.floor(Math.random() * cols.length)];
+        mat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.65, metalness: 0.1 });
+    }
 
-        for (let c = 0; c < count; c++) {
-            if (Math.random() < 0.2) continue; // Random empty slots
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(x, y + h / 2, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    warehouseGroup.add(mesh);
 
-            const zOffset = (c + 1) * spacing - (zStep / 2);
-            const z = bayZCenter + zOffset;
+    // Emissive glow rim
+    const rimGeo  = new THREE.EdgesGeometry(geo);
+    const rimMat  = new THREE.LineBasicMaterial({ color: isCoke ? 0xff3333 : 0x00f2ff, transparent: true, opacity: 0.35 });
+    const rim     = new THREE.LineSegments(rimGeo, rimMat);
+    mesh.add(rim);
+    cargoGlows.push({ rim, time: Math.random() * Math.PI * 2 });
+}
 
-            const w = boxSize * (0.8 + Math.random() * 0.4);
-            const h = boxSize * (0.8 + Math.random() * 0.4);
-            const d = boxSize * (0.8 + Math.random() * 0.4);
+const SRV_TEX = makeServerFaceTexture();
+function addServerDrawer(x, y, z) {
+    const geo = new THREE.BoxGeometry(3.2, 1.1, 16);
+    const mat = new THREE.MeshStandardMaterial({ color: 0x080e1a, roughness: 0.3, metalness: 0.85 });
+    const srv = new THREE.Mesh(geo, mat);
+    srv.position.set(x, y + 0.55, z);
+    srv.castShadow = true;
+    warehouseGroup.add(srv);
 
-            const boxGeo = new THREE.BoxGeometry(w, h, d);
-            const baseColor = colors[Math.floor(Math.random() * colors.length)];
-            
-            const boxMat = new THREE.MeshPhongMaterial({
-                color: baseColor,
-                emissive: baseColor,
-                emissiveIntensity: 0.1,
-                shininess: 40,
-                transparent: true,
-                opacity: 0.85
-            });
+    // Face plate with texture
+    const faceGeo = new THREE.PlaneGeometry(3.1, 1.0);
+    const faceMat = new THREE.MeshBasicMaterial({ map: SRV_TEX, transparent: true });
+    const face    = new THREE.Mesh(faceGeo, faceMat);
+    // Orient to face the central aisle
+    face.position.set(x > 0 ? -1.65 : 1.65, y + 0.55, z);
+    face.rotation.y = x > 0 ? Math.PI / 2 : -Math.PI / 2;
+    warehouseGroup.add(face);
 
-            const boxMesh = new THREE.Mesh(boxGeo, boxMat);
-            boxMesh.position.set(x + (Math.random() - 0.5) * 0.4, level + h/2 + 0.1, z);
-            
-            const edges = new THREE.EdgesGeometry(boxGeo);
-            const edgeLines = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: baseColor }));
-            boxMesh.add(edgeLines);
+    // Small LED indicator dots (dynamic)
+    for (let i = 0; i < 4; i++) {
+        const ledGeo = new THREE.SphereGeometry(0.07, 6, 6);
+        const ledMat = new THREE.MeshBasicMaterial({ color: Math.random() > 0.4 ? 0x00ff41 : 0x00f2ff });
+        const led    = new THREE.Mesh(ledGeo, ledMat);
+        led.position.set(x > 0 ? -1.7 : 1.7, y + 0.55, z - 5 + i * 3.2);
+        warehouseGroup.add(led);
+        serverLEDs.push(led);
+    }
+}
 
-            warehouseGroup.add(boxMesh);
-            cargoBoxes.push(boxMesh);
+// ─── CONVEYOR WITH COCA-COLA CRATES ──────────────────────────────────────────
+function buildConveyor() {
+    const LENGTH = 260;
+    const CY     = FLOOR_Y + 2.8;
+
+    // Frame
+    const frameMat = new THREE.MeshStandardMaterial({ color: 0x1f2030, roughness: 0.7, metalness: 0.8 });
+    const frameGeo = new THREE.BoxGeometry(4.5, 0.35, LENGTH);
+    const frame    = new THREE.Mesh(frameGeo, frameMat);
+    frame.position.set(0, CY, 0);
+    frame.receiveShadow = true;
+    warehouseGroup.add(frame);
+
+    // Side rails
+    for (const ox of [-2.4, 2.4]) {
+        const railGeo = new THREE.BoxGeometry(0.18, 0.6, LENGTH);
+        const rail    = new THREE.Mesh(railGeo, frameMat);
+        rail.position.set(ox, CY + 0.3, 0);
+        warehouseGroup.add(rail);
+    }
+
+    // Rollers
+    const rollerMat = new THREE.MeshStandardMaterial({ color: 0x44475a, metalness: 0.9, roughness: 0.3 });
+    for (let z = -LENGTH / 2; z <= LENGTH / 2; z += 3.5) {
+        const rGeo = new THREE.CylinderGeometry(0.16, 0.16, 4.3, 8);
+        const r    = new THREE.Mesh(rGeo, rollerMat);
+        r.rotation.z = Math.PI / 2;
+        r.position.set(0, CY + 0.2, z);
+        warehouseGroup.add(r);
+    }
+
+    // Support legs
+    const legMat = new THREE.MeshStandardMaterial({ color: 0x111118, metalness: 0.8 });
+    for (let z = -LENGTH / 2 + 15; z <= LENGTH / 2 - 15; z += 25) {
+        for (const ox of [-1.8, 1.8]) {
+            const legGeo = new THREE.BoxGeometry(0.22, CY - FLOOR_Y, 0.22);
+            const leg    = new THREE.Mesh(legGeo, legMat);
+            leg.position.set(ox, (FLOOR_Y + CY) / 2, z);
+            warehouseGroup.add(leg);
         }
     }
+
+    // Coca-Cola crates on the belt
+    for (let i = 0; i < 10; i++) {
+        const crate = buildCokeCrate();
+        const startZ = -LENGTH / 2 + i * (LENGTH / 10);
+        crate.position.set(0, CY + 1.05, startZ);
+        crate.userData = { zMin: -LENGTH / 2, zMax: LENGTH / 2, speed: 0.38 + (i % 3) * 0.04 };
+        warehouseGroup.add(crate);
+        conveyorBoxes.push(crate);
+    }
 }
 
-// Zone 4: Server racks builder
-function buildServerModule(x, zStart, zEnd, level, rackWidth, zStep, bays, parentGroup) {
-    for (let bay = 0; bay < bays; bay++) {
-        if (Math.random() < 0.3) continue;
+function buildCokeCrate() {
+    const g = new THREE.Group();
 
-        const z = zStart + (bay * zStep) + (zStep / 2);
-        
-        // Chassis Box (representing server drawer)
-        const serverGeo = new THREE.BoxGeometry(rackWidth - 0.4, 1.4, zStep - 0.8);
-        const serverMat = new THREE.MeshPhongMaterial({ color: 0x090d16, metallic: 0.9, shininess: 50 });
-        const serverMesh = new THREE.Mesh(serverGeo, serverMat);
-        serverMesh.position.set(x, level + 0.8, z);
-        
-        // Face plate layout with grid of small LED lights
-        const ledGeo = new THREE.BoxGeometry(0.1, 0.1, 0.1);
-        const greenMat = new THREE.MeshBasicMaterial({ color: 0x00ff41 });
-        const blueMat = new THREE.MeshBasicMaterial({ color: 0x00f2ff });
+    // Red crate shell with canvas texture on all 6 faces
+    const crateGeo = new THREE.BoxGeometry(2.2, 1.3, 2.2);
+    const materials = [
+        new THREE.MeshStandardMaterial({ map: CRATE_TEX, roughness: 0.55 }), // +x
+        new THREE.MeshStandardMaterial({ map: CRATE_TEX, roughness: 0.55 }), // -x
+        new THREE.MeshStandardMaterial({ color: 0xcc1111, roughness: 0.55 }), // +y top
+        new THREE.MeshStandardMaterial({ color: 0xcc1111, roughness: 0.55 }), // -y bot
+        new THREE.MeshStandardMaterial({ map: CRATE_TEX, roughness: 0.55 }), // +z
+        new THREE.MeshStandardMaterial({ map: CRATE_TEX, roughness: 0.55 }), // -z
+    ];
+    const crate = new THREE.Mesh(crateGeo, materials);
+    crate.castShadow = true;
+    g.add(crate);
 
-        for (let r = 0; r < 2; r++) {
-            for (let c = 0; c < 6; c++) {
-                const led = new THREE.Mesh(ledGeo, Math.random() > 0.5 ? greenMat : blueMat);
-                // Position LEDs on the front facing the central aisle
-                const ledX = x > 0 ? -rackWidth/2 + 0.1 : rackWidth/2 - 0.1;
-                const ledZ = z - 2.5 + c * 1.0;
-                led.position.set(ledX, 0.3 - r * 0.6, ledZ - z); // Relative to chassis
-                serverMesh.add(led);
-                serverLEDs.push(led);
-            }
+    // Edge highlight
+    const edges = new THREE.EdgesGeometry(crateGeo);
+    const edgeMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4 });
+    crate.add(new THREE.LineSegments(edges, edgeMat));
+
+    // 3×3 bottles inside crate (visible through open top)
+    const bottleMat  = new THREE.MeshStandardMaterial({ color: 0x0f2a1d, transparent: true, opacity: 0.72, roughness: 0.1, metalness: 0.3 });
+    const capMat     = new THREE.MeshStandardMaterial({ color: 0xdddddd, roughness: 0.4 });
+    for (let bx = -1; bx <= 1; bx++) {
+        for (let bz = -1; bz <= 1; bz++) {
+            const btlGeo = new THREE.CylinderGeometry(0.14, 0.18, 1.05, 8);
+            const btl    = new THREE.Mesh(btlGeo, bottleMat);
+            btl.position.set(bx * 0.62, 0.52, bz * 0.62);
+
+            const capGeo = new THREE.CylinderGeometry(0.15, 0.15, 0.14, 8);
+            const cap    = new THREE.Mesh(capGeo, capMat);
+            cap.position.y = 0.59;
+            btl.add(cap);
+            g.add(btl);
         }
-
-        // Connections wiring wireframes
-        const wireMat = new THREE.LineBasicMaterial({ color: 0x7000ff, transparent: true, opacity: 0.4 });
-        const wireGeo = new THREE.BufferGeometry().setFromPoints([
-            new THREE.Vector3(x, level + 0.8, z),
-            new THREE.Vector3(x, level + 3.0, z + zStep * 0.5)
-        ]);
-        const wire = new THREE.Line(wireGeo, wireMat);
-        warehouseGroup.add(wire);
-
-        warehouseGroup.add(serverMesh);
     }
+    return g;
 }
 
-// --- CONVEYOR BELT SYSTEM WITH COCA-COLA RED CRATES ---
-function buildConveyorSystem() {
-    const conveyorGroup = new THREE.Group();
-    const length = 280;
-    const width = 5;
-    const y = FLOOR_Y + 2.5;
+// ─── COCA-COLA LOGISTICS TRUCK ────────────────────────────────────────────────
+function buildTruck() {
+    const g = new THREE.Group();
+    const dockX = -W_HALF + 2;
+    const dockZ = 60;
 
-    // Conveyor structural frame
-    const frameGeo = new THREE.BoxGeometry(width, 0.4, length);
-    const frameMat = new THREE.MeshPhongMaterial({ color: 0x27272a, metallic: 0.8 });
-    const frame = new THREE.Mesh(frameGeo, frameMat);
-    frame.position.set(0, y, 0);
-    conveyorGroup.add(frame);
+    // Trailer
+    const trailerMat = new THREE.MeshStandardMaterial({ color: 0xfafafa, roughness: 0.5 });
+    const trailerGeo = new THREE.BoxGeometry(7, 6.5, 18);
+    const trailer    = new THREE.Mesh(trailerGeo, trailerMat);
+    trailer.castShadow = true;
+    g.add(trailer);
 
-    // Rollers along the belt
-    const rollerGeo = new THREE.CylinderGeometry(0.18, 0.18, width + 0.2, 8);
-    const rollerMat = new THREE.MeshBasicMaterial({ color: 0x71717a, wireframe: true });
-    
-    for (let z = -length/2; z <= length/2; z += 4) {
-        const roller = new THREE.Mesh(rollerGeo, rollerMat);
-        roller.rotation.z = Math.PI / 2;
-        roller.position.set(0, y + 0.25, z);
-        conveyorGroup.add(roller);
-    }
+    // Red stripe on trailer sides
+    const stripeGeo = new THREE.BoxGeometry(7.05, 1.6, 17);
+    const stripeMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4, emissive: 0x440000, emissiveIntensity: 0.3 });
+    const stripe    = new THREE.Mesh(stripeGeo, stripeMat);
+    stripe.position.y = 0;
+    g.add(stripe);
 
-    // Conveyor support stands
-    const legGeo = new THREE.BoxGeometry(0.3, y - FLOOR_Y, 0.3);
-    const legMat = new THREE.MeshPhongMaterial({ color: 0x18181b });
-    for (let z = -length/2 + 10; z <= length/2 - 10; z += 30) {
-        const legL = new THREE.Mesh(legGeo, legMat);
-        legL.position.set(-width/2 + 0.2, (y + FLOOR_Y)/2, z);
-        conveyorGroup.add(legL);
+    // Cab
+    const cabMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4, metalness: 0.3 });
+    const cabGeo = new THREE.BoxGeometry(6.8, 5.8, 4.5);
+    const cab    = new THREE.Mesh(cabGeo, cabMat);
+    cab.position.set(0, -0.5, 11.2);
+    cab.castShadow = true;
+    g.add(cab);
 
-        const legR = new THREE.Mesh(legGeo, legMat);
-        legR.position.set(width/2 - 0.2, (y + FLOOR_Y)/2, z);
-        conveyorGroup.add(legR);
-    }
+    // Windshield glow
+    const wsGeo = new THREE.PlaneGeometry(5.6, 2.2);
+    const wsMat = new THREE.MeshBasicMaterial({ color: 0x00ccff, transparent: true, opacity: 0.55 });
+    const ws    = new THREE.Mesh(wsGeo, wsMat);
+    ws.position.set(0, 1.4, 13.5);
+    ws.rotation.x = -0.15;
+    g.add(ws);
 
-    warehouseGroup.add(conveyorGroup);
+    // Headlights
+    [-2, 2].forEach(ox => {
+        const hlGeo = new THREE.CircleGeometry(0.4, 12);
+        const hlMat = new THREE.MeshBasicMaterial({ color: 0xfff5cc });
+        const hl    = new THREE.Mesh(hlGeo, hlMat);
+        hl.position.set(ox, -0.8, 13.52);
+        g.add(hl);
 
-    // Add moving boxes (Coca-Cola red crates with bottles inside!)
-    const boxCount = 8;
-    const spacing = length / boxCount;
-    for (let i = 0; i < boxCount; i++) {
-        const crateGroup = new THREE.Group();
-
-        // 1. Red Crate Base
-        const crateGeo = new THREE.BoxGeometry(2.4, 1.4, 2.4);
-        const crateMat = new THREE.MeshPhongMaterial({
-            color: 0xef4444, // Coke Red
-            emissive: 0xe11d48,
-            emissiveIntensity: 0.12,
-            shininess: 45
-        });
-        const crateMesh = new THREE.Mesh(crateGeo, crateMat);
-        crateGroup.add(crateMesh);
-
-        // White border decals for branding
-        const edges = new THREE.EdgesGeometry(crateGeo);
-        const edgeLines = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0xffffff, linewidth: 2 }));
-        crateMesh.add(edgeLines);
-
-        // 2. Load 3x3 grid of Coca-Cola bottles inside the crate
-        const bottleGeo = new THREE.CylinderGeometry(0.18, 0.24, 1.1, 6);
-        const glassMat = new THREE.MeshPhongMaterial({ color: 0x0f2a1d, transparent: true, opacity: 0.7, shininess: 80 });
-        const capMat = new THREE.MeshBasicMaterial({ color: 0xffffff }); // white cap
-
-        for (let bx = -1; bx <= 1; bx++) {
-            for (let bz = -1; bz <= 1; bz++) {
-                const bottle = new THREE.Mesh(bottleGeo, glassMat);
-                bottle.position.set(bx * 0.7, 0.5, bz * 0.7); // lift up to sit inside crate
-                
-                // Add bottle cap
-                const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.15, 6), capMat);
-                cap.position.y = 0.6;
-                bottle.add(cap);
-                
-                crateGroup.add(bottle);
-            }
-        }
-
-        // Initial conveyor Z position
-        const z = -length/2 + i * spacing;
-        crateGroup.position.set(0, y + 1.0, z);
-
-        crateGroup.userData = {
-            zMin: -length/2,
-            zMax: length/2,
-            speed: 0.45 + (i % 3) * 0.05
-        };
-
-        warehouseGroup.add(crateGroup);
-        conveyorBoxes.push(crateGroup);
-    }
-}
-
-// --- COCA-COLA LOGISTICS TRUCK AT DISPATCH DOCK ---
-function buildLogisticsTruck() {
-    const truck = new THREE.Group();
-    const z = 60; // Positioned in Zone 3
-    const y = FLOOR_Y + 4;
-    const x = -48; // Docked at the left wall
-
-    // Trailer cargo box (glowing CCBSA graphics)
-    const trailerGeo = new THREE.BoxGeometry(8, 7.5, 20);
-    const trailerMat = new THREE.MeshPhongMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.05 });
-    const trailer = new THREE.Mesh(trailerGeo, trailerMat);
-    trailer.position.set(0, 1, 0);
-    truck.add(trailer);
-
-    // Glowing Coca-Cola Red stripes on side
-    const stripeGeo = new THREE.BoxGeometry(8.2, 1.8, 18);
-    const stripeMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.8 });
-    const stripe = new THREE.Mesh(stripeGeo, stripeMat);
-    stripe.position.y = 1;
-    trailer.add(stripe);
-
-    // Truck cab front
-    const cabGeo = new THREE.BoxGeometry(7.5, 6.2, 5);
-    const cabMat = new THREE.MeshPhongMaterial({ color: 0xef4444, shininess: 50 });
-    const cab = new THREE.Mesh(cabGeo, cabMat);
-    cab.position.set(0, 0.35, 12);
-    truck.add(cab);
-
-    // Windshield (glowing glass)
-    const windowGeo = new THREE.BoxGeometry(6.6, 2, 0.1);
-    const windowMat = new THREE.MeshBasicMaterial({ color: 0x00f2ff, transparent: true, opacity: 0.8 });
-    const windshield = new THREE.Mesh(windowGeo, windowMat);
-    windshield.position.set(0, 1.8, 14.5);
-    cab.add(windshield);
+        const hlLight = new THREE.SpotLight(0xfff5cc, 3, 50, Math.PI / 8, 0.5);
+        hlLight.position.set(dockX + ox, FLOOR_Y + 4.5, dockZ + 13.5);
+        hlLight.target.position.set(dockX + ox, FLOOR_Y + 2, dockZ + 40);
+        scene.add(hlLight);
+        scene.add(hlLight.target);
+    });
 
     // Wheels
-    const wheelGeo = new THREE.CylinderGeometry(1.6, 1.6, 1.2, 16);
-    const wheelMat = new THREE.MeshBasicMaterial({ color: 0x0a0a0c });
-    const wheelOffsets = [
-        [-3.8, -2.5, -7], [3.8, -2.5, -7],
-        [-3.8, -2.5, -4], [3.8, -2.5, -4],
-        [-3.8, -2.5, 9], [3.8, -2.5, 9]
+    const wheelMat = new THREE.MeshStandardMaterial({ color: 0x090909, roughness: 0.9 });
+    const rimMat   = new THREE.MeshStandardMaterial({ color: 0x888899, metalness: 0.9 });
+    const wPositions = [
+        [-3.7, -3.0, -5], [3.7, -3.0, -5],
+        [-3.7, -3.0, -8], [3.7, -3.0, -8],
+        [-3.7, -3.0, 9],  [3.7, -3.0,  9],
     ];
-    wheelOffsets.forEach(([wx, wy, wz]) => {
-        const wheel = new THREE.Mesh(wheelGeo, wheelMat);
+    wPositions.forEach(([wx, wy, wz]) => {
+        const wGeo = new THREE.CylinderGeometry(1.5, 1.5, 1.0, 18);
+        const wheel = new THREE.Mesh(wGeo, wheelMat);
         wheel.rotation.z = Math.PI / 2;
         wheel.position.set(wx, wy, wz);
-        truck.add(wheel);
+        g.add(wheel);
+
+        const rimGeo = new THREE.CylinderGeometry(0.9, 0.9, 1.05, 12);
+        const rimMesh = new THREE.Mesh(rimGeo, rimMat);
+        rimMesh.rotation.z = Math.PI / 2;
+        rimMesh.position.set(wx, wy, wz);
+        g.add(rimMesh);
     });
 
-    // Outer loading bay frame with hazard stripes on the wall
-    const dockFrame = new THREE.Group();
-    const frameGeo = new THREE.BoxGeometry(1, 10, 8);
-    const frameMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, wireframe: true }); // safety orange
-    const frame = new THREE.Mesh(frameGeo, frameMat);
-    frame.position.set(x + 4, y, z);
-    dockFrame.add(frame);
-    warehouseGroup.add(dockFrame);
+    g.position.set(dockX + 4, FLOOR_Y + 3.25, dockZ);
+    g.rotation.y = Math.PI / 2;
+    warehouseGroup.add(g);
 
-    truck.position.set(x + 4, y + 1.2, z - 8);
-    warehouseGroup.add(truck);
+    // Loading dock floor markings
+    const dockGeo = new THREE.PlaneGeometry(12, 20);
+    const dockMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.18 });
+    const dock    = new THREE.Mesh(dockGeo, dockMat);
+    dock.rotation.x = -Math.PI / 2;
+    dock.position.set(dockX + 8, FLOOR_Y + 0.05, dockZ);
+    warehouseGroup.add(dock);
 }
 
-// --- ROBOTIC AGV CARTS ---
-function buildAGVRobots() {
-    const agvCount = 3;
-    const colors = [0x00f2ff, 0x00ff41, 0xff007f];
+// ─── AGV ROBOTS ───────────────────────────────────────────────────────────────
+function buildAGVs() {
+    const configs = [
+        { x: -24, startZ: -60, col: 0x00f2ff },
+        { x:  24, startZ:  20, col: 0x00ff41 },
+        { x: -24, startZ:  80, col: 0x7000ff },
+    ];
 
-    for (let i = 0; i < agvCount; i++) {
-        const agv = new THREE.Group();
-        
-        // Base plate
-        const baseGeo = new THREE.BoxGeometry(4, 0.6, 4);
-        const baseMat = new THREE.MeshPhongMaterial({ color: 0x18181b, metallic: 0.9 });
-        const base = new THREE.Mesh(baseGeo, baseMat);
-        agv.add(base);
+    configs.forEach(cfg => {
+        const g = new THREE.Group();
 
-        // Wheels
-        const wheelGeo = new THREE.CylinderGeometry(0.4, 0.4, 0.5, 12);
-        const wheelMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
-        const wheels = [];
-        const offsets = [
-            [-1.8, -0.2, -1.5], [1.8, -0.2, -1.5],
-            [-1.8, -0.2, 1.5], [1.8, -0.2, 1.5]
-        ];
-        offsets.forEach(([wx, wy, wz]) => {
-            const wheel = new THREE.Mesh(wheelGeo, wheelMat);
-            wheel.rotation.z = Math.PI / 2;
-            wheel.position.set(wx, wy, wz);
-            agv.add(wheel);
-            wheels.push(wheel);
+        // Body
+        const bodyGeo = new THREE.BoxGeometry(3.8, 0.55, 3.8);
+        const bodyMat = new THREE.MeshStandardMaterial({ color: 0x14141e, metalness: 0.85, roughness: 0.25 });
+        const body    = new THREE.Mesh(bodyGeo, bodyMat);
+        body.castShadow = true;
+        g.add(body);
+
+        // Accent border on top
+        const borderGeo = new THREE.BoxGeometry(3.85, 0.12, 3.85);
+        const borderMat = new THREE.MeshBasicMaterial({ color: cfg.col, transparent: true, opacity: 0.8 });
+        const border    = new THREE.Mesh(borderGeo, borderMat);
+        border.position.y = 0.22;
+        g.add(border);
+
+        // Safety beacon dome on top
+        const domeGeo = new THREE.SphereGeometry(0.22, 10, 10, 0, Math.PI * 2, 0, Math.PI / 2);
+        const domeMat = new THREE.MeshBasicMaterial({ color: 0xffaa00, transparent: true, opacity: 0.9 });
+        const dome    = new THREE.Mesh(domeGeo, domeMat);
+        dome.position.y = 0.35;
+        g.add(dome);
+        // Reference for blinking
+        g.userData.beacon = dome;
+
+        // Fork geometry (two flat prongs extending forward)
+        const forkMat = new THREE.MeshStandardMaterial({ color: 0x333344, metalness: 0.9 });
+        [-0.9, 0.9].forEach(ox => {
+            const fGeo = new THREE.BoxGeometry(0.28, 0.14, 2.0);
+            const fork = new THREE.Mesh(fGeo, forkMat);
+            fork.position.set(ox, -0.23, -2.8);
+            g.add(fork);
         });
 
-        // Glowing indicators
-        const indicatorGeo = new THREE.BoxGeometry(4.1, 0.15, 4.1);
-        const indicatorMat = new THREE.MeshBasicMaterial({ color: colors[i], transparent: true, opacity: 0.8 });
-        const indicator = new THREE.Mesh(indicatorGeo, indicatorMat);
-        indicator.position.y = 0.2;
-        agv.add(indicator);
+        // Wheels (4 corners)
+        const wMat = new THREE.MeshStandardMaterial({ color: 0x050508, roughness: 0.95 });
+        [[-1.6,-0.36,-1.5],[1.6,-0.36,-1.5],[-1.6,-0.36,1.5],[1.6,-0.36,1.5]].forEach(([wx,wy,wz]) => {
+            const wg   = new THREE.CylinderGeometry(0.36, 0.36, 0.44, 12);
+            const wheel = new THREE.Mesh(wg, wMat);
+            wheel.rotation.z = Math.PI / 2;
+            wheel.position.set(wx, wy, wz);
+            g.add(wheel);
+        });
 
-        // Load a smaller cargo package on top
-        const pSize = 1.8;
-        const cargoGeo = new THREE.BoxGeometry(pSize, pSize, pSize);
-        const cargoMat = new THREE.MeshPhongMaterial({ color: colors[i], emissive: colors[i], emissiveIntensity: 0.1 });
-        const cargo = new THREE.Mesh(cargoGeo, cargoMat);
-        cargo.position.y = 1.1;
-        
-        const edges = new THREE.EdgesGeometry(cargoGeo);
-        const cargoOutline = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: colors[i] }));
-        cargo.add(cargoOutline);
-        agv.add(cargo);
+        // Cargo package on top (with rim)
+        const cargoGeo = new THREE.BoxGeometry(2.0, 2.0, 2.0);
+        const cargoMat = new THREE.MeshStandardMaterial({ color: cfg.col, roughness: 0.5, emissive: cfg.col, emissiveIntensity: 0.08 });
+        const cargo    = new THREE.Mesh(cargoGeo, cargoMat);
+        cargo.position.y = 1.3;
+        cargo.castShadow = true;
+        cargo.add(new THREE.LineSegments(new THREE.EdgesGeometry(cargoGeo), new THREE.LineBasicMaterial({ color: cfg.col, transparent: true, opacity: 0.6 })));
+        g.add(cargo);
 
-        // Path bounds
-        const startZ = -100 + i * 80;
-        agv.position.set(i % 2 === 0 ? -26 : 26, FLOOR_Y + 0.6, startZ);
+        g.position.set(cfg.x, FLOOR_Y + 0.65, cfg.startZ);
+        g.userData.speed  = 0.18;
+        g.userData.dir    = 1;
+        g.userData.zMin   = cfg.startZ - 40;
+        g.userData.zMax   = cfg.startZ + 40;
+        g.userData.beaconPhase = Math.random() * Math.PI * 2;
 
-        agv.userData = {
-            dirZ: Math.random() > 0.5 ? 1 : -1,
-            speed: 0.15 + Math.random() * 0.1,
-            zMin: startZ - 30,
-            zMax: startZ + 30,
-            wheels: wheels
-        };
-
-        warehouseGroup.add(agv);
-        agvRobots.push(agv);
-    }
-}
-
-// --- OVERHEAD GANTRY CRANE ---
-function buildGantryCrane() {
-    const craneGroup = new THREE.Group();
-    
-    const bridgeGeo = new THREE.BoxGeometry(110, 1.2, 2.5);
-    const bridgeMat = new THREE.MeshPhongMaterial({ color: 0x3f3f46 });
-    const bridge = new THREE.Mesh(bridgeGeo, bridgeMat);
-    bridge.position.set(0, CEILING_Y - 2, 0);
-    craneGroup.add(bridge);
-
-    const trolleyGeo = new THREE.BoxGeometry(5, 1.5, 4);
-    const trolleyMat = new THREE.MeshPhongMaterial({ color: 0x18181b, emissive: 0x7000ff, emissiveIntensity: 0.2 });
-    const trolley = new THREE.Mesh(trolleyGeo, trolleyMat);
-    trolley.position.set(0, CEILING_Y - 2, 0);
-    craneGroup.add(trolley);
-    gantryCraneMesh = trolley;
-
-    const cableGeo = new THREE.CylinderGeometry(0.05, 0.05, 15, 6);
-    const cableMat = new THREE.MeshBasicMaterial({ color: 0xaaaaaa });
-    const cable = new THREE.Mesh(cableGeo, cableMat);
-    cable.position.set(0, CEILING_Y - 9, 0);
-    craneGroup.add(cable);
-
-    const clawGeo = new THREE.BoxGeometry(3, 0.5, 3);
-    const clawMat = new THREE.MeshPhongMaterial({ color: 0x27272a, emissive: 0x00f2ff, emissiveIntensity: 0.3 });
-    const claw = new THREE.Mesh(clawGeo, clawMat);
-    claw.position.set(0, CEILING_Y - 16.5, 0);
-    craneGroup.add(claw);
-
-    craneGroup.position.set(0, 0, -40);
-    craneGroup.userData = {
-        dirZ: 1,
-        zMin: -120,
-        zMax: 120,
-        speedZ: 0.08,
-        dirX: 1,
-        xMin: -40,
-        xMax: 40,
-        speedX: 0.18
-    };
-
-    warehouseGroup.add(craneGroup);
-}
-
-// --- LASER SCANNER SWEEP ---
-function buildLaserSweep() {
-    const planeGeo = new THREE.PlaneGeometry(36, 12);
-    const planeMat = new THREE.MeshBasicMaterial({
-        color: 0xff004f,
-        transparent: true,
-        opacity: 0.25,
-        side: THREE.DoubleSide
+        warehouseGroup.add(g);
+        agvRobots.push(g);
     });
-    laserSweepMesh = new THREE.Mesh(planeGeo, planeMat);
-    laserSweepMesh.rotation.x = Math.PI / 2;
-    laserSweepMesh.position.set(-18, 0, 0); // Scans left rack primarily in Zone 2
-
-    const edges = new THREE.EdgesGeometry(planeGeo);
-    const border = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0xff004f }));
-    laserSweepMesh.add(border);
-
-    warehouseGroup.add(laserSweepMesh);
 }
 
-// --- ZONE 5: GLOBAL LOGISTICS DISTRIBUTION MAP ---
-function buildWorldNetworkMap() {
-    const mapGroup = new THREE.Group();
-    const mapY = FLOOR_Y + 0.15;
-    
-    // Core distribution nodes [X, Z] relative to origin, placed at the end zone Z = -110 (Contact)
+// ─── OVERHEAD GANTRY CRANE ───────────────────────────────────────────────────
+function buildCrane() {
+    const g = new THREE.Group();
+
+    // Bridge beam
+    const bridgeMat = new THREE.MeshStandardMaterial({ color: 0x2d2d3e, metalness: 0.8, roughness: 0.4 });
+    const bridgeGeo = new THREE.BoxGeometry(W_HALF * 2, 1.0, 2.2);
+    const bridge    = new THREE.Mesh(bridgeGeo, bridgeMat);
+    bridge.position.set(0, CEIL_Y - 3, 0);
+    g.add(bridge);
+
+    // End trucks
+    for (const ox of [-W_HALF + 1, W_HALF - 1]) {
+        const etGeo = new THREE.BoxGeometry(3, 1.5, 4);
+        const et    = new THREE.Mesh(etGeo, bridgeMat);
+        et.position.set(ox, CEIL_Y - 3, 0);
+        g.add(et);
+    }
+
+    // Trolley on bridge
+    const trolleyMat = new THREE.MeshStandardMaterial({ color: 0x111120, emissive: 0x5000aa, emissiveIntensity: 0.3, metalness: 0.7 });
+    const trolleyGeo = new THREE.BoxGeometry(5, 1.4, 3.5);
+    const trolley    = new THREE.Mesh(trolleyGeo, trolleyMat);
+    trolley.position.set(0, CEIL_Y - 3, 0);
+    g.add(trolley);
+    g.userData.trolley = trolley;
+    g.userData.trolleyDir = 1;
+    g.userData.trolleyX   = 0;
+
+    // Hoist cable (line)
+    const cableGeo = new THREE.CylinderGeometry(0.05, 0.05, 18, 6);
+    const cableMat = new THREE.MeshBasicMaterial({ color: 0x888888 });
+    const cable    = new THREE.Mesh(cableGeo, cableMat);
+    cable.position.set(0, CEIL_Y - 12, 0);
+    g.add(cable);
+    g.userData.cable = cable;
+
+    // Hook + spreader beam
+    const hookGeo = new THREE.BoxGeometry(4, 0.4, 0.4);
+    const hookMat = new THREE.MeshStandardMaterial({ color: 0x444455, metalness: 0.9 });
+    const hook    = new THREE.Mesh(hookGeo, hookMat);
+    hook.position.set(0, CEIL_Y - 21.5, 0);
+    g.add(hook);
+
+    g.position.z = -30;
+    g.userData.dirZ  = 1;
+    g.userData.zMin  = -110;
+    g.userData.zMax  = 110;
+    g.userData.speedZ = 0.07;
+
+    warehouseGroup.add(g);
+    gantryCrane = g;
+}
+
+// ─── LASER SCANNER ───────────────────────────────────────────────────────────
+function buildLaser() {
+    // Sharp laser line (not a plane)
+    const points = [
+        new THREE.Vector3(-W_HALF + 10, 0, 0),
+        new THREE.Vector3( W_HALF - 10, 0, 0)
+    ];
+    const geo = new THREE.BufferGeometry().setFromPoints(points);
+    const mat = new THREE.LineBasicMaterial({ color: 0xff0040, linewidth: 3 });
+    laserLine = new THREE.Line(geo, mat);
+    laserLine.position.set(0, 2, 30);
+    warehouseGroup.add(laserLine);
+
+    // Thin translucent scan plane (much more subtle than before)
+    const planeGeo = new THREE.PlaneGeometry(W_HALF * 2 - 20, 18);
+    const planeMat = new THREE.MeshBasicMaterial({ color: 0xff0040, transparent: true, opacity: 0.04, side: THREE.DoubleSide });
+    const plane    = new THREE.Mesh(planeGeo, planeMat);
+    plane.rotation.x = Math.PI / 2;
+    plane.position.set(0, 2, 30);
+    warehouseGroup.add(plane);
+    laserLine.userData.plane = plane;
+}
+
+// ─── ATMOSPHERE: DUST PARTICLES ───────────────────────────────────────────────
+function buildDust() {
+    const count = 800;
+    const geo   = new THREE.BufferGeometry();
+    const pos   = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+        pos[i * 3]     = (Math.random() - 0.5) * W_HALF * 2;
+        pos[i * 3 + 1] = FLOOR_Y + Math.random() * (CEIL_Y - FLOOR_Y);
+        pos[i * 3 + 2] = (Math.random() - 0.5) * DEPTH * 2;
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+
+    const mat = new THREE.PointsMaterial({ color: 0xaabbcc, size: 0.12, transparent: true, opacity: 0.22, sizeAttenuation: true });
+    dustParticles = new THREE.Points(geo, mat);
+    warehouseGroup.add(dustParticles);
+}
+
+// ─── HUD PANELS ───────────────────────────────────────────────────────────────
+function buildPanels() {
+    const defs = [
+        { z: 40,   x: -14, title: 'WMS AUDIT SYSTEM',    lines: ['ACCURACY: 99.5%', 'STATUS: RUNNING', 'RCA: NOMINAL'],    hex: '#00f2ff', ry: Math.PI / 5 },
+        { z: -5,   x:  14, title: 'CCBSA PLANNING HUB',  lines: ['OTD: 98.0%', 'LATENCY: -40%', 'SLOTS: SECURED +6H'],   hex: '#ef4444', ry: -Math.PI / 5 },
+        { z: -105, x:  14, title: 'NOMIMI AI OS',         lines: ['ENGINE: NEURO-SYM', 'MSD 365 FEED: OK', 'UPTIME: 100%'],hex: '#7000ff', ry: -Math.PI / 4 },
+    ];
+
+    defs.forEach(d => {
+        const tex    = makeHUDTexture(d.title, d.lines, d.hex);
+        const geo    = new THREE.PlaneGeometry(18, 9);
+        const mat    = new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide });
+        const mesh   = new THREE.Mesh(geo, mat);
+        mesh.position.set(d.x, 7, d.z);
+        mesh.rotation.y = d.ry;
+        mesh.userData.baseY = 7;
+        warehouseGroup.add(mesh);
+        panels.push(mesh);
+    });
+}
+
+// ─── GLOBAL NETWORK MAP ───────────────────────────────────────────────────────
+function buildNetworkMap() {
+    const mapY  = FLOOR_Y + 0.2;
     const nodes = {
-        midrand: [0, -110], // Central Hub (Midrand)
-        london: [-35, -145],
-        newyork: [-50, -85],
-        sydney: [40, -65],
-        tokyo: [30, -135],
-        capetown: [-5, -60]
+        midrand:  { x: 0,   z: -130 },
+        london:   { x: -38, z: -165 },
+        newyork:  { x: -52, z: -105 },
+        sydney:   { x: 42,  z: -90  },
+        tokyo:    { x: 34,  z: -158 },
+        capetown: { x: -6,  z: -80  },
     };
 
-    // Draw nodes as glowing pulsing cylinders/points
-    const nodeGeo = new THREE.CylinderGeometry(1.2, 1.2, 0.2, 12);
-    const nodeMatMap = {};
-
-    Object.entries(nodes).forEach(([name, [nx, nz]]) => {
+    // Glowing floor node circles
+    Object.entries(nodes).forEach(([name, pos]) => {
         const isHub = name === 'midrand';
         const color = isHub ? 0x00f2ff : 0x7000ff;
-        
-        const mat = new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: 0.8 });
-        const mesh = new THREE.Mesh(nodeGeo, mat);
-        mesh.position.set(nx, mapY, nz);
-        mapGroup.add(mesh);
-        
-        // Add outer halo rings
-        const ringGeo = new THREE.RingGeometry(1.6, 2.2, 16);
-        const ringMat = new THREE.MeshBasicMaterial({ color: color, side: THREE.DoubleSide, transparent: true, opacity: 0.4 });
-        const ring = new THREE.Mesh(ringGeo, ringMat);
-        ring.rotation.x = Math.PI / 2;
-        ring.position.set(nx, mapY + 0.05, nz);
-        mapGroup.add(ring);
 
-        // Store connections from central Midrand hub
+        const ringGeo = new THREE.RingGeometry(isHub ? 2.5 : 1.4, isHub ? 3.4 : 2.0, 24);
+        const ringMat = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.65 });
+        const ring    = new THREE.Mesh(ringGeo, ringMat);
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(pos.x, mapY, pos.z);
+        warehouseGroup.add(ring);
+
+        // Vertical beacon pillar at node
+        const pillarGeo = new THREE.CylinderGeometry(0.1, 0.1, isHub ? 6 : 3, 6);
+        const pillarMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.4 });
+        const pillar    = new THREE.Mesh(pillarGeo, pillarMat);
+        pillar.position.set(pos.x, mapY + (isHub ? 3 : 1.5), pos.z);
+        warehouseGroup.add(pillar);
+
+        // Arc lines from Midrand to each node
         if (!isHub) {
-            const lineMat = new THREE.LineBasicMaterial({ color: 0x00f2ff, transparent: true, opacity: 0.3 });
-            const points = [];
-            const [hx, hz] = nodes.midrand;
-            
-            // Draw arc lines
-            for (let t = 0; t <= 10; t++) {
-                const factor = t / 10;
-                const lx = THREE.MathUtils.lerp(hx, nx, factor);
-                const lz = THREE.MathUtils.lerp(hz, nz, factor);
-                // Lift arc Y coordinate in the middle for a 3D parabolic shape!
-                const ly = mapY + Math.sin(factor * Math.PI) * 12;
-                points.push(new THREE.Vector3(lx, ly, lz));
+            const hub = nodes.midrand;
+            const arc = [];
+            for (let t = 0; t <= 12; t++) {
+                const f  = t / 12;
+                const ax = hub.x + (pos.x - hub.x) * f;
+                const az = hub.z + (pos.z - hub.z) * f;
+                const ay = mapY + Math.sin(f * Math.PI) * 15;
+                arc.push(new THREE.Vector3(ax, ay, az));
             }
-            
-            const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
-            const line = new THREE.Line(lineGeo, lineMat);
-            mapGroup.add(line);
+            const arcGeo = new THREE.BufferGeometry().setFromPoints(arc);
+            const arcMat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.35 });
+            warehouseGroup.add(new THREE.Line(arcGeo, arcMat));
+        }
+    });
+    scene.userData.networkNodes = nodes;
+}
+
+// ─── NETWORK PACKETS ──────────────────────────────────────────────────────────
+function spawnPacket() {
+    const nodes = scene.userData.networkNodes;
+    if (!nodes) return;
+    const hub  = nodes.midrand;
+    const dests = ['london', 'newyork', 'sydney', 'tokyo', 'capetown'];
+    const dest  = nodes[dests[Math.floor(Math.random() * dests.length)]];
+
+    const geo  = new THREE.SphereGeometry(0.35, 6, 6);
+    const mat  = new THREE.MeshBasicMaterial({ color: 0x00ff88 });
+    const pkt  = new THREE.Mesh(geo, mat);
+    pkt.userData = { t: 0, speed: 0.013 + Math.random() * 0.008,
+        sx: hub.x, sz: hub.z, ex: dest.x, ez: dest.z, baseY: FLOOR_Y + 0.2 };
+    scene.add(pkt);
+    networkPackets.push(pkt);
+}
+
+// ─── FLOATING TECH LABELS ─────────────────────────────────────────────────────
+const WORDS = ['MSD 365', 'WMS', 'ERP', 'Blue Yonder', 'TypeScript', 'Python',
+               'Node.js', 'React', 'SQL', 'NeuralNet', 'GenAI', 'Agentic', 'Docker'];
+const loader = new FontLoader();
+loader.load('https://unpkg.com/three@0.136.0/examples/fonts/helvetiker_regular.typeface.json', font => {
+    systemFont = font;
+    for (let i = 0; i < 10; i++) spawnLabel();
+});
+
+function spawnLabel() {
+    if (!systemFont) return;
+    const word = WORDS[Math.floor(Math.random() * WORDS.length)];
+    const geo  = new TextGeometry(word, { font: systemFont, size: 1.8, height: 0.12, curveSegments: 4 });
+    const mat  = new THREE.MeshBasicMaterial({ color: new THREE.Color().setHSL(0.52 + Math.random() * 0.22, 0.9, 0.6), transparent: true, opacity: 0.75, wireframe: true });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set((Math.random() - 0.5) * 20, FLOOR_Y + 6 + Math.random() * 20, (Math.random() - 0.5) * 200);
+    mesh.rotation.y = Math.random() > 0.5 ? Math.PI / 2 : -Math.PI / 2;
+    mesh.userData  = { vy: 0.035 + Math.random() * 0.03, fade: 0.994 + Math.random() * 0.003 };
+    warehouseGroup.add(mesh);
+    floatingLabels.push(mesh);
+}
+
+// ─── CAMERA SCROLL PATH ───────────────────────────────────────────────────────
+const CAM_PATH = [
+    { p: 0.0,  cam: {x:  0, y: 12, z: 115 }, look: {x: 0, y:  4, z: -60 } }, // Hero aisle flythrough
+    { p: 0.2,  cam: {x:-22, y:  6, z:  70 }, look: {x:-8, y:  6, z:  40 } }, // WMS scan zone left
+    { p: 0.4,  cam: {x: 16, y: -8, z:  30 }, look: {x: 0, y: -8, z: -10 } }, // Conveyor level closeup
+    { p: 0.6,  cam: {x: -8, y:  4, z: -20 }, look: {x: 0, y: -8, z:  10 } }, // Low-angle conveyor pov
+    { p: 0.8,  cam: {x:-18, y: 14, z: -80 }, look: {x:12, y:  9, z:-105 } }, // Server mainframe zone
+    { p: 1.0,  cam: {x:  0, y: 52, z: -95 }, look: {x: 0, y:-22, z:-130 } }, // Global network overhead
+];
+
+function interpolateCam(pct) {
+    pct = Math.max(0, Math.min(1, pct));
+    let s = CAM_PATH[0], e = CAM_PATH[CAM_PATH.length - 1];
+    for (let i = 0; i < CAM_PATH.length - 1; i++) {
+        if (pct >= CAM_PATH[i].p && pct <= CAM_PATH[i+1].p) { s = CAM_PATH[i]; e = CAM_PATH[i+1]; break; }
+    }
+    const rng = e.p - s.p;
+    const f   = rng === 0 ? 0 : (pct - s.p) / rng;
+    return {
+        cam:  new THREE.Vector3(THREE.MathUtils.lerp(s.cam.x, e.cam.x, f), THREE.MathUtils.lerp(s.cam.y, e.cam.y, f), THREE.MathUtils.lerp(s.cam.z, e.cam.z, f)),
+        look: new THREE.Vector3(THREE.MathUtils.lerp(s.look.x, e.look.x, f), THREE.MathUtils.lerp(s.look.y, e.look.y, f), THREE.MathUtils.lerp(s.look.z, e.look.z, f)),
+    };
+}
+
+// ─── ZONE-BASED FOG & LIGHTING ───────────────────────────────────────────────
+function updateZoneAmbiance(pct) {
+    // Blend fog color based on scroll zone
+    let fogColor, fogNear, fogFar;
+    if (pct < 0.2) {
+        fogColor = new THREE.Color(0x04010d); fogNear = 65; fogFar = 220;
+    } else if (pct < 0.4) {
+        fogColor = new THREE.Color(0x1a0004); fogNear = 50; fogFar = 180; // Red glow zone
+    } else if (pct < 0.6) {
+        fogColor = new THREE.Color(0x120600); fogNear = 45; fogFar = 160; // Amber Coke zone
+    } else if (pct < 0.8) {
+        fogColor = new THREE.Color(0x020410); fogNear = 55; fogFar = 190; // Deep server zone
+    } else {
+        fogColor = new THREE.Color(0x000810); fogNear = 60; fogFar = 250; // Open global view
+    }
+    scene.fog.color.lerp(fogColor, 0.04);
+    scene.background.lerp(fogColor, 0.04);
+    scene.fog.near = THREE.MathUtils.lerp(scene.fog.near, fogNear, 0.04);
+    scene.fog.far  = THREE.MathUtils.lerp(scene.fog.far,  fogFar,  0.04);
+}
+
+// ─── BUILD ALL ────────────────────────────────────────────────────────────────
+buildFloor();
+buildShell();
+buildRacks();
+buildConveyor();
+buildTruck();
+buildAGVs();
+buildCrane();
+buildLaser();
+buildDust();
+buildPanels();
+buildNetworkMap();
+
+// ─── ANIMATION LOOP ───────────────────────────────────────────────────────────
+function animate() {
+    requestAnimationFrame(animate);
+    const t   = Date.now() * 0.001;
+    smoothScroll += (scrollPercent - smoothScroll) * 0.07;
+
+    // 1. Conveyor crates
+    conveyorBoxes.forEach(box => {
+        box.position.z += box.userData.speed;
+        if (box.position.z > box.userData.zMax) box.position.z = box.userData.zMin;
+    });
+
+    // 2. AGV robots
+    agvRobots.forEach(agv => {
+        agv.position.z += agv.userData.speed * agv.userData.dir;
+        if (agv.position.z > agv.userData.zMax) agv.userData.dir = -1;
+        if (agv.position.z < agv.userData.zMin) agv.userData.dir =  1;
+        agv.rotation.y = agv.userData.dir > 0 ? 0 : Math.PI;
+
+        // Blinking safety beacon
+        agv.userData.beaconPhase += 0.08;
+        agv.userData.beacon.material.opacity = 0.4 + Math.sin(agv.userData.beaconPhase * 3) * 0.5;
+    });
+
+    // 3. Gantry crane
+    if (gantryCrane) {
+        gantryCrane.position.z += gantryCrane.userData.speedZ * gantryCrane.userData.dirZ;
+        if (gantryCrane.position.z > gantryCrane.userData.zMax) gantryCrane.userData.dirZ = -1;
+        if (gantryCrane.position.z < gantryCrane.userData.zMin) gantryCrane.userData.dirZ =  1;
+
+        gantryCrane.userData.trolleyX += 0.15 * gantryCrane.userData.trolleyDir;
+        if (gantryCrane.userData.trolleyX > W_HALF - 8)  gantryCrane.userData.trolleyDir = -1;
+        if (gantryCrane.userData.trolleyX < -(W_HALF - 8)) gantryCrane.userData.trolleyDir = 1;
+        gantryCrane.userData.trolley.position.x = gantryCrane.userData.trolleyX;
+        gantryCrane.userData.cable.position.x   = gantryCrane.userData.trolleyX;
+    }
+
+    // 4. Laser sweep (Zone 2 focus: z = 20-60)
+    if (laserLine) {
+        const sweepZ = 40 + Math.sin(t * 0.9) * 22;
+        laserLine.position.z = sweepZ;
+        laserLine.userData.plane.position.z = sweepZ;
+        laserLine.material.opacity = 0.55 + Math.sin(t * 8) * 0.3;
+    }
+
+    // 5. Server LED flicker
+    serverLEDs.forEach((led, i) => {
+        if (Math.random() < 0.015) {
+            led.material.opacity = Math.random() > 0.5 ? 1 : 0.15;
         }
     });
 
-    warehouseGroup.add(mapGroup);
-}
+    // 6. HUD panel float
+    panels.forEach((p, i) => {
+        p.position.y = p.userData.baseY + Math.sin(t * 0.9 + i * 1.2) * 0.5;
+    });
 
-// Spawns traveling packets along logistics routes
-function animateNetworkPackets() {
-    const nodes = {
-        midrand: [0, FLOOR_Y + 0.15, -110],
-        london: [-35, FLOOR_Y + 0.15, -145],
-        newyork: [-50, FLOOR_Y + 0.15, -85],
-        sydney: [40, FLOOR_Y + 0.15, -65],
-        tokyo: [30, FLOOR_Y + 0.15, -135],
-        capetown: [-5, FLOOR_Y + 0.15, -60]
-    };
+    // 7. Cargo glow pulse
+    cargoGlows.forEach(({ rim, time }, i) => {
+        rim.material.opacity = 0.2 + Math.sin(t * 1.4 + i) * 0.18;
+    });
 
-    if (networkPackets.length < 15 && Math.random() < 0.05) {
-        const destNames = ['london', 'newyork', 'sydney', 'tokyo', 'capetown'];
-        const destName = destNames[Math.floor(Math.random() * destNames.length)];
-        
-        const packetGeo = new THREE.SphereGeometry(0.4, 6, 6);
-        const packetMat = new THREE.MeshBasicMaterial({ color: 0x00ff41 });
-        const packet = new THREE.Mesh(packetGeo, packetMat);
-        
-        packet.userData = {
-            t: 0,
-            speed: 0.015 + Math.random() * 0.01,
-            start: nodes.midrand,
-            end: nodes[destName]
-        };
-        
-        scene.add(packet);
-        networkPackets.push(packet);
+    // 8. Dust drift
+    if (dustParticles) {
+        const pos = dustParticles.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+            pos.setY(i, pos.getY(i) + 0.003);
+            if (pos.getY(i) > CEIL_Y) pos.setY(i, FLOOR_Y);
+        }
+        pos.needsUpdate = true;
     }
 
+    // 9. Floating labels drift upward & fade
+    for (let i = floatingLabels.length - 1; i >= 0; i--) {
+        const m = floatingLabels[i];
+        m.position.y     += m.userData.vy;
+        m.material.opacity *= m.userData.fade;
+        if (m.material.opacity < 0.06) {
+            warehouseGroup.remove(m);
+            floatingLabels.splice(i, 1);
+            spawnLabel();
+        }
+    }
+
+    // 10. Network packets
+    if (Math.random() < 0.04) spawnPacket();
     for (let i = networkPackets.length - 1; i >= 0; i--) {
         const p = networkPackets[i];
         p.userData.t += p.userData.speed;
-        
-        if (p.userData.t >= 1) {
-            scene.remove(p);
-            networkPackets.splice(i, 1);
-        } else {
-            // Re-calculate parabolic position
-            const factor = p.userData.t;
-            const px = THREE.MathUtils.lerp(p.userData.start[0], p.userData.end[0], factor);
-            const pz = THREE.MathUtils.lerp(p.userData.start[2], p.userData.end[2], factor);
-            const py = p.userData.start[1] + Math.sin(factor * Math.PI) * 12;
-            p.position.set(px, py, pz);
-        }
-    }
-}
-
-// --- HOLOGRAPHIC DIAGNOSTIC READOUT PANELS ---
-function buildDiagnosticPanels() {
-    const panelGeo = new THREE.PlaneGeometry(16, 8);
-    
-    // Panel 1: WMS Scan stats (Zone 2: Z = 40)
-    const wmsTex = createTextTexture(["INVENTORY CONTROL WMS", "ACCURACY: 99.5%", "AUDIT COUNT: RUNNING", "RCA CODE: NOMINAL"], "#00f2ff");
-    wmsPanelMesh = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ map: wmsTex, transparent: true, side: THREE.DoubleSide }));
-    wmsPanelMesh.position.set(-10, 8, 40);
-    wmsPanelMesh.rotation.y = Math.PI / 4;
-    warehouseGroup.add(wmsPanelMesh);
-
-    // Panel 2: Coca-Cola SCM KPI stats (Zone 3: Z = 80)
-    const cokeTex = createTextTexture(["CCBSA PLANNING HUB", "OTD ACCURACY: 98.0%", "LATENCY REDUCTION: 40%", "CAPACITY SECURED: +6H"], "#ef4444");
-    cokePanelMesh = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ map: cokeTex, transparent: true, side: THREE.DoubleSide }));
-    cokePanelMesh.position.set(10, 5, 80);
-    cokePanelMesh.rotation.y = -Math.PI / 6;
-    warehouseGroup.add(cokePanelMesh);
-
-    // Panel 3: Nomimi AI Systems stats (Zone 4: Z = -110)
-    const aiTex = createTextTexture(["NOMIMI REASONING OS", "ENGINE: NEURO-SYMBOLIC", "DATA FEED: MSD 365", "UPTIME LOGIC: 100%"], "#7000ff");
-    aiPanelMesh = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ map: aiTex, transparent: true, side: THREE.DoubleSide }));
-    aiPanelMesh.position.set(12, 10, -110);
-    aiPanelMesh.rotation.y = -Math.PI / 4;
-    warehouseGroup.add(aiPanelMesh);
-}
-
-// --- DIGITIZED DATA PARTICLES ---
-function createCodingGrid() {
-    const particleCount = 1200;
-    const geo = new THREE.BufferGeometry();
-    const positions = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
-    const colorObj = new THREE.Color();
-
-    for (let i = 0; i < particleCount; i++) {
-        const zone = Math.floor(Math.random() * 5);
-        let px = 0;
-        if (zone === 0) px = -35 + (Math.random() - 0.5) * 6;
-        else if (zone === 1) px = -18 + (Math.random() - 0.5) * 6;
-        else if (zone === 2) px = 18 + (Math.random() - 0.5) * 6;
-        else if (zone === 3) px = 35 + (Math.random() - 0.5) * 6;
-        else px = (Math.random() - 0.5) * 100;
-
-        const py = FLOOR_Y + Math.random() * (CEILING_Y - FLOOR_Y);
-        const pz = (Math.random() - 0.5) * WAREHOUSE_DEPTH;
-
-        positions[i * 3] = px;
-        positions[i * 3 + 1] = py;
-        positions[i * 3 + 2] = pz;
-
-        const rgb = i % 2 === 0 ? 0x00f2ff : 0x7000ff;
-        colorObj.setHex(rgb);
-        colors[i * 3] = colorObj.r;
-        colors[i * 3 + 1] = colorObj.g;
-        colors[i * 3 + 2] = colorObj.b;
+        if (p.userData.t >= 1) { scene.remove(p); networkPackets.splice(i, 1); continue; }
+        const f = p.userData.t;
+        p.position.x = p.userData.sx + (p.userData.ex - p.userData.sx) * f;
+        p.position.z = p.userData.sz + (p.userData.ez - p.userData.sz) * f;
+        p.position.y = p.userData.baseY + Math.sin(f * Math.PI) * 14;
     }
 
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    // 11. Zone ambiance update
+    updateZoneAmbiance(smoothScroll);
 
-    // Simple round star texture
-    const canvas = document.createElement('canvas');
-    canvas.width = 16; canvas.height = 16;
-    const ctx = canvas.getContext('2d');
-    const grad = ctx.createRadialGradient(8, 8, 0, 8, 8, 8);
-    grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 16, 16);
-    const tex = new THREE.CanvasTexture(canvas);
-
-    const mat = new THREE.PointsMaterial({
-        size: 0.55,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.6,
-        map: tex,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-    });
-
-    codingGridParticles = new THREE.Points(geo, mat);
-    warehouseGroup.add(codingGridParticles);
-}
-
-// --- FLOATING TEXT CODE PARTICLES ---
-const loader = new FontLoader();
-loader.load('https://unpkg.com/three@0.136.0/examples/fonts/helvetiker_regular.typeface.json', function(font) {
-    systemFont = font;
-    for (let i = 0; i < 8; i++) {
-        addTextParticle();
-    }
-});
-
-function addTextParticle() {
-    if (!systemFont) return;
-    const word = codingWords[Math.floor(Math.random() * codingWords.length)];
-    const geo = new TextGeometry(word, { font: systemFont, size: 2.2, height: 0.2, curveSegments: 4 });
-    
-    const mat = new THREE.MeshBasicMaterial({
-        color: new THREE.Color().setHSL(0.5 + Math.random() * 0.2, 0.9, 0.6),
-        transparent: true,
-        opacity: 0.8,
-        wireframe: true
-    });
-    
-    const mesh = new THREE.Mesh(geo, mat);
-    
-    const x = (Math.random() - 0.5) * 20; 
-    const y = FLOOR_Y + 5 + Math.random() * 20;
-    const z = (Math.random() - 0.5) * 160;
-
-    mesh.position.set(x, y, z);
-    mesh.rotation.y = Math.PI / (Math.random() > 0.5 ? 2 : -2); 
-    
-    mesh.userData = {
-        vx: 0,
-        vy: 0.03 + Math.random() * 0.04,
-        vz: (Math.random() - 0.5) * 0.05,
-        fade: 0.992 + Math.random() * 0.003
-    };
-
-    warehouseGroup.add(mesh);
-    textParticles.push(mesh);
-}
-
-// --- INIT SCENE BUILDING ---
-createStructuralShell();
-buildRacks();
-buildConveyorSystem();
-buildLogisticsTruck();
-buildAGVRobots();
-buildGantryCrane();
-buildLaserSweep();
-buildWorldNetworkMap();
-buildDiagnosticPanels();
-createCodingGrid();
-
-// --- SCROLL-LINKED SPLINE PATHWAY (INTERPOLATION) ---
-const cameraPath = [
-    { p: 0.0, cam: { x: 0, y: 15, z: 130 }, look: { x: 0, y: 5, z: -100 } },        // 0.0 (Hero Intro Aisle)
-    { p: 0.2, cam: { x: -28, y: 8, z: 75 }, look: { x: -10, y: 8, z: 40 } },        // 0.2 (WMS Audit - Left Scan Panel zoom)
-    { p: 0.4, cam: { x: 26, y: 2, z: 50 }, look: { x: 0, y: -10, z: 75 } },         // 0.4 (Coca-Cola SCM Conveyor zoom)
-    { p: 0.6, cam: { x: 0, y: -19, z: -30 }, look: { x: 0, y: -23, z: 50 } },       // 0.6 (Conveyor bottom check)
-    { p: 0.8, cam: { x: -22, y: 15, z: -90 }, look: { x: 12, y: 10, z: -110 } },     // 0.8 (Mainframe Servers detail zoom)
-    { p: 1.0, cam: { x: 0, y: 55, z: -95 }, look: { x: 0, y: -25, z: -110 } }       // 1.0 (Global Network Map overhead)
-];
-
-function interpolateCamera(percent) {
-    const pct = Math.max(0, Math.min(1, percent));
-    
-    let segmentStart = cameraPath[0];
-    let segmentEnd = cameraPath[cameraPath.length - 1];
-    
-    for (let i = 0; i < cameraPath.length - 1; i++) {
-        if (pct >= cameraPath[i].p && pct <= cameraPath[i + 1].p) {
-            segmentStart = cameraPath[i];
-            segmentEnd = cameraPath[i + 1];
-            break;
-        }
-    }
-    
-    const segmentRange = segmentEnd.p - segmentStart.p;
-    const factor = segmentRange === 0 ? 0 : (pct - segmentStart.p) / segmentRange;
-
-    const camX = THREE.MathUtils.lerp(segmentStart.cam.x, segmentEnd.cam.x, factor);
-    const camY = THREE.MathUtils.lerp(segmentStart.cam.y, segmentEnd.cam.y, factor);
-    const camZ = THREE.MathUtils.lerp(segmentStart.cam.z, segmentEnd.cam.z, factor);
-
-    const lookX = THREE.MathUtils.lerp(segmentStart.look.x, segmentEnd.look.x, factor);
-    const lookY = THREE.MathUtils.lerp(segmentStart.look.y, segmentEnd.look.y, factor);
-    const lookZ = THREE.MathUtils.lerp(segmentStart.look.z, segmentEnd.look.z, factor);
-
-    return {
-        cam: new THREE.Vector3(camX, camY, camZ),
-        look: new THREE.Vector3(lookX, lookY, lookZ)
-    };
-}
-
-// --- STATE/THEME INTERACTION OVERRIDES ---
-export function setGalaxyState(brand, isDark) {
-    currentBrand = brand;
-    isDarkMode = isDark;
-    
-    if (brand === 'terminal' || brand === 'matrix') {
-        scene.fog.color.setHex(0x000800);
-        renderer.setClearColor(0x000000, 1.0);
-        pointLight1.color.setHex(0x00ff41);
-        pointLight2.color.setHex(0x008f11);
-        pointLight3.color.setHex(0x003b00);
-        spotlight.color.setHex(0x00ff41);
-    } else if (brand === 'logistics') {
-        scene.fog.color.setHex(0x000b1a);
-        renderer.setClearColor(0x000612, 1.0);
-        pointLight1.color.setHex(0x0055ff);
-        pointLight2.color.setHex(0x0088ff);
-        pointLight3.color.setHex(0x0033aa);
-        spotlight.color.setHex(0x66ccff);
-    } else { // default
-        scene.fog.color.setHex(0x06020c); 
-        renderer.setClearColor(0x040008, 1.0);
-        pointLight1.color.setHex(0x00f2ff);
-        pointLight2.color.setHex(0x7000ff);
-        pointLight3.color.setHex(0xff00ff);
-        spotlight.color.setHex(0xffffff);
-    }
-}
-
-export function rebuildShapes(brand, theme, isDark) {
-    cargoBoxes.forEach(box => {
-        const index = Math.floor(Math.random() * theme.stars.length);
-        const hexColor = theme.stars[index];
-        box.material.color.setHex(hexColor);
-        box.material.emissive.setHex(hexColor);
-        if (box.children[0]) {
-            box.children[0].material.color.setHex(hexColor);
-        }
-    });
-}
-
-export function updateStarColors(palette, isDark) {
-    const colors = palette || [0x00f2ff, 0x7000ff, 0x00ff41];
-    pointLight1.color.setHex(colors[0]);
-    pointLight2.color.setHex(colors[1 % colors.length]);
-    pointLight3.color.setHex(colors[2 % colors.length]);
-}
-
-let speedMultiplier = 1;
-export function setTargetSpeed(s) {
-    speedMultiplier = s > 1 ? 4 : 1; 
-}
-export function getTargetSpeed() {
-    return speedMultiplier > 1 ? 10 : 0.2;
-}
-
-// --- ANIMATION LOOP ---
-function animate() {
-    requestAnimationFrame(animate);
-    
-    if (currentBrand === 'matrix') drawMatrixRain();
-
-    const time = Date.now() * 0.001;
-
-    // 1. Conveyor Coca-Cola Crates movement
-    conveyorBoxes.forEach(crate => {
-        crate.position.z += crate.userData.speed * speedMultiplier;
-        if (crate.position.z > crate.userData.zMax) {
-            crate.position.z = crate.userData.zMin;
-        }
-    });
-
-    // 2. AGV robots movement
-    agvRobots.forEach(agv => {
-        agv.position.z += agv.userData.speed * agv.userData.dirZ * speedMultiplier;
-        agv.userData.wheels.forEach(w => {
-            w.rotation.x += 0.08 * agv.userData.dirZ * speedMultiplier;
-        });
-
-        if (agv.position.z > agv.userData.zMax) {
-            agv.userData.dirZ = -1;
-        } else if (agv.position.z < agv.userData.zMin) {
-            agv.userData.dirZ = 1;
-        }
-    });
-
-    // 3. Gantry crane movement
-    if (gantryCraneMesh) {
-        const parent = gantryCraneMesh.parent;
-        parent.position.z += parent.userData.speedZ * parent.userData.dirZ;
-        if (parent.position.z > parent.userData.zMax || parent.position.z < parent.userData.zMin) {
-            parent.userData.dirZ *= -1;
-        }
-        
-        gantryCraneMesh.position.x += parent.userData.speedX * parent.userData.dirX;
-        if (gantryCraneMesh.position.x > parent.userData.xMax || gantryCraneMesh.position.x < parent.userData.xMin) {
-            parent.userData.dirX *= -1;
-        }
-    }
-
-    // 4. Laser sweep scanning
-    if (laserSweepMesh) {
-        // Sweep scanning between Zone 2 positions Z = 20 to Z = 70
-        laserSweepMesh.position.z = 45 + Math.sin(time * 0.8) * 25;
-        laserSweepMesh.material.opacity = 0.20 + Math.sin(time * 5) * 0.08;
-    }
-
-    // 5. Pulsing server LED lights (Zone 4)
-    serverLEDs.forEach((led, i) => {
-        // Toggle opacity or color dynamically to simulate data packets being read
-        if (Math.random() < 0.02) {
-            led.material.opacity = Math.random() > 0.5 ? 1.0 : 0.2;
-        }
-    });
-
-    // 6. Holographic panels slow floating rotation
-    if (wmsPanelMesh) wmsPanelMesh.position.y = 8 + Math.sin(time * 1.0) * 0.4;
-    if (cokePanelMesh) cokePanelMesh.position.y = 5 + Math.sin(time * 0.8) * 0.3;
-    if (aiPanelMesh) aiPanelMesh.position.y = 10 + Math.sin(time * 1.2) * 0.5;
-
-    // 7. Pulsing shelf cargo glow
-    cargoBoxes.forEach((box, i) => {
-        const pulse = Math.sin(time * 1.5 + i) * 0.12 + 0.15;
-        box.material.emissiveIntensity = pulse;
-    });
-
-    // 8. Drift text particles
-    for (let i = textParticles.length - 1; i >= 0; i--) {
-        const mesh = textParticles[i];
-        mesh.position.x += mesh.userData.vx;
-        mesh.position.y += mesh.userData.vy;
-        mesh.position.z += mesh.userData.vz;
-        mesh.material.opacity *= mesh.userData.fade;
-        
-        if (mesh.material.opacity < 0.06) {
-            scene.remove(mesh);
-            textParticles.splice(i, 1);
-            addTextParticle();
-        }
-    }
-
-    // 9. Logistics global network packets animations
-    animateNetworkPackets();
-
-    // 10. Dynamic camera spline flight based on scroll position
-    smoothScrollPercent += (scrollPercent - smoothScrollPercent) * 0.08;
-    const camTransform = interpolateCamera(smoothScrollPercent);
-    
-    // Apply mouse parallax micro-interaction
-    const parallaxX = mouseX * 2.5;
-    const parallaxY = mouseY * 2.5;
-    camera.position.x = camTransform.cam.x + parallaxX;
-    camera.position.y = camTransform.cam.y + parallaxY;
-    camera.position.z = camTransform.cam.z;
-    camera.lookAt(camTransform.look);
+    // 12. Camera flight
+    const xf = interpolateCam(smoothScroll);
+    camera.position.x = xf.cam.x + mouseX * 2.2;
+    camera.position.y = xf.cam.y + mouseY * 1.8;
+    camera.position.z = xf.cam.z;
+    camera.lookAt(xf.look);
 
     renderer.render(scene, camera);
 }
 animate();
 
-// --- EVENT LISTENERS ---
+// ─── EVENTS ───────────────────────────────────────────────────────────────────
 window.addEventListener('mousemove', e => {
-    mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-    mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+    mouseX =  (e.clientX / innerWidth  * 2 - 1);
+    mouseY = -(e.clientY / innerHeight * 2 - 1);
 });
-
 window.addEventListener('scroll', () => {
-    scrollY = window.scrollY;
-    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-    scrollPercent = totalHeight <= 0 ? 0 : scrollY / totalHeight;
+    const total = document.documentElement.scrollHeight - innerHeight;
+    scrollPercent = total > 0 ? window.scrollY / total : 0;
 });
-
 window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    resizeMatrix();
+    renderer.setSize(innerWidth, innerHeight);
 });
 
+// ─── EXPORTS (used by main.js) ────────────────────────────────────────────────
+export function setGalaxyState(brand, isDark) {}
+export function rebuildShapes(brand, theme, isDark) {}
+export function updateStarColors(palette, isDark) {}
+export function setTargetSpeed(s) {}
+export function getTargetSpeed() { return 0.2; }
 export function takeScreenshot() {
     renderer.render(scene, camera);
     return renderer.domElement.toDataURL('image/png');

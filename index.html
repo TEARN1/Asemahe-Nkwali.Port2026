@@ -4,154 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Asemahle Nkwali | Hybrid Operational Technologist & Systems Architect</title>
-    <meta name="description" content="Asemahle Nkwali is a Systems Engineer and GenAI Architect specializing in supply chain optimization, WMS/ERP administration, and full-stack development.">
-    
-    <!-- Open Graph / Facebook -->
+    <meta name="description" content="Asemahle Nkwali — Systems Engineer & GenAI Architect specializing in supply chain optimization, WMS/ERP, and full-stack development.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tearn1.github.io/Asemahe-Nkwali.Port2026/">
-    <meta property="og:title" content="Asemahle Nkwali | Hybrid Operational Technologist">
-    <meta property="og:description" content="Bridging physical operations and intelligent digital infrastructure through systems engineering and GenAI.">
+    <meta property="og:title" content="Asemahle Nkwali | Systems Architect">
+    <meta property="og:description" content="Bridging physical operations and intelligent digital infrastructure.">
     <meta property="og:image" content="https://tearn1.github.io/Asemahe-Nkwali.Port2026/profile.jpg">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://tearn1.github.io/Asemahe-Nkwali.Port2026/">
-    <meta property="twitter:title" content="Asemahle Nkwali | Hybrid Operational Technologist">
-    <meta property="twitter:description" content="Bridging physical operations and intelligent digital infrastructure through systems engineering and GenAI.">
-    <meta property="twitter:image" content="https://tearn1.github.io/Asemahe-Nkwali.Port2026/profile.jpg">
-
-    <!-- JSON-LD Schema -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Asemahle Nkwali",
-      "jobTitle": "Systems Architect",
-      "url": "https://tearn1.github.io/Asemahe-Nkwali.Port2026/",
-      "sameAs": [
-        "https://github.com/TEARN1",
-        "https://www.linkedin.com/in/asemahlenkwali-5538731b8"
-      ],
-      "knowsAbout": ["WMS", "ERP", "MS Dynamics 365", "Generative AI", "Supply Chain Optimization", "Full-Stack Engineering"]
-    }
+    {"@context":"https://schema.org","@type":"Person","name":"Asemahle Nkwali","jobTitle":"Systems Architect","url":"https://tearn1.github.io/Asemahe-Nkwali.Port2026/","sameAs":["https://github.com/TEARN1","https://www.linkedin.com/in/asemahlenkwali-5538731b8"],"knowsAbout":["WMS","ERP","MS Dynamics 365","Generative AI","Supply Chain Optimization","Full-Stack Engineering"]}
     </script>
-
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Courier+Prime&display=swap" rel="stylesheet" crossorigin>
-
-    <!-- External Styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700;900&family=Courier+Prime&display=swap" rel="stylesheet" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
-
-    <!-- Supabase SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- Resilience: No-JS Fallback -->
-    <noscript>
-        <style>
-            .locked { overflow: visible !important; }
-            #preloader, #gatekeeper-overlay { display: none !important; }
-            body { background: #050505 !important; color: #fff !important; }
-        </style>
-        <div style="padding: 2rem; text-align: center; background: #000; color: #00f2ff; font-family: sans-serif;">
-            <h1>Asemahle Nkwali | Systems Architect</h1>
-            <p>JavaScript is required for the full immersive experience. Please enable it or contact me at asemahlenkwali@gmail.com.</p>
-        </div>
-    </noscript>
-
-    <!-- Defensive Programming & A11y Style -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <noscript><style>.locked{overflow:visible!important}#preloader{display:none!important}body{background:#050505!important;color:#fff!important}</style></noscript>
     <script>
-        // Defensive Programming: Auto-unlock if scripts take too long
         setTimeout(() => {
-            const body = document.body;
-            if (body && body.classList.contains('locked')) {
-                console.warn('System: Asset load timeout. Forcing unlock for accessibility.');
-                body.classList.remove('locked');
-                const preloader = document.getElementById('preloader');
-                if (preloader) preloader.style.display = 'none';
+            const b = document.body;
+            if (b && b.classList.contains('locked')) {
+                b.classList.remove('locked');
+                const p = document.getElementById('preloader');
+                if (p) p.style.display = 'none';
             }
         }, 5000);
     </script>
     <style>
-        /* Professional Empathy: Respect User Motion Preferences */
         @media (prefers-reduced-motion: reduce) {
-            .glitch, .glitch::before, .glitch::after {
-                animation: none !important;
-                text-shadow: none !important;
-            }
-            #matrix-canvas, #canvas-container, .wind-active {
-                display: none !important;
-            }
-            .reveal {
-                opacity: 1 !important;
-                transform: none !important;
-                transition: none !important;
-            }
+            .glitch,.glitch::before,.glitch::after{animation:none!important;text-shadow:none!important}
+            #canvas-container{display:none!important}
+            .reveal{opacity:1!important;transform:none!important;transition:none!important}
         }
     </style>
-
-    <!-- EmailJS SDK -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
 <body class="locked">
     <div id="scroll-progress"></div>
 
-    <!-- Gatekeeper Overlay -->
-    <div id="gatekeeper-overlay">
-        <div class="gatekeeper-card">
-            <h2>Access Clearance</h2>
-            <p>Please provide your details to unlock the Logistics-Tech Portfolio.</p>
-            <div class="gatekeeper-form">
-                <input type="text" id="visitor_name" placeholder="Full Name" required>
-                <input type="email" id="visitor_email" placeholder="Email Address" required>
-                <input type="tel" id="visitor_phone" placeholder="Contact Number" required>
-                <button class="gatekeeper-btn" id="unlock-btn">Request Access</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Preloader -->
     <div id="preloader">
-        <h2 style="color: #fff; letter-spacing: 5px; font-weight: 300;">SYSTEM BOOT</h2>
+        <h2 style="color:#fff;letter-spacing:6px;font-weight:300;font-size:1rem;">SYSTEM BOOT</h2>
         <div class="loader-bar"><div class="loader-progress" id="progress-bar"></div></div>
-        <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.8rem;">Loading Assets...</p>
+        <p style="color:#555;margin-top:10px;font-size:0.75rem;font-family:monospace;">Initialising 3D Warehouse Environment...</p>
     </div>
 
-    <!-- Custom Cursor Elements -->
+    <!-- Custom Cursor -->
     <div class="cursor-dot" data-cursor-dot></div>
     <div class="cursor-outline" data-cursor-outline></div>
 
     <!-- 3D Canvas -->
     <div id="canvas-container"></div>
-    <button id="recruiter-btn" title="Highlight key recruiter sections">Fast-Track for Recruiters ⚡</button>
-    <div id="diagnostic-overlay"></div>
-
-    <div class="shipment-tracker" id="shipment-tracker">
-        <h4 style="font-size: 0.8rem; margin-bottom: 1rem; color: var(--primary);">Live Shipment #AS-2026</h4>
-        <div class="tracker-step" id="step-1">Dispatch Hub (Midrand)</div>
-        <div class="tracker-step" id="step-2">Primary Distribution (PD)</div>
-        <div class="tracker-step" id="step-3">DC Arrival (CCBSA)</div>
-        <div class="tracker-step" id="step-4">Secondary Distribution (SD)</div>
-        <div class="tracker-step" id="step-5">Final Delivery</div>
-    </div>
-
-    <!-- Matrix Rain Overlay -->
-    <canvas id="matrix-canvas"></canvas>
-
-    <!-- Preview Modal -->
-    <div id="preview-modal">
-        <button id="close-preview" aria-label="Close Preview" style="position:absolute; top:20px; right:30px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;">✕</button>
-        <iframe id="preview-frame" title="Project Preview" style="width:90%; height:80%; border:1px solid var(--primary); background:#fff;"></iframe>
-        <p style="color:#fff; margin-top:10px;">Live Preview Mode</p>
-    </div>
-
-    <!-- Music Player -->
-    <div id="music-player">
-        <button id="play-music-btn" aria-label="Toggle Background Music" style="background:none; padding:0; font-size:1.2rem;">▶</button>
-        <div style="font-size:0.8rem; color:var(--text-muted);">Lo-Fi Radio <span style="color:var(--primary);">OFFLINE</span></div>
-        <audio id="bg-music" loop src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3"></audio>
-    </div>
 
     <!-- Navigation -->
     <header>
@@ -159,28 +60,18 @@
             <div class="logo">ASEMAHLE<span>NKWALI</span></div>
             <div class="hamburger" id="hamburger-btn" aria-label="Open Menu" aria-expanded="false" role="button">☰</div>
             <div class="nav-links">
-                <div class="focus-toggle">
-                    <span class="focus-label active" id="label-logistics">Logistics</span>
-                    <input type="checkbox" id="focus-slider" aria-label="Toggle between Logistics and Tech focus">
-                    <span class="focus-label" id="label-tech">Tech</span>
-                </div>
-                <div class="weather-widget" id="weather-widget">
-                    <span id="local-time">00:00</span>
-                    <span style="color:var(--primary);">MIDRAND, ZA</span>
-                    <button id="audio-toggle-btn" style="background:none; border:none; color:inherit; cursor:pointer; font-size:1rem; margin-left:10px;" title="Toggle Environmental Audio">🔊</button>
-                </div>
-                <address style="display: contents; font-style: normal;">
-                    <a href="https://github.com/TEARN1" target="_blank" title="GitHub" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://www.linkedin.com/in/asemahlenkwali-5538731b8" target="_blank" title="LinkedIn" rel="noopener noreferrer">LinkedIn</a>
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+                <address style="display:contents;font-style:normal;">
+                    <a href="https://github.com/TEARN1" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/asemahlenkwali-5538731b8" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 </address>
-                <div class="theme-controls">
-                    <select id="brand-select" aria-label="Select Theme">
-                        <option value="default">Nebula (Default)</option>
-                        <option value="terminal">Terminal (Dev)</option>
-                        <option value="logistics">Logistics Blue</option>
-                    </select>
-                    <button id="mode-toggle" aria-label="Toggle Dark/Light Mode">☀</button>
-                    <button id="screenshot-btn" aria-label="Save Hologram Screenshot" title="Save Hologram">📷</button>
+                <div class="nav-right">
+                    <span id="local-time" style="font-size:0.8rem;color:var(--primary);font-family:monospace;">00:00</span>
+                    <button id="mode-toggle" aria-label="Toggle Dark/Light Mode" title="Toggle theme">☀</button>
                 </div>
             </div>
         </nav>
@@ -189,109 +80,107 @@
     <main id="main-content">
         <!-- Hero -->
         <section class="hero container" aria-labelledby="hero-heading">
-            <div style="position: relative;">
-                <img src="profile.jpg" alt="Asemahle Nkwali - Systems Engineer" class="profile-photo reveal" style="width: 140px; height: 140px; object-fit: cover; border-radius: 50%; border: 4px solid var(--primary); box-shadow: 0 4px 24px rgba(0,0,0,0.25); margin-bottom: 1.5rem;" />
+            <div style="position:relative;display:inline-block;">
+                <img src="profile.jpg" alt="Asemahle Nkwali — Systems Engineer" class="profile-photo reveal"
+                    style="width:140px;height:140px;object-fit:cover;border-radius:50%;border:3px solid var(--primary);box-shadow:0 0 40px rgba(0,242,255,0.25);margin-bottom:1.5rem;" />
                 <div class="profile-hud">
-                    <div class="hud-stat" style="top: 10%; right: -60px;">STATUS: ACTIVE</div>
-                    <div class="hud-stat" style="bottom: 10%; left: -60px;">LOC: MIDRAND, ZA</div>
-                    <div class="hud-stat mode-specific-stat" style="top: 50%; right: -80px;">DATA_FLOW: NOMINAL</div>
+                    <div class="hud-stat" style="top:10%;right:-55px;">STATUS: ACTIVE</div>
+                    <div class="hud-stat" style="bottom:10%;left:-55px;">LOC: MIDRAND, ZA</div>
                 </div>
             </div>
-            <div id="hero-log" style="font-family:'Courier Prime', monospace; color:var(--primary); font-size:0.7rem; margin-bottom:1rem; min-height:1rem;"></div>
+            <div id="hero-log" style="font-family:'Courier Prime',monospace;color:var(--primary);font-size:0.7rem;margin-bottom:1rem;min-height:1rem;"></div>
             <h1 id="hero-heading" class="glitch" data-text="Hybrid Operational Technologist">Hybrid Operational Technologist</h1>
-            <p style="color: var(--primary); font-weight: 600; margin-bottom: 0.5rem; letter-spacing: 2px;">Systems Engineer | GenAI Architect | Logistics Optimization Specialist</p>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Bridging physical operations (Coca-Cola) and intelligent digital infrastructure.</p>
-            <blockquote class="reveal" style="font-size:1.1rem;line-height:1.7;margin:1.5rem 0 2.5rem 0;padding-left:1.5rem;border-left:4px solid var(--primary);background:rgba(0,0,0,0.05)" lang="en">
-                "Expert in WMS/ERP administration and Full-Stack Engineering, reducing decision latency by 40% through custom data visualization. Architecting the next generation of supply chain intelligence through decentralized networking and neuro-symbolic AI."
-            </blockquote>
-            <div id="live-experience" style="font-family:'Courier Prime', monospace; color:var(--primary); font-size:0.8rem; margin-bottom:1.5rem;">CCBSA SERVICE TIME: <span id="exp-timer">Loading...</span></div>
+            <p style="color:var(--primary);font-weight:600;margin-bottom:1.2rem;letter-spacing:2px;font-size:0.95rem;">Systems Engineer &nbsp;|&nbsp; GenAI Architect &nbsp;|&nbsp; Logistics Optimization Specialist</p>
+
+            <!-- Key Stats Grid -->
+            <div class="hero-stats reveal">
+                <div class="stat-card">
+                    <span class="stat-number">99.5<span class="stat-unit">%</span></span>
+                    <span class="stat-label">Inventory Accuracy</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">40<span class="stat-unit">%</span></span>
+                    <span class="stat-label">Latency Reduction</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">6<span class="stat-unit">h/wk</span></span>
+                    <span class="stat-label">Capacity Recaptured</span>
+                </div>
+            </div>
+
+            <div id="live-experience" style="font-family:'Courier Prime',monospace;color:var(--primary);font-size:0.75rem;margin-bottom:1.5rem;opacity:0.8;">CCBSA SERVICE: <span id="exp-timer">Loading...</span></div>
             <div class="hero-btns reveal">
-                <button class="btn" id="warpBtn">View System Metrics</button>
-                <button class="btn" onclick="window.print()" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Download PDF CV</button>
+                <a href="#projects" class="btn" id="warpBtn">View My Work</a>
+                <button class="btn btn-ghost" onclick="window.print()">Download CV</button>
             </div>
         </section>
 
         <!-- About & Skills -->
         <section id="about" class="container" aria-labelledby="summary-heading">
             <h2 id="summary-heading" class="section-title reveal">Professional Summary</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; align-items: start;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4rem;align-items:start;">
                 <div>
-                    <p id="hacker-bio" style="line-height: 1.8; color: var(--text-muted); margin-bottom: 2rem; cursor: pointer;" title="Click to decode">
-                        High-leverage Technologist bridging the gap between high-velocity physical operations (Coca-Cola) and intelligent digital infrastructure. Expert in <b data-tooltip="Warehouse Management System">WMS</b>/<b data-tooltip="Enterprise Resource Planning">ERP</b> administration and Full-Stack Engineering, recently certified in Generative AI for Software Engineers. Proven track record of reducing decision latency by 40% through custom data visualization and automating workflows to recapture 6+ hours of operational capacity weekly.
+                    <p style="line-height:1.9;color:var(--text-muted);margin-bottom:2rem;">
+                        High-leverage Technologist bridging high-velocity physical operations (Coca-Cola) and intelligent digital infrastructure.
+                        Expert in <strong>WMS</strong>/<strong>ERP</strong> administration and Full-Stack Engineering.
+                        Certified in Generative AI for Software Engineers. Proven track record of reducing decision latency by 40%
+                        and recapturing 6+ hours of operational capacity weekly through automation.
                     </p>
-
-                    <!-- System Map Diagram -->
                     <div class="system-map reveal">
-                        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="System Architecture Diagram: Bridging Physical and Digital Operations">
+                        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="System Architecture Diagram">
                             <title>System Architecture Diagram</title>
-                            <defs>
-                                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
-                                    <polygon points="0 0, 10 3.5, 0 7" fill="var(--primary)" />
-                                </marker>
-                            </defs>
-                            <!-- Nodes -->
-                            <rect x="20" y="60" width="140" height="80" rx="10" class="map-node" />
+                            <defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="var(--primary)"/></marker></defs>
+                            <rect x="20" y="60" width="140" height="80" rx="10" class="map-node"/>
                             <text x="90" y="105" text-anchor="middle" class="map-text">Physical Warehouse</text>
-
-                            <rect x="340" y="60" width="140" height="80" rx="10" class="map-node" />
+                            <rect x="340" y="60" width="140" height="80" rx="10" class="map-node"/>
                             <text x="410" y="105" text-anchor="middle" class="map-text">Digital SCM (MSD 365)</text>
-
-                            <!-- Bridge -->
-                            <path d="M 160 100 L 330 100" class="map-arrow" />
-                            <text x="250" y="90" text-anchor="middle" class="map-text" style="font-size:12px; fill:var(--primary);">Hybrid Bridge</text>
+                            <path d="M 160 100 L 330 100" class="map-arrow"/>
+                            <text x="250" y="88" text-anchor="middle" class="map-text" style="font-size:11px;fill:var(--primary);">Hybrid Bridge</text>
                         </svg>
                     </div>
                 </div>
                 <div id="skills" class="reveal">
-                    <h3 style="margin-bottom: 1.5rem;">System Architecture & Core Competencies</h3>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <h3 style="margin-bottom:1.5rem;">Core Competencies</h3>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2rem;">
                         <div>
-                            <h4 style="color: var(--primary); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 1rem;">Operational Infrastructure</h4>
-                            <ul style="list-style: none; font-size: 0.9rem; line-height: 2; color: var(--text-muted); font-family: 'Courier Prime', monospace;">
-                                <li>• MSD 365 / ERP Architecture</li>
-                                <li>• WMS Workflow Optimization</li>
-                                <li>• Data Governance & SQL Analytics</li>
-                                <li>• Inventory Control & RCA</li>
+                            <h4 style="color:var(--primary);font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem;">Operational</h4>
+                            <ul style="list-style:none;font-size:0.88rem;line-height:2.1;color:var(--text-muted);font-family:'Courier Prime',monospace;">
+                                <li>MSD 365 / ERP Architecture</li>
+                                <li>WMS Workflow Optimization</li>
+                                <li>Data Governance & SQL</li>
+                                <li>Inventory Control & RCA</li>
                             </ul>
                         </div>
                         <div>
-                            <h4 style="color: var(--primary); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 1rem;">Intelligent Layer</h4>
-                            <ul style="list-style: none; font-size: 0.9rem; line-height: 2; color: var(--text-muted); font-family: 'Courier Prime', monospace;">
-                                <li>• GenAI / Agentic Frameworks</li>
-                                <li>• Full-Stack TS (Node/React)</li>
-                                <li>• 3D Data Visualization</li>
-                                <li>• Neuro-symbolic Logic</li>
+                            <h4 style="color:var(--primary);font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem;">Intelligent Layer</h4>
+                            <ul style="list-style:none;font-size:0.88rem;line-height:2.1;color:var(--text-muted);font-family:'Courier Prime',monospace;">
+                                <li>GenAI / Agentic Frameworks</li>
+                                <li>Full-Stack TS (Node/React)</li>
+                                <li>3D Data Visualization</li>
+                                <li>Neuro-symbolic Logic</li>
                             </ul>
                         </div>
                     </div>
-
-                    <h3 style="margin: 2rem 0 1rem 0; font-size: 1rem; color: var(--primary);">Tooling & Ecosystem</h3>
-                    <div class="skills-grid" style="opacity: 0.8; font-size: 0.8rem;">
+                    <h3 style="margin:2rem 0 1rem;font-size:0.95rem;color:var(--primary);">Tooling & Ecosystem</h3>
+                    <div class="skills-grid">
                         <span class="skill-tag">Claude</span>
                         <span class="skill-tag">Gemini</span>
                         <span class="skill-tag">GitHub Copilot</span>
                         <span class="skill-tag">Android Studio</span>
                         <span class="skill-tag">IntelliJ</span>
                         <span class="skill-tag">VS Code</span>
-                        <span class="skill-tag">Lovable</span>
-                        <span class="skill-tag">v0 (Vercel)</span>
+                        <span class="skill-tag">Blue Yonder</span>
+                        <span class="skill-tag">MSD 365</span>
                     </div>
-
-                    <!-- Radar Chart -->
                     <div class="radar-chart reveal">
-                        <svg viewBox="0 0 200 200" role="img" aria-label="Skills Radar Chart: Expertise Distribution">
+                        <svg viewBox="0 0 200 200" role="img" aria-label="Skills Radar">
                             <title>Skills Distribution Radar</title>
-                            <!-- Grid -->
-                            <circle cx="100" cy="100" r="80" class="radar-grid" />
-                            <circle cx="100" cy="100" r="60" class="radar-grid" />
-                            <circle cx="100" cy="100" r="40" class="radar-grid" />
-                            <line x1="100" y1="20" x2="100" y2="180" class="radar-grid" />
-                            <line x1="20" y1="100" x2="180" y2="100" class="radar-grid" />
-
-                            <!-- Polygon (Hardcoded for now, can be dynamic) -->
-                            <polygon points="100,30 170,100 100,160 40,100" class="radar-poly" />
-
-                            <!-- Labels -->
+                            <circle cx="100" cy="100" r="80" class="radar-grid"/>
+                            <circle cx="100" cy="100" r="60" class="radar-grid"/>
+                            <circle cx="100" cy="100" r="40" class="radar-grid"/>
+                            <line x1="100" y1="20" x2="100" y2="180" class="radar-grid"/>
+                            <line x1="20" y1="100" x2="180" y2="100" class="radar-grid"/>
+                            <polygon points="100,30 170,100 100,160 40,100" class="radar-poly"/>
                             <text x="100" y="15" text-anchor="middle" class="radar-label">Logistics</text>
                             <text x="185" y="105" text-anchor="start" class="radar-label">Frontend</text>
                             <text x="100" y="195" text-anchor="middle" class="radar-label">Architecture</text>
@@ -305,49 +194,45 @@
         <!-- Professional Experience -->
         <section id="experience" class="container" aria-labelledby="experience-heading">
             <h2 id="experience-heading" class="section-title reveal">Professional Experience</h2>
-
             <div class="career-grid">
-                <div class="card reveal wind-affected">
+                <div class="card reveal">
                     <h3>Logistics Support Controller (Planning)</h3>
-                    <p style="color: var(--primary); font-size: 0.9rem; margin-bottom: 0.5rem;">The Coca-Cola Company | May 2025 - Present</p>
+                    <p style="color:var(--primary);font-size:0.85rem;margin-bottom:0.5rem;">The Coca-Cola Company | May 2025 – Present</p>
                     <ul class="career-list">
-                        <li><b>Operational Planning:</b> Convert weekly forecasts into SKU/line plans (98% OTD).</li>
-                        <li><b>System Optimization:</b> Monitor OOS, safety stock, and master data via MSD 365.</li>
-                        <li><b>Variance Analysis:</b> Track Plan vs Actual and USLE variances for corrective action.</li>
+                        <li><strong>Operational Planning:</strong> Convert weekly forecasts into SKU/line plans achieving 98% OTD.</li>
+                        <li><strong>System Optimization:</strong> Monitor OOS, safety stock, and master data via MSD 365.</li>
+                        <li><strong>Variance Analysis:</strong> Track Plan vs Actual and USLE variances for corrective action.</li>
                     </ul>
-                    <!-- Anime Conveyor -->
                     <div class="anime-scene" title="Coca-Cola Production Planning Simulation">
                         <div class="conveyor-belt"></div>
-                        <div class="bottle" style="animation-delay: 0s;"></div>
-                        <div class="bottle" style="animation-delay: 1.5s;"></div>
-                        <div class="bottle" style="animation-delay: 3s;"></div>
-                        <div class="bottle" style="animation-delay: 4.5s;"></div>
+                        <div class="bottle" style="animation-delay:0s;"></div>
+                        <div class="bottle" style="animation-delay:1.5s;"></div>
+                        <div class="bottle" style="animation-delay:3s;"></div>
                     </div>
                 </div>
-                <div class="card reveal wind-affected">
+                <div class="card reveal">
                     <h3>Inventory & Operations Specialist</h3>
-                    <p style="color: var(--primary); font-size: 0.9rem; margin-bottom: 0.5rem;">The Coca-Cola Company | May 2024 - Apr 2025</p>
+                    <p style="color:var(--primary);font-size:0.85rem;margin-bottom:0.5rem;">The Coca-Cola Company | May 2024 – Apr 2025</p>
                     <ul class="career-list">
-                        <li><b>Inventory Accuracy:</b> Maintained 99.5% accuracy through counts and WMS fixes.</li>
-                        <li><b>Automation:</b> Reduced manual reconciliation by ~6 hours/week via scripts.</li>
-                        <li><b>Productivity:</b> 12% increase in pick productivity via route sequencing.</li>
+                        <li><strong>Inventory Accuracy:</strong> Maintained 99.5% accuracy through counts and WMS fixes.</li>
+                        <li><strong>Automation:</strong> Reduced manual reconciliation by ~6 hours/week via scripts.</li>
+                        <li><strong>Productivity:</strong> 12% increase in pick productivity via route sequencing.</li>
                     </ul>
-                    <!-- Anime Inventory -->
                     <div class="anime-scene" title="Warehouse Ops Simulation">
                         <div class="box-stack">
-                            <div class="anime-box" style="animation-delay: 0s;"></div>
-                            <div class="anime-box" style="animation-delay: 0.2s;"></div>
-                            <div class="anime-box" style="animation-delay: 0.4s;"></div>
+                            <div class="anime-box" style="animation-delay:0s;"></div>
+                            <div class="anime-box" style="animation-delay:0.2s;"></div>
+                            <div class="anime-box" style="animation-delay:0.4s;"></div>
                         </div>
                         <div class="coded-icon icon-db"></div>
                     </div>
                 </div>
-                <div class="card reveal wind-affected">
+                <div class="card reveal">
                     <h3>Management Certificate Learnership</h3>
-                    <p style="color: var(--primary); font-size: 0.9rem; margin-bottom: 0.5rem;">CCBSA | Oct 2023 - Oct 2026 (Expected)</p>
+                    <p style="color:var(--primary);font-size:0.85rem;margin-bottom:0.5rem;">CCBSA | Oct 2023 – Oct 2026 (Expected)</p>
                     <ul class="career-list">
-                        <li><b>Process Mapping:</b> Identified dispatch bottlenecks to improve fleet loading.</li>
-                        <li><b>Audit Control:</b> Fixed data feed issues to reduce KPI refresh latency.</li>
+                        <li><strong>Process Mapping:</strong> Identified dispatch bottlenecks to improve fleet loading.</li>
+                        <li><strong>Audit Control:</strong> Fixed data feed issues to reduce KPI refresh latency.</li>
                     </ul>
                     <div class="anime-scene">
                         <div class="icon-chart coded-icon" style="height:30px;">
@@ -355,7 +240,6 @@
                             <div class="chart-line" style="animation-delay:0.2s;"></div>
                             <div class="chart-line" style="animation-delay:0.4s;"></div>
                         </div>
-                        <div style="position:absolute; bottom:15px; left:15px; font-family:monospace; font-size:0.6rem; color:var(--primary); opacity:0.5;">EXEC: strategy_optimization.exe</div>
                     </div>
                 </div>
             </div>
@@ -364,399 +248,218 @@
         <!-- Systems & Projects -->
         <section id="projects" class="container" aria-labelledby="projects-heading">
             <h2 id="projects-heading" class="section-title reveal">Technical Systems & Repositories</h2>
-
             <div class="filter-bar reveal">
                 <button class="filter-btn active" data-filter="all">All Systems</button>
                 <button class="filter-btn" data-filter="ai">AI & Logic</button>
-                <button class="filter-btn" data-filter="logistics">Logistics Ops</button>
+                <button class="filter-btn" data-filter="logistics">Logistics</button>
                 <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
             </div>
-
             <div class="project-grid">
-                <!-- Project: Nomimi AI -->
-                <div class="project-card-container reveal wind-affected" data-tags="ai logic architecture">
+
+                <!-- Nomimi AI -->
+                <div class="project-card-container reveal" data-tags="ai logic architecture">
                     <div class="project-card-inner">
                         <div class="project-card-front card">
-                            <div>
-                                <h3>Nomimi AI | Lead Architect</h3>
-                                <div class="card-tech">
-                                    <span class="tech-mini">Neuro-symbolic Engine</span>
-                                    <span class="tech-mini">Data Integration</span>
-                                </div>
-                                <p>Developing a neuro-symbolic engine designed to plan and architect complex technological systems through an "Everything Layer".</p>
-                            </div>
-                            <div class="anime-scene">
-                                <div class="neural-net">
-                                    <div class="node" style="animation-delay: 0s;"></div>
-                                    <div class="node" style="animation-delay: 0.3s;"></div>
-                                    <div class="node" style="animation-delay: 0.6s;"></div>
-                                </div>
-                            </div>
+                            <div class="card-icon card-icon--ai"></div>
+                            <h3>Nomimi AI</h3>
+                            <div class="card-tech"><span class="tech-mini">Neuro-symbolic</span><span class="tech-mini">Data Integration</span></div>
+                            <p>Developing a neuro-symbolic AI engine designed to plan and architect complex systems through an "Everything Layer".</p>
                         </div>
                         <div class="project-card-back card">
                             <h3>System Core</h3>
-                            <p>Architecting an integration layer that merges symbolic logic with neural networks for high-precision decision mapping.</p>
-                            <div class="coded-icon icon-brain"></div>
+                            <p>Merges symbolic logic with neural networks for high-precision decision mapping across supply chain and tech domains.</p>
+                            <div class="anime-scene"><div class="neural-net"><div class="node" style="animation-delay:0s;"></div><div class="node" style="animation-delay:0.3s;"></div><div class="node" style="animation-delay:0.6s;"></div></div></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project: TheResident -->
-                <div class="project-card-container reveal wind-affected" data-tags="fullstack" data-url="https://github.com/TEARN1/TheResident">
+                <!-- TheResident -->
+                <div class="project-card-container reveal" data-tags="fullstack" data-url="https://github.com/TEARN1/TheResident">
                     <div class="project-card-inner">
                         <div class="project-card-front card">
-                            <div>
-                                <h3>TheResident</h3>
-                                <div class="card-tech">
-                                    <span class="tech-mini">TypeScript</span>
-                                    <span class="tech-mini">Next.js</span>
-                                    <span class="tech-mini">TailwindCSS</span>
-                                </div>
-                                <p>Premier social ecosystem for the ultra-elite. Vetted sanctuary strictly gated with verification checks and encrypted messaging.</p>
-                            </div>
-                            <div class="anime-scene">
-                                <div class="lock-icon" style="text-align: center; font-size: 2rem; margin-top: 10px;">🔒🛡️</div>
-                            </div>
+                            <div class="card-icon card-icon--security"></div>
+                            <h3>TheResident</h3>
+                            <div class="card-tech"><span class="tech-mini">TypeScript</span><span class="tech-mini">Next.js</span><span class="tech-mini">TailwindCSS</span></div>
+                            <p>Premier social ecosystem for the ultra-elite. Strictly gated with verification checks and encrypted messaging.</p>
                         </div>
                         <div class="project-card-back card">
                             <h3>Security & Privacy</h3>
-                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
-                                <li>Strict gatekeeper verification</li>
-                                <li>Encrypted chat channels</li>
-                                <li>Dynamic visual access badges</li>
-                            </ul>
-                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
+                            <ul class="card-list"><li>Strict gatekeeper verification</li><li>Encrypted chat channels</li><li>Dynamic visual access badges</li></ul>
+                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">View Repository</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project: Logistics KPI Dashboard -->
-                <div class="project-card-container reveal wind-affected" data-tags="react d3 logistics" data-url="https://tearn1.github.io/Logistics-Dashboard/">
+                <!-- Logistics KPI Dashboard -->
+                <div class="project-card-container reveal" data-tags="react d3 logistics" data-url="https://tearn1.github.io/Logistics-Dashboard/">
                     <div class="project-card-inner">
                         <div class="project-card-front card">
-                            <div>
-                                <h3>Logistics KPI Dashboard</h3>
-                                <div class="card-tech">
-                                    <span class="tech-mini">React</span>
-                                    <span class="tech-mini">D3.js</span>
-                                </div>
-                                <p>Real-time monitoring engine for warehouse throughput. Reduced decision latency by 40%.</p>
-                                <p style="color: var(--primary); font-weight: bold; font-size: 0.85rem;">⚡ 18% reduction in warehouse dwell time</p>
-                            </div>
+                            <div class="card-icon card-icon--chart"></div>
+                            <h3>Logistics KPI Dashboard</h3>
+                            <div class="card-tech"><span class="tech-mini">React</span><span class="tech-mini">D3.js</span></div>
+                            <p>Real-time monitoring engine for warehouse throughput. Reduced decision latency by 40%.</p>
+                            <p style="color:var(--primary);font-weight:700;font-size:0.82rem;margin-top:0.5rem;">⚡ 18% reduction in warehouse dwell time</p>
                         </div>
                         <div class="project-card-back card">
                             <h3>Technical Impact</h3>
-                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
-                                <li>Real-time Data Fetching</li>
-                                <li>Interactive D3 Charts</li>
-                                <li>Shortened decision windows by 40%</li>
-                            </ul>
-                            <div class="anime-scene" style="height:60px; display:flex; align-items:flex-end; gap:5px; padding:5px;">
-                                <div class="chart-bar" style="height: 40%; background:var(--primary); width:15%; animation: pulse 2s infinite;"></div>
-                                <div class="chart-bar" style="height: 70%; background:var(--primary); width:15%; animation: pulse 2s infinite 0.2s;"></div>
-                                <div class="chart-bar" style="height: 50%; background:var(--primary); width:15%; animation: pulse 2s infinite 0.4s;"></div>
-                            </div>
-                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">Launch Live Preview</button>
+                            <ul class="card-list"><li>Real-time Data Fetching</li><li>Interactive D3 Charts</li><li>Decision windows shortened 40%</li></ul>
+                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">Launch Preview</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project: The_Gruvs -->
-                <div class="project-card-container reveal wind-affected" data-tags="fullstack" data-url="https://github.com/TEARN1/The_Gruvs">
+                <!-- The_Gruvs -->
+                <div class="project-card-container reveal" data-tags="fullstack" data-url="https://github.com/TEARN1/The_Gruvs">
                     <div class="project-card-inner">
                         <div class="project-card-front card">
-                            <div>
-                                <h3>The_Gruvs</h3>
-                                <div class="card-tech">
-                                    <span class="tech-mini">JavaScript</span>
-                                    <span class="tech-mini">NodeJS</span>
-                                    <span class="tech-mini">WebSockets</span>
-                                </div>
-                                <p>Event planning and social ecosystem designed to reshape event coordination, real-time ticket sweeps, and interactive maps.</p>
-                            </div>
-                            <div class="anime-scene">
-                                <div class="neural-net">
-                                    <div class="node" style="animation-delay: 0.1s; background: #7000ff; left: 20%; top: 30%;"></div>
-                                    <div class="node" style="animation-delay: 0.5s; background: #00f2ff; left: 60%; top: 50%;"></div>
-                                </div>
-                            </div>
+                            <div class="card-icon card-icon--event"></div>
+                            <h3>The Gruvs</h3>
+                            <div class="card-tech"><span class="tech-mini">JavaScript</span><span class="tech-mini">NodeJS</span><span class="tech-mini">WebSockets</span></div>
+                            <p>Event planning ecosystem with real-time ticket sweeps, interactive maps, and room scheduling.</p>
                         </div>
                         <div class="project-card-back card">
                             <h3>Real-time Sync</h3>
-                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
-                                <li>WebSocket room scheduling</li>
-                                <li>Dynamic ticket ledger</li>
-                                <li>Geolocation maps</li>
-                            </ul>
-                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
+                            <ul class="card-list"><li>WebSocket room scheduling</li><li>Dynamic ticket ledger</li><li>Geolocation maps</li></ul>
+                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">View Repository</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project: ERP-Ase-system-2025-Dec -->
-                <div class="project-card-container reveal wind-affected" data-tags="fullstack logistics" data-url="https://github.com/TEARN1/ERP-Ase-system-2025-Dec">
+                <!-- ERP Ase System -->
+                <div class="project-card-container reveal" data-tags="fullstack logistics" data-url="https://github.com/TEARN1/ERP-Ase-system-2025-Dec">
                     <div class="project-card-inner">
                         <div class="project-card-front card">
-                            <div>
-                                <h3>ERP Ase System</h3>
-                                <div class="card-tech">
-                                    <span class="tech-mini">JavaScript</span>
-                                    <span class="tech-mini">SQL</span>
-                                    <span class="tech-mini">Express</span>
-                                </div>
-                                <p>Enterprise Resource Planning (ERP) platform coordinating invoices, customer distribution orders, and master inventory scheduling.</p>
-                            </div>
-                            <div class="anime-scene">
-                                <div class="coded-icon icon-db" style="top:10px;"></div>
-                            </div>
+                            <div class="card-icon card-icon--erp"></div>
+                            <h3>ERP Ase System</h3>
+                            <div class="card-tech"><span class="tech-mini">JavaScript</span><span class="tech-mini">SQL</span><span class="tech-mini">Express</span></div>
+                            <p>Enterprise Resource Planning platform coordinating invoices, distribution orders, and master inventory scheduling.</p>
                         </div>
                         <div class="project-card-back card">
                             <h3>Enterprise Core</h3>
-                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
-                                <li>Transaction registers</li>
-                                <li>Stock valuation reports</li>
-                                <li>Direct WMS sync gateway</li>
-                            </ul>
-                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
+                            <ul class="card-list"><li>Transaction registers</li><li>Stock valuation reports</li><li>Direct WMS sync gateway</li></ul>
+                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">View Repository</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project: Mobile Inventory Audit PWA -->
-                <div class="project-card-container reveal wind-affected" data-tags="fullstack logistics">
+                <!-- CCBSA Pickers Accelerator -->
+                <div class="project-card-container reveal" data-tags="logistics" data-url="https://github.com/TEARN1/CCBSA-Pickers-Accelerator">
                     <div class="project-card-inner">
                         <div class="project-card-front card">
-                            <div>
-                                <h3>Mobile Inventory Audit PWA</h3>
-                                <div class="card-tech">
-                                    <span class="tech-mini">PWA</span>
-                                    <span class="tech-mini">React</span>
-                                </div>
-                                <p>Scan-assisted audit tool that reduced cycle time by ~20%.</p>
-                            </div>
-                            <div class="anime-scene">
-                                <div class="coded-icon icon-db" style="right: auto; left: 20px;"></div>
-                                <div class="data-particle" style="top: 20px; right: 40px; animation-delay: 0s;"></div>
-                                <div class="data-particle" style="top: 40px; right: 60px; animation-delay: 0.5s;"></div>
-                            </div>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>Domain Impact</h3>
-                            <p>Reduced manual counting errors and streamlined the data sync with Blue Yonder.</p>
-                            <div class="coded-icon icon-db" style="width:30px; height:30px;"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project: CCBSA-Pickers-Accelerator -->
-                <div class="project-card-container reveal wind-affected" data-tags="logistics" data-url="https://github.com/TEARN1/CCBSA-Pickers-Accelerator">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div>
-                                <h3>CCBSA Pickers Accelerator</h3>
-                                <div class="card-tech">
-                                    <span class="tech-mini">HTML5</span>
-                                    <span class="tech-mini">CSS3</span>
-                                    <span class="tech-mini">JavaScript</span>
-                                </div>
-                                <p>Custom operational routing interface designed for pickers at Coca-Cola to optimize bin picking and truck load-times.</p>
-                            </div>
-                            <div class="anime-scene">
-                                <div class="forklift-anime" style="transform: scale(0.6); position:absolute; bottom: 20px;">
-                                    <div class="forklift-body"></div>
-                                    <div class="forklift-mast"></div>
-                                    <div class="forklift-fork"></div>
-                                </div>
-                            </div>
+                            <div class="card-icon card-icon--forklift"></div>
+                            <h3>CCBSA Pickers Accelerator</h3>
+                            <div class="card-tech"><span class="tech-mini">HTML5</span><span class="tech-mini">CSS3</span><span class="tech-mini">JavaScript</span></div>
+                            <p>Custom operational routing interface for Coca-Cola pickers to optimize bin picking and truck load-times.</p>
                         </div>
                         <div class="project-card-back card">
                             <h3>Operational Speedup</h3>
-                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
-                                <li>Optimized bay routing</li>
-                                <li>Pallet layout presets</li>
-                                <li>Real-time load indicators</li>
-                            </ul>
-                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
+                            <ul class="card-list"><li>Optimized bay routing</li><li>Pallet layout presets</li><li>Real-time load indicators</li></ul>
+                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">View Repository</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project: Tank Scheduling Optimizer -->
-                <div class="project-card-container reveal wind-affected" data-tags="logic logistics">
+                <!-- Mariclan Logistics -->
+                <div class="project-card-container reveal" data-tags="logistics" data-url="https://github.com/TEARN1/Mariclan-Logistics">
                     <div class="project-card-inner">
                         <div class="project-card-front card">
-                            <div>
-                                <h3>Tank & PD Slot Optimizer</h3>
-                                <div class="card-tech">
-                                    <span class="tech-mini">Rule Engine</span>
-                                    <span class="tech-mini">Logic</span>
-                                </div>
-                                <p>Rule-engine prototype projecting an 8-12% reduction in changeovers.</p>
-                            </div>
-                            <div class="anime-scene">
-                                <div class="box-stack">
-                                    <div class="anime-box" style="animation-delay: 0s;"></div>
-                                    <div class="anime-box" style="animation-delay: 1s;"></div>
-                                </div>
-                            </div>
+                            <div class="card-icon card-icon--truck"></div>
+                            <h3>Mariclan Logistics</h3>
+                            <div class="card-tech"><span class="tech-mini">HTML5</span><span class="tech-mini">CSS3</span><span class="tech-mini">JavaScript</span></div>
+                            <p>Logistics tracking platform mapping primary/secondary distribution routing, transit timetables, and cargo loads.</p>
                         </div>
                         <div class="project-card-back card">
-                            <h3>Optimization Logic</h3>
-                            <p>Automated slotting logic based on SKU high-velocity demand curves.</p>
-                            <div class="code-character">🏗️🧩</div>
+                            <h3>Logistics Features</h3>
+                            <ul class="card-list"><li>Route optimization maps</li><li>Consignment delivery timeline</li><li>Dynamic rate estimator</li></ul>
+                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">View Repository</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project: Dr.-T.Monyai-Medical -->
-                <div class="project-card-container reveal wind-affected" data-tags="fullstack" data-url="https://github.com/TEARN1/Dr.-T.Monyai-Medical">
+                <!-- Dr. T.Monyai Medical -->
+                <div class="project-card-container reveal" data-tags="fullstack" data-url="https://github.com/TEARN1/Dr.-T.Monyai-Medical">
                     <div class="project-card-inner">
                         <div class="project-card-front card">
-                            <div>
-                                <h3>Dr. T.Monyai Medical Portal</h3>
-                                <div class="card-tech">
-                                    <span class="tech-mini">JavaScript</span>
-                                    <span class="tech-mini">CSS3</span>
-                                    <span class="tech-mini">Formspree</span>
-                                </div>
-                                <p>Professional website for local medical practice, incorporating scheduling requests, medical records logs, and contact widgets.</p>
-                            </div>
-                            <div class="anime-scene">
-                                <div style="font-size:2.5rem; text-align:center; margin-top:10px;">🏥⚕️</div>
-                            </div>
+                            <div class="card-icon card-icon--medical"></div>
+                            <h3>Dr. T.Monyai Medical Portal</h3>
+                            <div class="card-tech"><span class="tech-mini">JavaScript</span><span class="tech-mini">CSS3</span><span class="tech-mini">Formspree</span></div>
+                            <p>Professional website for a local medical practice with scheduling, records, and contact widgets.</p>
                         </div>
                         <div class="project-card-back card">
                             <h3>Client Impact</h3>
-                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
-                                <li>Appointment scheduling UI</li>
-                                <li>Services description directory</li>
-                                <li>Fully responsive design</li>
-                            </ul>
-                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
+                            <ul class="card-list"><li>Appointment scheduling UI</li><li>Services directory</li><li>Fully responsive design</li></ul>
+                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">View Repository</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project: Roomy -->
-                <div class="project-card-container reveal wind-affected" data-tags="fullstack">
+                <!-- CyPee -->
+                <div class="project-card-container reveal" data-tags="fullstack" data-url="https://github.com/TEARN1/CyPee">
                     <div class="project-card-inner">
                         <div class="project-card-front card">
-                            <div>
-                                <h3>Roomy (formerly Township OS)</h3>
-                                <div class="card-tech">
-                                    <span class="tech-mini">Next.js</span>
-                                    <span class="tech-mini">Supabase</span>
-                                </div>
-                                <p>Architecting a decentralized social migration app focused on hyper-scale infrastructure and user-focused ecosystem lock-in.</p>
-                            </div>
-                            <div class="anime-scene">
-                                <div class="stack-layers" style="left: auto; right: 20px;">
-                                    <div class="layer" style="background: #3ecf8e;"></div>
-                                    <div class="layer" style="background: #fff;"></div>
-                                </div>
-                                <div class="code-character" style="right: auto; left: 20px;">🏠</div>
-                            </div>
+                            <div class="card-icon card-icon--db"></div>
+                            <h3>CyPee Student Information</h3>
+                            <div class="card-tech"><span class="tech-mini">TypeScript</span><span class="tech-mini">Tailwind</span><span class="tech-mini">PostgreSQL</span></div>
+                            <p>Student Information System for course planning, performance tracking, and roster administration.</p>
+                        </div>
+                        <div class="project-card-back card">
+                            <h3>System Core</h3>
+                            <ul class="card-list"><li>Class scheduling ledger</li><li>Postgres index queries</li><li>Encrypted student files</li></ul>
+                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">View Repository</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bull Game -->
+                <div class="project-card-container reveal" data-tags="fullstack" data-url="https://github.com/TEARN1/Bull-game-2025-Tearn">
+                    <div class="project-card-inner">
+                        <div class="project-card-front card">
+                            <div class="card-icon card-icon--game"></div>
+                            <h3>Bull Game 2025</h3>
+                            <div class="card-tech"><span class="tech-mini">JavaScript</span><span class="tech-mini">HTML5 Canvas</span><span class="tech-mini">Audio API</span></div>
+                            <p>Dynamic arcade game — first entry into high-frequency state updates and canvas animation loops.</p>
+                        </div>
+                        <div class="project-card-back card">
+                            <h3>Mechanics</h3>
+                            <ul class="card-list"><li>60FPS animation loop</li><li>Keyboard & touch inputs</li><li>Synthesised sound effects</li></ul>
+                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">View Repository</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Roomy -->
+                <div class="project-card-container reveal" data-tags="fullstack">
+                    <div class="project-card-inner">
+                        <div class="project-card-front card">
+                            <div class="card-icon card-icon--cloud"></div>
+                            <h3>Roomy (formerly Township OS)</h3>
+                            <div class="card-tech"><span class="tech-mini">Next.js</span><span class="tech-mini">Supabase</span></div>
+                            <p>Decentralised social migration app focused on hyper-scale infrastructure and user ecosystem lock-in.</p>
                         </div>
                         <div class="project-card-back card">
                             <h3>Infrastructure</h3>
-                            <p>Built with Next.js and Supabase, focusing on real-time synchronization and decentralized data ownership.</p>
+                            <p>Next.js + Supabase with real-time sync and decentralised data ownership.</p>
                             <div class="coded-icon icon-cloud"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project: CyPee -->
-                <div class="project-card-container reveal wind-affected" data-tags="fullstack" data-url="https://github.com/TEARN1/CyPee">
+                <!-- Tank & PD Optimizer -->
+                <div class="project-card-container reveal" data-tags="logic logistics">
                     <div class="project-card-inner">
                         <div class="project-card-front card">
-                            <div>
-                                <h3>CyPee Student Information</h3>
-                                <div class="card-tech">
-                                    <span class="tech-mini">TypeScript</span>
-                                    <span class="tech-mini">Tailwind</span>
-                                    <span class="tech-mini">PostgreSQL</span>
-                                </div>
-                                <p>Student Information System (SIS) designed for academic course planning, performance tracking, and roster administration.</p>
-                            </div>
-                            <div class="anime-scene">
-                                <div style="font-size:2.5rem; text-align:center; margin-top:10px;">🎓📚</div>
-                            </div>
+                            <div class="card-icon card-icon--logic"></div>
+                            <h3>Tank & PD Slot Optimizer</h3>
+                            <div class="card-tech"><span class="tech-mini">Rule Engine</span><span class="tech-mini">Logic</span></div>
+                            <p>Rule-engine prototype projecting an 8–12% reduction in production changeovers via slotting logic.</p>
                         </div>
                         <div class="project-card-back card">
-                            <h3>System Core</h3>
-                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
-                                <li>Class scheduling ledger</li>
-                                <li>Postgres database index queries</li>
-                                <li>Encrypted student file cabinet</li>
-                            </ul>
-                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
+                            <h3>Optimization Logic</h3>
+                            <p>Automated slotting logic based on SKU high-velocity demand curves to minimise tank swaps.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project: Mariclan-Logistics -->
-                <div class="project-card-container reveal wind-affected" data-tags="logistics" data-url="https://github.com/TEARN1/Mariclan-Logistics">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div>
-                                <h3>Mariclan Logistics</h3>
-                                <div class="card-tech">
-                                    <span class="tech-mini">HTML5</span>
-                                    <span class="tech-mini">CSS3</span>
-                                    <span class="tech-mini">JavaScript</span>
-                                </div>
-                                <p>Logistics tracking platform mapping primary and secondary distribution routing, transit timetables, and cargo loads.</p>
-                            </div>
-                            <div class="anime-scene">
-                                <div class="truck-container" style="display:block; position:relative; animation: none; transform: scale(0.5); left: 0;">
-                                    <div class="truck-body" style="background: var(--primary);">
-                                        <div class="truck-cab" style="background: var(--secondary);"></div>
-                                        <div class="truck-wheel" style="left: 10px;"></div>
-                                        <div class="truck-wheel" style="left: 60px;"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>Logistics Features</h3>
-                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
-                                <li>Route optimization maps</li>
-                                <li>Consignment delivery timeline</li>
-                                <li>Dynamic rate estimator</li>
-                            </ul>
-                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project: Bull-game-2025-Tearn -->
-                <div class="project-card-container reveal wind-affected" data-tags="fullstack" data-url="https://github.com/TEARN1/Bull-game-2025-Tearn">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div>
-                                <h3>Bull Game 2025</h3>
-                                <div class="card-tech">
-                                    <span class="tech-mini">JavaScript</span>
-                                    <span class="tech-mini">HTML5 Canvas</span>
-                                    <span class="tech-mini">Audio API</span>
-                                </div>
-                                <p>Dynamic arcade game project representing the developer's first entry into high-frequency state updates and canvas drawing loops.</p>
-                            </div>
-                            <div class="anime-scene">
-                                <div style="font-size:2.5rem; text-align:center; margin-top:10px;">🐂🎮</div>
-                            </div>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>Mechanics</h3>
-                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
-                                <li>60FPS animation updates</li>
-                                <li>Interactive keyboard/touch inputs</li>
-                                <li>Synthesized sound effects</li>
-                            </ul>
-                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
 
@@ -766,60 +469,28 @@
             <div class="career-grid">
                 <div class="card reveal">
                     <h3>GenAI for Software Engineers</h3>
-                    <p style="color: var(--primary);">WeThinkCode_ | 2026</p>
-                    <div class="anime-scene">
-                        <div class="neural-net">
-                            <div class="node" style="animation-delay: 0s;"></div>
-                            <div class="node" style="animation-delay: 0.2s;"></div>
-                            <div class="node" style="animation-delay: 0.4s;"></div>
-                        </div>
-                        <div class="coded-icon icon-brain"></div>
-                    </div>
+                    <p style="color:var(--primary);">WeThinkCode_ | 2026</p>
+                    <div class="anime-scene"><div class="neural-net"><div class="node"></div><div class="node" style="animation-delay:0.2s;"></div><div class="node" style="animation-delay:0.4s;"></div></div></div>
                 </div>
                 <div class="card reveal">
                     <h3>Full-Stack Development Certification</h3>
-                    <p style="color: var(--primary);">IT Varsity / FNB App Academy | 2025</p>
-                    <div class="anime-scene">
-                        <div class="stack-layers">
-                            <div class="layer" style="animation-delay: 0s; background:#7000ff;"></div>
-                            <div class="layer" style="animation-delay: 0.5s; background:#00f2ff;"></div>
-                            <div class="layer" style="animation-delay: 1s; background:#fff;"></div>
-                        </div>
-                        <div class="coded-icon icon-db" style="right:auto; left:20px;"></div>
-                    </div>
+                    <p style="color:var(--primary);">IT Varsity / FNB App Academy | 2025</p>
+                    <div class="anime-scene"><div class="stack-layers"><div class="layer" style="background:#7000ff;"></div><div class="layer" style="background:#00f2ff;"></div><div class="layer" style="background:#fff;"></div></div></div>
                 </div>
                 <div class="card reveal">
                     <h3>Data Engineering & ML on Azure</h3>
-                    <p style="color: var(--primary);">Microsoft | 2024</p>
-                    <div class="anime-scene">
-                        <div class="cloud-flow"></div>
-                        <div class="data-particle" style="animation-delay: 0s;"></div>
-                        <div class="data-particle" style="animation-delay: 0.5s;"></div>
-                        <div class="data-particle" style="animation-delay: 1s;"></div>
-                        <div class="coded-icon icon-chart" style="height:20px;">
-                            <div class="chart-line" style="width:2px;"></div>
-                            <div class="chart-line" style="width:2px;"></div>
-                        </div>
-                    </div>
+                    <p style="color:var(--primary);">Microsoft | 2024</p>
+                    <div class="anime-scene"><div class="cloud-flow"></div><div class="data-particle"></div></div>
                 </div>
                 <div class="card reveal">
                     <h3>National Certificate: Freight Handling</h3>
-                    <p style="color: var(--primary);">TETA | 2025</p>
-                    <div class="anime-scene">
-                        <div class="forklift-anime">
-                            <div class="forklift-body"></div>
-                            <div class="forklift-mast"></div>
-                            <div class="forklift-fork"></div>
-                        </div>
-                    </div>
+                    <p style="color:var(--primary);">TETA | 2025</p>
+                    <div class="anime-scene"><div class="forklift-anime"><div class="forklift-body"></div><div class="forklift-mast"></div><div class="forklift-fork"></div></div></div>
                 </div>
                 <div class="card reveal">
                     <h3>National Certificate in Management</h3>
-                    <p style="color: var(--primary);">NQF Level 5 | In Progress (2026)</p>
-                    <div class="anime-scene">
-                        <div class="coded-icon icon-brain" style="right: auto; left: 20px;"></div>
-                        <div style="position:absolute; bottom:10px; right:20px; font-size:1.5rem; opacity:0.3;">ARCHITECT</div>
-                    </div>
+                    <p style="color:var(--primary);">NQF Level 5 | In Progress (2026)</p>
+                    <div class="anime-scene"><div class="coded-icon icon-brain"></div></div>
                 </div>
             </div>
         </section>
@@ -827,27 +498,27 @@
         <!-- Contact -->
         <section id="contact" class="container" aria-labelledby="contact-heading">
             <h2 id="contact-heading" class="section-title reveal">Get In Touch</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; align-items: start;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:start;">
                 <div class="card reveal">
                     <h3>Contact Information</h3>
-                    <address style="font-style: normal;">
+                    <address style="font-style:normal;">
                         <ul class="career-list">
-                            <li>2162 Mayibuye, Midrand, 1685</li>
-                            <li>+27 69 457 8973 (Mobile)</li>
+                            <li>Midrand, Gauteng, South Africa</li>
+                            <li>+27 69 457 8973</li>
                             <li>asemahlenkwali@gmail.com</li>
                         </ul>
                     </address>
-                    <div style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">
-                        <p style="margin-bottom: 0.5rem; color: var(--primary); font-weight: bold;">REFERENCES (CCBSA):</p>
-                        <p>Reitumetse (Inventory Mgr): +27 64 865 0809</p>
-                        <p>Nohlonipho Zungu (TL): +27 83 795 8529</p>
-                        <p>Nomonde (Whse Mgr): +27 79 883 9947</p>
-                        <p>Mandla Khoza (Whse TL): +27 79 501 1333</p>
-                        <p>Karabo (Supply Mgr): +27 66 487 0179</p>
-                        <p>Moyahabo Judith (LSC): +27 71 493 7216</p>
+                    <div style="margin-top:1.5rem;">
+                        <p style="color:var(--primary);font-weight:600;font-size:0.8rem;margin-bottom:0.75rem;letter-spacing:1px;">REFERENCES (CCBSA)</p>
+                        <ul style="list-style:none;font-size:0.82rem;color:var(--text-muted);line-height:1.9;font-family:'Courier Prime',monospace;">
+                            <li>Reitumetse — Inventory Mgr</li>
+                            <li>Nohlonipho Zungu — Team Lead</li>
+                            <li>Nomonde — Warehouse Manager</li>
+                            <li>Karabo — Supply Chain Mgr</li>
+                        </ul>
                     </div>
-                    <div style="margin-top: 1.5rem;">
-                        <a href="https://www.linkedin.com/in/asemahlenkwali-5538731b8" target="_blank" class="link-text" rel="noopener noreferrer">LinkedIn Profile</a>
+                    <div style="margin-top:1.5rem;">
+                        <a href="https://www.linkedin.com/in/asemahlenkwali-5538731b8" target="_blank" class="btn btn-ghost" rel="noopener noreferrer" style="width:100%;text-align:center;display:block;">LinkedIn Profile</a>
                     </div>
                 </div>
                 <form class="contact-form reveal">
@@ -861,17 +532,15 @@
                     </div>
                     <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" rows="5" placeholder="Transmission content..." required></textarea>
+                        <textarea id="message" rows="5" placeholder="Your message..." required></textarea>
                     </div>
-                    <button type="button" class="btn" style="width: 100%;">Send Transmission</button>
+                    <button type="button" class="btn" style="width:100%;">Send Message</button>
                 </form>
             </div>
         </section>
     </main>
 
-    <!-- Back to Top Button -->
     <button id="back-to-top" aria-label="Back to Top" title="Back to Top">↑</button>
-    <button id="wind-trigger" aria-label="Toggle Wind Effect" title="Toggle Wind Effect">🌬️</button>
 
     <!-- Chatbot -->
     <button id="chatbot-btn" aria-label="Open AI Assistant" title="Ask AI Assistant">💬</button>
@@ -891,43 +560,31 @@
 
     <!-- Command Palette -->
     <div id="command-palette">
-        <input type="text" class="cp-input" id="cp-input" placeholder="Search commands (e.g., 'skills', 'dark', 'home')...">
-        <div class="cp-results" id="cp-results">
-            <!-- Results populated via JS -->
-        </div>
+        <input type="text" class="cp-input" id="cp-input" placeholder="Search... (e.g. 'skills', 'dark', 'home')">
+        <div class="cp-results" id="cp-results"></div>
     </div>
 
+    <!-- Logistics Terminal (bottom corner) -->
     <div class="logistics-terminal" id="logistics-terminal">
         <div class="terminal-line">SYSTEM BOOT SUCCESSFUL <span class="status-tag">ACTIVE</span></div>
         <div class="terminal-line">MSD 365 MASTER DATA SYNC... <span class="status-tag">99.5%</span></div>
-        <div class="terminal-line">BLUE YONDER OPTIMIZATION ENGINE... <span class="status-tag">READY</span></div>
-        <div class="terminal-line">INVENTORY AUDIT STATUS... <span class="status-tag">STABLE</span></div>
+        <div class="terminal-line">BLUE YONDER ENGINE... <span class="status-tag">READY</span></div>
+        <div class="terminal-line">INVENTORY AUDIT... <span class="status-tag">STABLE</span></div>
     </div>
 
-    <div class="truck-container" id="truck-easter-egg">
-        <div class="truck-body">
-            <div style="color:#000; font-weight:bold; padding:10px; font-size:10px;">CCBSA LOGISTICS</div>
-            <div class="truck-cab"></div>
-            <div class="truck-wheel" style="left: 20px;"></div>
-            <div class="truck-wheel" style="left: 100px;"></div>
-            <div class="truck-wheel" style="right: -30px;"></div>
-        </div>
-    </div>
-
-    <footer class="container" style="margin-top: 5rem; padding: 2rem 0; border-top: 1px solid rgba(255,255,255,0.05); font-family: 'Courier Prime', monospace; font-size: 0.75rem; color: var(--text-muted);">
-        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+    <footer class="container" style="margin-top:5rem;padding:2rem 0;border-top:1px solid rgba(255,255,255,0.05);font-family:'Courier Prime',monospace;font-size:0.75rem;color:var(--text-muted);">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
             <div>
                 <p>&copy; 2026 ASEMAHLE NKWALI | ARCHITECTING RESILIENT SYSTEMS</p>
-                <p style="margin-top: 0.5rem;">BUILT FOR OPERATIONAL CLARITY & SYSTEMIC EFFICIENCY.</p>
+                <p style="margin-top:0.5rem;">BUILT FOR OPERATIONAL CLARITY & SYSTEMIC EFFICIENCY.</p>
             </div>
-            <div style="text-align: right;">
-                <p>BUILD: v1.0.4-STABLE</p>
-                <p>STATUS: <span style="color: #00ff00;">SYSTEMS NOMINAL</span></p>
+            <div style="text-align:right;">
+                <p>BUILD: v2.0.0-STABLE</p>
+                <p>STATUS: <span style="color:#00ff00;">SYSTEMS NOMINAL</span></p>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
     <script type="module" src="js/main.js"></script>
 </body>
 </html>

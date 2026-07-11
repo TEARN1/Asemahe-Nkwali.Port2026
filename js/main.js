@@ -3,7 +3,7 @@ import { setGalaxyState, updateStarColors, rebuildShapes, setTargetSpeed, getTar
 // --- THEME DATA ---
 const themes = {
     default: {
-        p: '#00f2ff', s: '#7000ff', stars: [0xffffff, 0x00f2ff, 0x7000ff],
+        p: '#00f2ff', s: '#a855f7', stars: [0xffffff, 0x00f2ff, 0xa855f7],
         font: "'Space Grotesk', sans-serif", radius: '12px', radiusSm: '6px',
         transform: 'none', style: 'normal', blur: '18px', spacing: 'normal'
     }
@@ -183,9 +183,6 @@ function applyTheme() {
     document.body.setAttribute('data-brand', currentBrand);
     document.body.setAttribute('data-profile', 'terminal');
 
-    target.setProperty('--primary', theme.p);
-    target.setProperty('--secondary', theme.s);
-    target.setProperty('--accent-color', theme.p);
     target.setProperty('--font-primary', theme.font);
     target.setProperty('--border-radius-lg', theme.radius);
     target.setProperty('--border-radius-sm', theme.radiusSm);
@@ -195,21 +192,27 @@ function applyTheme() {
     target.setProperty('--letter-spacing', theme.spacing);
 
     if (isDarkMode) {
-        target.setProperty('--text-main', '#ffffff');
-        target.setProperty('--text-muted', '#a0a0a0');
-        target.setProperty('--glass-bg', 'rgba(20, 20, 35, 0.4)');
-        target.setProperty('--bg-gradient', 'radial-gradient(circle at center, #0e0d16 0%, #000000 100%)');
-        target.setProperty('--bg-panel', 'rgba(10, 12, 28, 0.65)');
+        target.setProperty('--primary', '#00f2ff');
+        target.setProperty('--secondary', '#a855f7');
+        target.setProperty('--accent-color', '#00f2ff');
+        target.setProperty('--text-main', '#f8fafc');
+        target.setProperty('--text-muted', '#94a3b8');
+        target.setProperty('--glass-bg', 'rgba(13, 14, 28, 0.88)');
+        target.setProperty('--bg-gradient', 'radial-gradient(circle at center, #06050b 0%, #000000 100%)');
+        target.setProperty('--bg-panel', 'rgba(13, 14, 28, 0.88)');
     } else {
-        target.setProperty('--text-main', '#1a1a1a');
-        target.setProperty('--text-muted', '#555555');
-        target.setProperty('--glass-bg', 'rgba(255, 255, 255, 0.65)');
-        target.setProperty('--bg-gradient', 'radial-gradient(circle at center, #f5f7fa 0%, #e4e7eb 100%)');
-        target.setProperty('--bg-panel', 'rgba(255, 255, 255, 0.85)');
+        target.setProperty('--primary', '#0284c7');
+        target.setProperty('--secondary', '#7c3aed');
+        target.setProperty('--accent-color', '#0284c7');
+        target.setProperty('--text-main', '#0f172a');
+        target.setProperty('--text-muted', '#475569');
+        target.setProperty('--glass-bg', 'rgba(255, 255, 255, 0.93)');
+        target.setProperty('--bg-gradient', 'radial-gradient(circle at center, #f8fafc 0%, #e2e8f0 100%)');
+        target.setProperty('--bg-panel', 'rgba(255, 255, 255, 0.93)');
     }
 
     setGalaxyState(currentBrand, isDarkMode);
-    updateStarColors(theme.stars, isDarkMode);
+    updateStarColors(isDarkMode ? theme.stars : [0xffffff, 0x0284c7, 0x7c3aed], isDarkMode);
     rebuildShapes(currentBrand, theme, isDarkMode);
 }
 

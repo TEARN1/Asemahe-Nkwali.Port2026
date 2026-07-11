@@ -1,6 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+        window.errors = [];
+        window.onerror = function(msg, url, line, col, error) {
+            window.errors.push({msg: msg, url: url, line: line, col: col, stack: error ? error.stack : ""});
+        };
+        const origError = console.error;
+        console.error = function() {
+            window.errors.push({msg: Array.from(arguments).join(' '), type: 'console.error'});
+            origError.apply(console, arguments);
+        };
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const div = document.createElement('div');
+                div.id = 'debug-error-log';
+                div.style.display = 'block';
+                div.style.position = 'fixed';
+                div.style.bottom = '10px';
+                div.style.left = '10px';
+                div.style.zIndex = '99999';
+                div.style.background = 'black';
+                div.style.color = 'red';
+                div.style.padding = '10px';
+                div.innerHTML = "ERRORS_JSON:" + JSON.stringify(window.errors);
+                document.body.appendChild(div);
+            }, 4000);
+        });
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Asemahle Nkwali | Hybrid Operational Technologist & Systems Architect</title>
@@ -363,7 +390,7 @@
 
         <!-- Systems & Projects -->
         <section id="projects" class="container" aria-labelledby="projects-heading">
-            <h2 id="projects-heading" class="section-title reveal">Technical Systems</h2>
+            <h2 id="projects-heading" class="section-title reveal">Technical Systems & Repositories</h2>
 
             <div class="filter-bar reveal">
                 <button class="filter-btn active" data-filter="all">All Systems</button>
@@ -401,6 +428,35 @@
                     </div>
                 </div>
 
+                <!-- Project: TheResident -->
+                <div class="project-card-container reveal wind-affected" data-tags="fullstack" data-url="https://github.com/TEARN1/TheResident">
+                    <div class="project-card-inner">
+                        <div class="project-card-front card">
+                            <div>
+                                <h3>TheResident</h3>
+                                <div class="card-tech">
+                                    <span class="tech-mini">TypeScript</span>
+                                    <span class="tech-mini">Next.js</span>
+                                    <span class="tech-mini">TailwindCSS</span>
+                                </div>
+                                <p>Premier social ecosystem for the ultra-elite. Vetted sanctuary strictly gated with verification checks and encrypted messaging.</p>
+                            </div>
+                            <div class="anime-scene">
+                                <div class="lock-icon" style="text-align: center; font-size: 2rem; margin-top: 10px;">🔒🛡️</div>
+                            </div>
+                        </div>
+                        <div class="project-card-back card">
+                            <h3>Security & Privacy</h3>
+                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
+                                <li>Strict gatekeeper verification</li>
+                                <li>Encrypted chat channels</li>
+                                <li>Dynamic visual access badges</li>
+                            </ul>
+                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Project: Logistics KPI Dashboard -->
                 <div class="project-card-container reveal wind-affected" data-tags="react d3 logistics" data-url="https://tearn1.github.io/Logistics-Dashboard/">
                     <div class="project-card-inner">
@@ -432,8 +488,69 @@
                     </div>
                 </div>
 
+                <!-- Project: The_Gruvs -->
+                <div class="project-card-container reveal wind-affected" data-tags="fullstack" data-url="https://github.com/TEARN1/The_Gruvs">
+                    <div class="project-card-inner">
+                        <div class="project-card-front card">
+                            <div>
+                                <h3>The_Gruvs</h3>
+                                <div class="card-tech">
+                                    <span class="tech-mini">JavaScript</span>
+                                    <span class="tech-mini">NodeJS</span>
+                                    <span class="tech-mini">WebSockets</span>
+                                </div>
+                                <p>Event planning and social ecosystem designed to reshape event coordination, real-time ticket sweeps, and interactive maps.</p>
+                            </div>
+                            <div class="anime-scene">
+                                <div class="neural-net">
+                                    <div class="node" style="animation-delay: 0.1s; background: #7000ff; left: 20%; top: 30%;"></div>
+                                    <div class="node" style="animation-delay: 0.5s; background: #00f2ff; left: 60%; top: 50%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-card-back card">
+                            <h3>Real-time Sync</h3>
+                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
+                                <li>WebSocket room scheduling</li>
+                                <li>Dynamic ticket ledger</li>
+                                <li>Geolocation maps</li>
+                            </ul>
+                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project: ERP-Ase-system-2025-Dec -->
+                <div class="project-card-container reveal wind-affected" data-tags="fullstack logistics" data-url="https://github.com/TEARN1/ERP-Ase-system-2025-Dec">
+                    <div class="project-card-inner">
+                        <div class="project-card-front card">
+                            <div>
+                                <h3>ERP Ase System</h3>
+                                <div class="card-tech">
+                                    <span class="tech-mini">JavaScript</span>
+                                    <span class="tech-mini">SQL</span>
+                                    <span class="tech-mini">Express</span>
+                                </div>
+                                <p>Enterprise Resource Planning (ERP) platform coordinating invoices, customer distribution orders, and master inventory scheduling.</p>
+                            </div>
+                            <div class="anime-scene">
+                                <div class="coded-icon icon-db" style="top:10px;"></div>
+                            </div>
+                        </div>
+                        <div class="project-card-back card">
+                            <h3>Enterprise Core</h3>
+                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
+                                <li>Transaction registers</li>
+                                <li>Stock valuation reports</li>
+                                <li>Direct WMS sync gateway</li>
+                            </ul>
+                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Project: Mobile Inventory Audit PWA -->
-                <div class="project-card-container reveal wind-affected" data-tags="pwa fullstack">
+                <div class="project-card-container reveal wind-affected" data-tags="fullstack logistics">
                     <div class="project-card-inner">
                         <div class="project-card-front card">
                             <div>
@@ -458,8 +575,41 @@
                     </div>
                 </div>
 
+                <!-- Project: CCBSA-Pickers-Accelerator -->
+                <div class="project-card-container reveal wind-affected" data-tags="logistics" data-url="https://github.com/TEARN1/CCBSA-Pickers-Accelerator">
+                    <div class="project-card-inner">
+                        <div class="project-card-front card">
+                            <div>
+                                <h3>CCBSA Pickers Accelerator</h3>
+                                <div class="card-tech">
+                                    <span class="tech-mini">HTML5</span>
+                                    <span class="tech-mini">CSS3</span>
+                                    <span class="tech-mini">JavaScript</span>
+                                </div>
+                                <p>Custom operational routing interface designed for pickers at Coca-Cola to optimize bin picking and truck load-times.</p>
+                            </div>
+                            <div class="anime-scene">
+                                <div class="forklift-anime" style="transform: scale(0.6); position:absolute; bottom: 20px;">
+                                    <div class="forklift-body"></div>
+                                    <div class="forklift-mast"></div>
+                                    <div class="forklift-fork"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-card-back card">
+                            <h3>Operational Speedup</h3>
+                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
+                                <li>Optimized bay routing</li>
+                                <li>Pallet layout presets</li>
+                                <li>Real-time load indicators</li>
+                            </ul>
+                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Project: Tank Scheduling Optimizer -->
-                <div class="project-card-container reveal wind-affected" data-tags="logic optimization logistics">
+                <div class="project-card-container reveal wind-affected" data-tags="logic logistics">
                     <div class="project-card-inner">
                         <div class="project-card-front card">
                             <div>
@@ -485,8 +635,37 @@
                     </div>
                 </div>
 
+                <!-- Project: Dr.-T.Monyai-Medical -->
+                <div class="project-card-container reveal wind-affected" data-tags="fullstack" data-url="https://github.com/TEARN1/Dr.-T.Monyai-Medical">
+                    <div class="project-card-inner">
+                        <div class="project-card-front card">
+                            <div>
+                                <h3>Dr. T.Monyai Medical Portal</h3>
+                                <div class="card-tech">
+                                    <span class="tech-mini">JavaScript</span>
+                                    <span class="tech-mini">CSS3</span>
+                                    <span class="tech-mini">Formspree</span>
+                                </div>
+                                <p>Professional website for local medical practice, incorporating scheduling requests, medical records logs, and contact widgets.</p>
+                            </div>
+                            <div class="anime-scene">
+                                <div style="font-size:2.5rem; text-align:center; margin-top:10px;">🏥⚕️</div>
+                            </div>
+                        </div>
+                        <div class="project-card-back card">
+                            <h3>Client Impact</h3>
+                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
+                                <li>Appointment scheduling UI</li>
+                                <li>Services description directory</li>
+                                <li>Fully responsive design</li>
+                            </ul>
+                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Project: Roomy -->
-                <div class="project-card-container reveal wind-affected" data-tags="fullstack nextjs supabase">
+                <div class="project-card-container reveal wind-affected" data-tags="fullstack">
                     <div class="project-card-inner">
                         <div class="project-card-front card">
                             <div>
@@ -509,6 +688,99 @@
                             <h3>Infrastructure</h3>
                             <p>Built with Next.js and Supabase, focusing on real-time synchronization and decentralized data ownership.</p>
                             <div class="coded-icon icon-cloud"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project: CyPee -->
+                <div class="project-card-container reveal wind-affected" data-tags="fullstack" data-url="https://github.com/TEARN1/CyPee">
+                    <div class="project-card-inner">
+                        <div class="project-card-front card">
+                            <div>
+                                <h3>CyPee Student Information</h3>
+                                <div class="card-tech">
+                                    <span class="tech-mini">TypeScript</span>
+                                    <span class="tech-mini">Tailwind</span>
+                                    <span class="tech-mini">PostgreSQL</span>
+                                </div>
+                                <p>Student Information System (SIS) designed for academic course planning, performance tracking, and roster administration.</p>
+                            </div>
+                            <div class="anime-scene">
+                                <div style="font-size:2.5rem; text-align:center; margin-top:10px;">🎓📚</div>
+                            </div>
+                        </div>
+                        <div class="project-card-back card">
+                            <h3>System Core</h3>
+                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
+                                <li>Class scheduling ledger</li>
+                                <li>Postgres database index queries</li>
+                                <li>Encrypted student file cabinet</li>
+                            </ul>
+                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project: Mariclan-Logistics -->
+                <div class="project-card-container reveal wind-affected" data-tags="logistics" data-url="https://github.com/TEARN1/Mariclan-Logistics">
+                    <div class="project-card-inner">
+                        <div class="project-card-front card">
+                            <div>
+                                <h3>Mariclan Logistics</h3>
+                                <div class="card-tech">
+                                    <span class="tech-mini">HTML5</span>
+                                    <span class="tech-mini">CSS3</span>
+                                    <span class="tech-mini">JavaScript</span>
+                                </div>
+                                <p>Logistics tracking platform mapping primary and secondary distribution routing, transit timetables, and cargo loads.</p>
+                            </div>
+                            <div class="anime-scene">
+                                <div class="truck-container" style="display:block; position:relative; animation: none; transform: scale(0.5); left: 0;">
+                                    <div class="truck-body" style="background: var(--primary);">
+                                        <div class="truck-cab" style="background: var(--secondary);"></div>
+                                        <div class="truck-wheel" style="left: 10px;"></div>
+                                        <div class="truck-wheel" style="left: 60px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-card-back card">
+                            <h3>Logistics Features</h3>
+                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
+                                <li>Route optimization maps</li>
+                                <li>Consignment delivery timeline</li>
+                                <li>Dynamic rate estimator</li>
+                            </ul>
+                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project: Bull-game-2025-Tearn -->
+                <div class="project-card-container reveal wind-affected" data-tags="fullstack" data-url="https://github.com/TEARN1/Bull-game-2025-Tearn">
+                    <div class="project-card-inner">
+                        <div class="project-card-front card">
+                            <div>
+                                <h3>Bull Game 2025</h3>
+                                <div class="card-tech">
+                                    <span class="tech-mini">JavaScript</span>
+                                    <span class="tech-mini">HTML5 Canvas</span>
+                                    <span class="tech-mini">Audio API</span>
+                                </div>
+                                <p>Dynamic arcade game project representing the developer's first entry into high-frequency state updates and canvas drawing loops.</p>
+                            </div>
+                            <div class="anime-scene">
+                                <div style="font-size:2.5rem; text-align:center; margin-top:10px;">🐂🎮</div>
+                            </div>
+                        </div>
+                        <div class="project-card-back card">
+                            <h3>Mechanics</h3>
+                            <ul style="font-size:0.9rem; color:var(--text-muted); margin-left:1.2rem; line-height:1.6;">
+                                <li>60FPS animation updates</li>
+                                <li>Interactive keyboard/touch inputs</li>
+                                <li>Synthesized sound effects</li>
+                            </ul>
+                            <button class="btn preview-btn" style="margin-top:1rem; padding:0.5rem; width:100%; font-size:0.8rem;">View Repository</button>
                         </div>
                     </div>
                 </div>

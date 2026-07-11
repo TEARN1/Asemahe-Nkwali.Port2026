@@ -734,10 +734,14 @@ function initChatbot() {
 function getAIResponse(input) {
     const text = input.toLowerCase();
     if (text.includes('who') || text.includes('name')) return "I am Asemahle Nkwali's digital assistant. He is a Systems Architect, Full-Stack Developer, and GenAI Architect based in Johannesburg.";
-    if (text.includes('skill') || text.includes('stack')) return "He specializes in React, Next.js, Neuro-symbolic AI, and Logistics Systems like MSD 365, Blue Yonder, and Outperform. He even understands physical operations, like Forklift Operation!";
+    if (text.includes('skill') || text.includes('stack')) return "He specializes in React, Next.js, TypeScript, PostgreSQL, and Logistics Systems like MSD 365, Blue Yonder, and Outperform. He also builds custom 3D WebGL visualizations!";
     if (text.includes('contact') || text.includes('email')) return "You can reach him at asemahlenkwali@gmail.com or +27 69 457 8973. He is currently a Logistics Support Controller at CCBSA.";
     if (text.includes('certification') || text.includes('cert')) return "Asemahle is certified in GenAI (WeThinkCode_), Data Engineering on Azure (Microsoft), and holds a Management Higher Certificate.";
-    if (text.includes('coke') || text.includes('coca-cola') || text.includes('bottle')) return "Asemahle was a key planner for Coca-Cola, optimizing production lines and ensuring 98% on-time delivery. Check out the moving conveyor belt in his experience section!";
+    if (text.includes('coke') || text.includes('coca-cola') || text.includes('bottle') || text.includes('picker')) return "At Coca-Cola, Asemahle built the CCBSA Pickers Accelerator and WMS/ERP scripts to recapture 6+ hours of capacity weekly and reduce decision latency by 40%.";
+    if (text.includes('resident')) return "TheResident is a premier Next.js & TypeScript social ecosystem for vetting and verifying elite interactions with secure encrypted messaging.";
+    if (text.includes('gruv')) return "The_Gruvs is an event ecosystem built with Node.js and WebSockets to enable real-time ticket sweeps and interactive group geolocations.";
+    if (text.includes('erp') || text.includes('ase-system')) return "The ERP Ase System coordinates invoices, warehouse distribution orders, and master inventory scheduling across a secure SQL-backed platform.";
+    if (text.includes('project') || text.includes('system') || text.includes('repo')) return "Some of his notable projects include TheResident, Nomimi AI, CCBSA Pickers Accelerator, ERP Ase, CyPee SIS, Mariclan Logistics, and Bull Game 2025.";
     if (text.includes('joke')) return "Why do programmers prefer dark mode? Because light attracts bugs.";
     return "I'm not sure about that, but you should check out his work reducing decision latency by 40% at CCBSA or his Nomimi AI project.";
 }

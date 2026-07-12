@@ -200,6 +200,9 @@ function applyTheme() {
         target.setProperty('--glass-bg', 'rgba(13, 14, 28, 0.88)');
         target.setProperty('--bg-gradient', 'radial-gradient(circle at center, #06050b 0%, #000000 100%)');
         target.setProperty('--bg-panel', 'rgba(13, 14, 28, 0.88)');
+        target.setProperty('--btn-text-hover', '#000000');
+        target.setProperty('--btn-shadow', '0 0 28px rgba(0, 242, 255, 0.4)');
+        target.setProperty('--input-bg', 'rgba(0, 0, 0, 0.45)');
     } else {
         target.setProperty('--primary', '#0284c7');
         target.setProperty('--secondary', '#7c3aed');
@@ -209,6 +212,9 @@ function applyTheme() {
         target.setProperty('--glass-bg', 'rgba(255, 255, 255, 0.93)');
         target.setProperty('--bg-gradient', 'radial-gradient(circle at center, #f8fafc 0%, #e2e8f0 100%)');
         target.setProperty('--bg-panel', 'rgba(255, 255, 255, 0.93)');
+        target.setProperty('--btn-text-hover', '#ffffff');
+        target.setProperty('--btn-shadow', '0 4px 12px rgba(2, 132, 199, 0.3)');
+        target.setProperty('--input-bg', 'rgba(240, 244, 248, 0.95)');
     }
 
     setGalaxyState(currentBrand, isDarkMode);

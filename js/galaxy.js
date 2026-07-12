@@ -9,6 +9,9 @@ const W_HALF   = 58;  // half-width of warehouse
 const DEPTH    = 280; // total z-length each side
 
 // ─── STATE ───────────────────────────────────────────────────────────────────
+let isDarkState       = true;
+let targetSpeed       = 0.2;
+let currentSpeed      = 0.2;
 let scrollPercent     = 0;
 let smoothScroll      = 0;
 let mouseX = 0, mouseY = 0;
@@ -929,19 +932,55 @@ function interpolateCam(pct) {
 
 // ─── ZONE-BASED FOG & LIGHTING ───────────────────────────────────────────────
 function updateZoneAmbiance(pct) {
-    // Blend fog color based on scroll zone
+    // Blend fog color based on scroll zone and dark/light state
     let fogColor, fogNear, fogFar;
-    if (pct < 0.2) {
-        fogColor = new THREE.Color(0x04010d); fogNear = 65; fogFar = 220;
-    } else if (pct < 0.4) {
-        fogColor = new THREE.Color(0x1a0004); fogNear = 50; fogFar = 180; // Red glow zone
-    } else if (pct < 0.6) {
-        fogColor = new THREE.Color(0x120600); fogNear = 45; fogFar = 160; // Amber Coke zone
-    } else if (pct < 0.8) {
-        fogColor = new THREE.Color(0x020410); fogNear = 55; fogFar = 190; // Deep server zone
+
+    if (isDarkState) {
+        // Dark Mode: Deep industrial neon shades
+        if (pct < 0.2) {
+            fogColor = new THREE.Color(0x04010d); fogNear = 65; fogFar = 220;
+        } else if (pct < 0.4) {
+            fogColor = new THREE.Color(0x1a0004); fogNear = 50; fogFar = 180; // Red scan zone
+        } else if (pct < 0.6) {
+            fogColor = new THREE.Color(0x120600); fogNear = 45; fogFar = 160; // Amber Coke zone
+        } else if (pct < 0.8) {
+            fogColor = new THREE.Color(0x020410); fogNear = 55; fogFar = 190; // Deep server zone
+        } else {
+            fogColor = new THREE.Color(0x000810); fogNear = 60; fogFar = 250; // Open global view
+        }
+
+        // Apply dark mode light parameters
+        if (ambientLight) { ambientLight.color.setHex(0x151525); ambientLight.intensity = 1.0; }
+        if (sunLight) { sunLight.color.setHex(0xc8d8ff); sunLight.intensity = 0.4; }
+        if (zoneLight1) zoneLight1.intensity = 6.0;
+        if (zoneLight2) zoneLight2.intensity = 8.0;
+        if (zoneLight3) zoneLight3.intensity = 8.0;
+        if (zoneLight4) zoneLight4.intensity = 10.0;
+        if (zoneLight5) zoneLight5.intensity = 8.0;
     } else {
-        fogColor = new THREE.Color(0x000810); fogNear = 60; fogFar = 250; // Open global view
+        // Light Mode: Softer daytime slates
+        if (pct < 0.2) {
+            fogColor = new THREE.Color(0xf8fafc); fogNear = 75; fogFar = 240;
+        } else if (pct < 0.4) {
+            fogColor = new THREE.Color(0xf1f5f9); fogNear = 65; fogFar = 190;
+        } else if (pct < 0.6) {
+            fogColor = new THREE.Color(0xe2e8f0); fogNear = 60; fogFar = 170;
+        } else if (pct < 0.8) {
+            fogColor = new THREE.Color(0xf8fafc); fogNear = 70; fogFar = 210;
+        } else {
+            fogColor = new THREE.Color(0xf1f5f9); fogNear = 75; fogFar = 260;
+        }
+
+        // Apply light mode light parameters (daylight feel)
+        if (ambientLight) { ambientLight.color.setHex(0xe2e8f0); ambientLight.intensity = 2.4; }
+        if (sunLight) { sunLight.color.setHex(0xffffff); sunLight.intensity = 1.1; }
+        if (zoneLight1) zoneLight1.intensity = 1.8;
+        if (zoneLight2) zoneLight2.intensity = 2.0;
+        if (zoneLight3) zoneLight3.intensity = 2.2;
+        if (zoneLight4) zoneLight4.intensity = 2.4;
+        if (zoneLight5) zoneLight5.intensity = 2.0;
     }
+
     scene.fog.color.lerp(fogColor, 0.04);
     scene.background.lerp(fogColor, 0.04);
     scene.fog.near = THREE.MathUtils.lerp(scene.fog.near, fogNear, 0.04);
@@ -966,32 +1005,34 @@ function animate() {
     requestAnimationFrame(animate);
     const t   = Date.now() * 0.001;
     smoothScroll += (scrollPercent - smoothScroll) * 0.07;
+    currentSpeed += (targetSpeed - currentSpeed) * 0.05;
+    const speedMultiplier = currentSpeed / 0.2;
 
     // 1. Conveyor crates
     conveyorBoxes.forEach(box => {
-        box.position.z += box.userData.speed;
+        box.position.z += box.userData.speed * speedMultiplier;
         if (box.position.z > box.userData.zMax) box.position.z = box.userData.zMin;
     });
 
     // 2. AGV robots
     agvRobots.forEach(agv => {
-        agv.position.z += agv.userData.speed * agv.userData.dir;
+        agv.position.z += agv.userData.speed * agv.userData.dir * speedMultiplier;
         if (agv.position.z > agv.userData.zMax) agv.userData.dir = -1;
         if (agv.position.z < agv.userData.zMin) agv.userData.dir =  1;
         agv.rotation.y = agv.userData.dir > 0 ? 0 : Math.PI;
 
         // Blinking safety beacon
-        agv.userData.beaconPhase += 0.08;
+        agv.userData.beaconPhase += 0.08 * speedMultiplier;
         agv.userData.beacon.material.opacity = 0.4 + Math.sin(agv.userData.beaconPhase * 3) * 0.5;
     });
 
     // 3. Gantry crane
     if (gantryCrane) {
-        gantryCrane.position.z += gantryCrane.userData.speedZ * gantryCrane.userData.dirZ;
+        gantryCrane.position.z += gantryCrane.userData.speedZ * gantryCrane.userData.dirZ * speedMultiplier;
         if (gantryCrane.position.z > gantryCrane.userData.zMax) gantryCrane.userData.dirZ = -1;
         if (gantryCrane.position.z < gantryCrane.userData.zMin) gantryCrane.userData.dirZ =  1;
 
-        gantryCrane.userData.trolleyX += 0.15 * gantryCrane.userData.trolleyDir;
+        gantryCrane.userData.trolleyX += 0.15 * gantryCrane.userData.trolleyDir * speedMultiplier;
         if (gantryCrane.userData.trolleyX > W_HALF - 8)  gantryCrane.userData.trolleyDir = -1;
         if (gantryCrane.userData.trolleyX < -(W_HALF - 8)) gantryCrane.userData.trolleyDir = 1;
         gantryCrane.userData.trolley.position.x = gantryCrane.userData.trolleyX;
@@ -1027,7 +1068,7 @@ function animate() {
     if (dustParticles) {
         const pos = dustParticles.geometry.attributes.position;
         for (let i = 0; i < pos.count; i++) {
-            pos.setY(i, pos.getY(i) + 0.003);
+            pos.setY(i, pos.getY(i) + 0.003 * speedMultiplier);
             if (pos.getY(i) > CEIL_Y) pos.setY(i, FLOOR_Y);
         }
         pos.needsUpdate = true;
@@ -1036,7 +1077,7 @@ function animate() {
     // 9. Floating labels drift upward & fade
     for (let i = floatingLabels.length - 1; i >= 0; i--) {
         const m = floatingLabels[i];
-        m.position.y     += m.userData.vy;
+        m.position.y     += m.userData.vy * speedMultiplier;
         m.material.opacity *= m.userData.fade;
         if (m.material.opacity < 0.06) {
             warehouseGroup.remove(m);
@@ -1049,7 +1090,7 @@ function animate() {
     if (Math.random() < 0.04) spawnPacket();
     for (let i = networkPackets.length - 1; i >= 0; i--) {
         const p = networkPackets[i];
-        p.userData.t += p.userData.speed;
+        p.userData.t += p.userData.speed * speedMultiplier;
         if (p.userData.t >= 1) { scene.remove(p); networkPackets.splice(i, 1); continue; }
         const f = p.userData.t;
         p.position.x = p.userData.sx + (p.userData.ex - p.userData.sx) * f;
@@ -1087,11 +1128,17 @@ window.addEventListener('resize', () => {
 });
 
 // ─── EXPORTS (used by main.js) ────────────────────────────────────────────────
-export function setGalaxyState(brand, isDark) {}
+export function setGalaxyState(brand, isDark) {
+    isDarkState = isDark;
+}
 export function rebuildShapes(brand, theme, isDark) {}
 export function updateStarColors(palette, isDark) {}
-export function setTargetSpeed(s) {}
-export function getTargetSpeed() { return 0.2; }
+export function setTargetSpeed(s) {
+    targetSpeed = s;
+}
+export function getTargetSpeed() {
+    return targetSpeed;
+}
 export function takeScreenshot() {
     renderer.render(scene, camera);
     return renderer.domElement.toDataURL('image/png');

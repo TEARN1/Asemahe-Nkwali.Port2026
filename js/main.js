@@ -258,6 +258,14 @@ function initScrollReveal() {
 
 // --- INTERACTION ---
 function initInteraction() {
+    const logo = document.querySelector('.logo');
+    if (logo) {
+        logo.style.cursor = 'pointer';
+        logo.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
     const profileImg = document.querySelector('.profile-photo');
     if (profileImg) {
         profileImg.addEventListener('mouseenter', () => document.body.classList.add('scanning'));
@@ -311,13 +319,25 @@ function initInteraction() {
         });
     });
 
-    // Warp speed toggle
+    // Warp speed toggle & smooth scroll flow
     const warpBtn = document.getElementById('warpBtn');
     if (warpBtn) {
         warpBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            const isWarp = getTargetSpeed() > 1;
-            setTargetSpeed(isWarp ? 0.2 : 10.0);
+            // 1. Engage high warp speed
+            setTargetSpeed(10.0);
+            
+            // 2. Smoothly scroll to projects section
+            const targetSection = document.getElementById('projects');
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // 3. Decelerate back to normal speed after scroll finishes (1.2 seconds)
+            setTimeout(() => {
+                setTargetSpeed(0.2);
+            }, 1200);
+            playSound('click');
         });
     }
 

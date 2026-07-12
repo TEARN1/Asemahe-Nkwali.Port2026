@@ -1925,3 +1925,159 @@ body.locked { overflow: hidden; }
 }
 .wind-active { animation: windBlow 4s ease-in-out infinite; }
 .wind-affected { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* --- EXECUTIVE PRINT CV STYLES --- */
+@media print {
+    /* Hide visual interface elements and decorations */
+    header, 
+    #canvas-container, 
+    #chatbot-btn, 
+    .chat-window, 
+    #back-to-top, 
+    .hero-btns, 
+    .filter-bar, 
+    #local-time, 
+    #mode-toggle, 
+    .logistics-terminal,
+    footer,
+    #command-palette {
+        display: none !important;
+    }
+    
+    /* Reset document backing */
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: 'Space Grotesk', sans-serif !important;
+        font-size: 10.5pt !important;
+        line-height: 1.45 !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    
+    .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+        position: relative !important;
+    }
+    
+    section {
+        padding: 2.2rem 0 !important;
+        page-break-inside: avoid;
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+    section:last-of-type {
+        border-bottom: none !important;
+    }
+    
+    .hero {
+        min-height: auto !important;
+        padding-top: 1rem !important;
+        page-break-after: auto;
+        text-align: center !important;
+    }
+    .profile-photo {
+        width: 110px !important;
+        height: 110px !important;
+        margin-bottom: 0.5rem !important;
+        border: 2px solid #000000 !important;
+        transform: none !important;
+        box-shadow: none !important;
+    }
+    
+    /* Stats Layout */
+    .hero-stats {
+        display: flex !important;
+        justify-content: center !important;
+        gap: 2rem !important;
+        margin: 1rem 0 !important;
+        max-width: 100% !important;
+    }
+    .stat-card {
+        background: none !important;
+        border: 1px solid #cccccc !important;
+        padding: 0.8rem 1.5rem !important;
+        box-shadow: none !important;
+        flex: 1 !important;
+        max-width: 150px !important;
+    }
+    
+    /* Cards */
+    .card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #dddddd !important;
+        box-shadow: none !important;
+        padding: 1.1rem !important;
+        margin-bottom: 1rem !important;
+        page-break-inside: avoid;
+        transform: none !important;
+    }
+    .card h3 {
+        color: #000000 !important;
+        font-size: 1.25rem !important;
+        margin-bottom: 0.3rem !important;
+    }
+    .card p, .career-list li, .career-list {
+        color: #333333 !important;
+        font-size: 9.5pt !important;
+    }
+    
+    /* Grid adjustments for print output */
+    .career-grid, .project-grid {
+        display: block !important;
+    }
+    
+    .project-card-container {
+        height: auto !important;
+        margin-bottom: 1.2rem !important;
+        page-break-inside: avoid;
+    }
+    .project-card-inner {
+        transform: none !important;
+    }
+    .project-card-back {
+        display: none !important; /* Keep only the front face info for print */
+    }
+    .project-card-front {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+        border: 1px solid #dddddd !important;
+    }
+    
+    /* Headings and Titles */
+    h1, h2, h3, h4 {
+        color: #000000 !important;
+    }
+    h1 {
+        font-size: 2.2rem !important;
+    }
+    .section-title {
+        font-size: 1.6rem !important;
+        margin-bottom: 1.5rem !important;
+        padding-left: 0.8rem !important;
+    }
+    .section-title::before {
+        width: 3px !important;
+        background: #000000 !important;
+    }
+    
+    /* Address layout */
+    address ul {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 1.5rem !important;
+        list-style: none !important;
+        padding: 0 !important;
+    }
+    address ul li {
+        font-size: 9.5pt !important;
+    }
+    address ul li::before {
+        display: none !important;
+    }
+}

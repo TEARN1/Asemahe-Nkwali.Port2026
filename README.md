@@ -27,6 +27,6 @@ The portfolio is deployed on GitHub Pages:
 
 ## 👤 Contact
 **Asemahle Nkwali**
-- **LinkedIn**: [linkedin.com/in/asemahle-nkwali-538466249](https://www.linkedin.com/in/asemahle-nkwali-538466249)
+- **LinkedIn**: [linkedin.com/in/asemahle-nkwali-5538731b8](https://www.linkedin.com/in/asemahle-nkwali-5538731b8)
 - **GitHub**: [github.com/TEARN1](https://github.com/TEARN1)
 - **Location**: Midrand, South Africa

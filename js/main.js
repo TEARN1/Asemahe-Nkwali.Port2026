@@ -413,8 +413,8 @@ function getAIResponse(input) {
     const text = input.toLowerCase();
     if (text.includes('who') || text.includes('name')) return "I am Asemahle Nkwali's digital assistant. He is a Systems Architect, Full-Stack Developer, and GenAI Architect based in Johannesburg.";
     if (text.includes('skill') || text.includes('stack')) return "He specializes in React, Next.js, TypeScript, PostgreSQL, and Logistics Systems like MSD 365, Blue Yonder, and Outperform. He also builds custom 3D WebGL visualizations!";
-    if (text.includes('contact') || text.includes('email')) return "You can reach him at asemahlenkwali@gmail.com or +27 69 457 8973. He is currently a Logistics Support Controller at CCBSA.";
-    if (text.includes('certification') || text.includes('cert')) return "Asemahle is certified in GenAI (WeThinkCode_), Data Engineering on Azure (Microsoft), and holds a Management Higher Certificate.";
+    if (text.includes('contact') || text.includes('email')) return "You can reach him at asemahlenkwali@gmail.com or +27 68 820 3806. He worked at CCBSA until August 2026 and is available immediately.";
+    if (text.includes('certification') || text.includes('cert')) return "Asemahle is certified in GenAI (WeThinkCode_), Data Engineering on Azure (Microsoft), and holds a National Certificate in Management (NQF 3).";
     if (text.includes('coke') || text.includes('coca-cola') || text.includes('bottle') || text.includes('picker')) return "At Coca-Cola, Asemahle built the CCBSA Pickers Accelerator and WMS/ERP scripts to recapture 6+ hours of capacity weekly and reduce decision latency by 40%.";
     if (text.includes('resident')) return "TheResident is a premier Next.js & TypeScript social ecosystem for vetting and verifying elite interactions with secure encrypted messaging.";
     if (text.includes('gruv')) return "The_Gruvs is an event ecosystem built with Node.js and WebSockets to enable real-time ticket sweeps and interactive group geolocations.";

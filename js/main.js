@@ -113,7 +113,7 @@ function initCommandPalette() {
         { name: 'Skills & Tech Stack', action: () => document.getElementById('about').scrollIntoView({behavior: 'smooth'}), key: 'S' },
         { name: 'Contact Info', action: () => document.getElementById('contact').scrollIntoView({behavior: 'smooth'}), key: 'C' },
         { name: 'Toggle Theme Mode', action: () => document.getElementById('mode-toggle').click(), key: 'M' },
-        { name: 'Download CV', action: () => window.print(), key: 'D' }
+        { name: 'Download CV', action: () => window.open('Asemahle_Nkwali_IT_CV.pdf', '_blank'), key: 'D' }
     ];
 
     window.addEventListener('keydown', (e) => {
@@ -393,17 +393,17 @@ function initChatbot() {
 
 function getAIResponse(input) {
     const text = input.toLowerCase();
-    if (text.includes('who') || text.includes('name')) return "I am Asemahle Nkwali's digital assistant. He is a Systems Architect, Full-Stack Developer, and GenAI Architect based in Johannesburg.";
-    if (text.includes('skill') || text.includes('stack')) return "He specializes in React, Next.js, TypeScript, PostgreSQL, and Logistics Systems like MSD 365, Blue Yonder, and Outperform. He also builds custom 3D WebGL visualizations!";
+    if (text.includes('who') || text.includes('name')) return "I am Asemahle Nkwali's digital assistant. He is a junior front-end developer based in Midrand, with a background in planning, stock control and warehousing.";
+    if (text.includes('skill') || text.includes('stack')) return "He works with JavaScript, TypeScript, React, Next.js and SQL, and has used MS Dynamics 365, SAP, Blue Yonder and Outperform at work.";
     if (text.includes('contact') || text.includes('email')) return "You can reach him at asemahlenkwali@gmail.com or +27 68 820 3806. He worked at CCBSA until August 2026 and is available immediately.";
     if (text.includes('certification') || text.includes('cert')) return "Asemahle is certified in GenAI (WeThinkCode_), Data Engineering on Azure (Microsoft), and holds a National Certificate in Management (NQF 3).";
     if (text.includes('coke') || text.includes('coca-cola') || text.includes('bottle') || text.includes('picker')) return "At Coca-Cola, Asemahle built the CCBSA Pickers Accelerator (used by about 40 pickers), a planning tool the team used during a system change, and an expiry tracker for supervisors.";
-    if (text.includes('resident')) return "TheResident is a premier Next.js & TypeScript social ecosystem for vetting and verifying elite interactions with secure encrypted messaging.";
-    if (text.includes('gruv')) return "The_Gruvs is an event ecosystem built with Node.js and WebSockets to enable real-time ticket sweeps and interactive group geolocations.";
-    if (text.includes('erp') || text.includes('ase-system')) return "The ERP Ase System coordinates invoices, warehouse distribution orders, and master inventory scheduling across a secure SQL-backed platform.";
-    if (text.includes('project') || text.includes('system') || text.includes('repo')) return "Some of his notable projects include TheResident, Nomimi AI, CCBSA Pickers Accelerator, ERP Ase, CyPee SIS, Mariclan Logistics, and Bull Game 2025.";
+    if (text.includes('resident')) return "TheResidentCrew is a live community website with rooms to rent, safety alerts and local services: theresidentcrew.com.";
+    if (text.includes('gruv')) return "The Gruvs is an events app that helps people find events that match their interests.";
+    if (text.includes('excel')) return "Excellency is a live website where people practise Excel and workplace software: excellencyacs.com.";
+    if (text.includes('project') || text.includes('system') || text.includes('repo')) return "Some of his notable projects include TheResidentCrew, Excellency, the CCBSA Pickers Accelerator, The Gruvs, Mariclan Logistics and Bull Game 2025.";
     if (text.includes('joke')) return "Why do programmers prefer dark mode? Because light attracts bugs.";
-    return "I'm not sure about that, but you should check out the tools he built at CCBSA or his Nomimi AI project.";
+    return "I'm not sure about that, but you should check out TheResidentCrew, Excellency or the tools he built at CCBSA.";
 }
 
 // --- FORMS ---

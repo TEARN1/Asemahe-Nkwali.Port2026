@@ -25,7 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initCommandPalette();
     initClock();
     initScrollProgress();
-    initExpTimer();
     initProjectFilters();
     initHeroLog();
 });
@@ -59,23 +58,6 @@ function initProjectFilters() {
             playSound('click');
         });
     });
-}
-
-// --- EXPERIENCE TIMER ---
-function initExpTimer() {
-    const timer = document.getElementById('exp-timer');
-    const startDate = new Date('2024-05-01'); // May 2024
-    const update = () => {
-        const now = new Date();
-        const diff = now - startDate;
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const mins = Math.floor((diff / (1000 * 60)) % 60);
-        const secs = Math.floor((diff / 1000) % 60);
-        timer.innerText = `${days} DAYS | ${hours}h ${mins}m ${secs}s`;
-    };
-    setInterval(update, 1000);
-    update();
 }
 
 // --- SCROLL PROGRESS ---
@@ -415,13 +397,13 @@ function getAIResponse(input) {
     if (text.includes('skill') || text.includes('stack')) return "He specializes in React, Next.js, TypeScript, PostgreSQL, and Logistics Systems like MSD 365, Blue Yonder, and Outperform. He also builds custom 3D WebGL visualizations!";
     if (text.includes('contact') || text.includes('email')) return "You can reach him at asemahlenkwali@gmail.com or +27 68 820 3806. He worked at CCBSA until August 2026 and is available immediately.";
     if (text.includes('certification') || text.includes('cert')) return "Asemahle is certified in GenAI (WeThinkCode_), Data Engineering on Azure (Microsoft), and holds a National Certificate in Management (NQF 3).";
-    if (text.includes('coke') || text.includes('coca-cola') || text.includes('bottle') || text.includes('picker')) return "At Coca-Cola, Asemahle built the CCBSA Pickers Accelerator and WMS/ERP scripts to recapture 6+ hours of capacity weekly and reduce decision latency by 40%.";
+    if (text.includes('coke') || text.includes('coca-cola') || text.includes('bottle') || text.includes('picker')) return "At Coca-Cola, Asemahle built the CCBSA Pickers Accelerator (used by about 40 pickers), a planning tool the team used during a system change, and an expiry tracker for supervisors.";
     if (text.includes('resident')) return "TheResident is a premier Next.js & TypeScript social ecosystem for vetting and verifying elite interactions with secure encrypted messaging.";
     if (text.includes('gruv')) return "The_Gruvs is an event ecosystem built with Node.js and WebSockets to enable real-time ticket sweeps and interactive group geolocations.";
     if (text.includes('erp') || text.includes('ase-system')) return "The ERP Ase System coordinates invoices, warehouse distribution orders, and master inventory scheduling across a secure SQL-backed platform.";
     if (text.includes('project') || text.includes('system') || text.includes('repo')) return "Some of his notable projects include TheResident, Nomimi AI, CCBSA Pickers Accelerator, ERP Ase, CyPee SIS, Mariclan Logistics, and Bull Game 2025.";
     if (text.includes('joke')) return "Why do programmers prefer dark mode? Because light attracts bugs.";
-    return "I'm not sure about that, but you should check out his work reducing decision latency by 40% at CCBSA or his Nomimi AI project.";
+    return "I'm not sure about that, but you should check out the tools he built at CCBSA or his Nomimi AI project.";
 }
 
 // --- FORMS ---

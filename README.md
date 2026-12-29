@@ -17,9 +17,9 @@ A high-performance, immersive 3D portfolio showcasing the intersection of Supply
 - **Audio**: Web Audio API
 
 ## 📈 Impact Metrics
-- **18% reduction** in warehouse dwell time (Project Alpha).
-- **40% reduction** in decision latency (Project Beta).
-- **99.5% inventory accuracy** (Enterprise WMS integration).
+- **Six bottling lines** planned daily at Coca-Cola Beverages South Africa.
+- **About 40 pickers** used the product-code training tool.
+- **About 300 healthcare sites** planned for at Compass Medical Waste Services.
 
 ## 🌍 Deployment
 The portfolio is deployed on GitHub Pages:

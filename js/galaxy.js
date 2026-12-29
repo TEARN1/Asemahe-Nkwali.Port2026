@@ -799,9 +799,9 @@ function buildDust() {
 // ─── HUD PANELS ───────────────────────────────────────────────────────────────
 function buildPanels() {
     const defs = [
-        { z: 40,   x: -14, title: 'WMS AUDIT SYSTEM',    lines: ['ACCURACY: 99.5%', 'STATUS: RUNNING', 'RCA: NOMINAL'],    hex: '#00f2ff', ry: Math.PI / 5 },
-        { z: -5,   x:  14, title: 'CCBSA PLANNING HUB',  lines: ['OTD: 98.0%', 'LATENCY: -40%', 'SLOTS: SECURED +6H'],   hex: '#ef4444', ry: -Math.PI / 5 },
-        { z: -105, x:  14, title: 'NOMIMI AI OS',         lines: ['ENGINE: NEURO-SYM', 'MSD 365 FEED: OK', 'UPTIME: 100%'],hex: '#7000ff', ry: -Math.PI / 4 },
+        { z: 40,   x: -14, title: 'WMS AUDIT SYSTEM',    lines: ['STOCK: DAILY BALANCE', 'STATUS: RUNNING', 'RCA: NOMINAL'],    hex: '#00f2ff', ry: Math.PI / 5 },
+        { z: -5,   x:  14, title: 'CCBSA PLANNING HUB',  lines: ['LINES: 6', 'PICKERS TRAINED: ~40', 'PLAN: DAILY'],   hex: '#ef4444', ry: -Math.PI / 5 },
+        { z: -105, x:  14, title: 'NOMIMI AI OS',         lines: ['ENGINE: NEURO-SYM', 'MSD 365 FEED: OK', 'STATUS: PROTOTYPE'],hex: '#7000ff', ry: -Math.PI / 4 },
     ];
 
     defs.forEach(d => {

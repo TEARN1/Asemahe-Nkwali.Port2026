@@ -331,7 +331,7 @@ export async function createWarehouse(renderer, { lite = false } = {}) {
     // ─── 5. SYSTEMS ROOM ─────────────────────────────────────────────────────
     board('5  SYSTEMS', 'Tools and apps I built', -133.2, 5.9);
     const PROJECTS = [
-        ['TheResidentCrew', 'Live website', 'Next.js, TypeScript', '#35b8d0'], ['Excellency', 'Live website', 'Practise Excel by doing it', '#48c880'],
+        ['The Resident Crew', 'Live website', 'Next.js, TypeScript', '#35b8d0'], ['Excellency', 'Live website', 'Practise Excel by doing it', '#48c880'],
         ['Picker training tool', 'Used by about 40 pickers', 'React, Tailwind CSS', '#f0a030'], ['Stock rotation app', 'Which stock to check first', 'React, Node.js, SQL', '#ff7a5a'],
         ['Ivory Park Athletics', 'Works offline', 'React, TypeScript, Node.js', '#a884e0'], ['The Gruvs', 'Events app', 'React Native', '#e870a8'],
     ];

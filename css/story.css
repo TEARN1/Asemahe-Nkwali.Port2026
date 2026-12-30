@@ -1,0 +1,173 @@
+/* The "Follow the crate" story: opening scene, warehouse stations and their captions. */
+#scene-curtain { position: absolute; inset: 0; background: #0b1118; opacity: 0; pointer-events: none; }
+/* The words show at once, over a dawn sky; the 3D fades in when it is ready */
+#canvas-container { background: linear-gradient(#2b2a44 0%, #6a4a5c 38%, #c98452 60%, #4a3526 64%, #2c2119 100%); }
+#canvas-container canvas { display: block; opacity: 0; transition: opacity 0.9s ease; }
+.lit #canvas-container canvas { opacity: 1; }
+
+/* Opening scene. The sky is always warm and mid-dark, so its words are always cream. */
+.hero { padding-top: 6rem; position: relative; }
+.hero .hero-name {
+    font-size: clamp(2.6rem, 6.6vw, 6rem); line-height: 0.98; font-weight: 700; letter-spacing: -0.035em;
+    max-width: 4.9em; margin: 0 0 1.2rem; color: #fff6e6; text-shadow: 0 2px 30px rgba(20, 12, 30, 0.45);
+}
+.hero .hero-role { font-size: 1.35rem; font-weight: 600; color: #ffd9a0; margin: 0 0 0.5rem; text-shadow: 0 1px 14px rgba(20, 12, 30, 0.6); }
+.hero .hero-line { font-size: 1.1rem; color: #fff1dc; max-width: 30em; margin: 0 0 2rem; text-shadow: 0 1px 14px rgba(20, 12, 30, 0.7); }
+
+/* Stations: a screen of open warehouse with a short caption */
+.scene { min-height: 120vh; display: flex; align-items: flex-end; padding: 0 0 30vh; margin: 0; max-width: none; }
+.scene-drive { min-height: 190vh; align-items: center; }
+/* Longer stops, where scrolling plays the crate's story while the caption stays put */
+.scene-story { min-height: 270vh; align-items: flex-start; padding: 0; }
+.scene-story .scene-caption { position: sticky; top: 62vh; margin-top: 62vh; margin-bottom: 14vh; }
+.still .scene-story .scene-caption { position: static; margin-top: 0; margin-bottom: 0; }
+.scene-caption {
+    margin-left: max(1.5rem, calc((100vw - 1200px) / 2)); margin-right: 1.5rem; max-width: 27rem; padding: 1.4rem 1.6rem;
+    background: rgba(20, 48, 58, 0.74); backdrop-filter: blur(10px); border-radius: 10px; color: #f3ead9; font-size: 1.05rem; line-height: 1.6;
+}
+.scene-caption h2 { margin: 0 0 0.5rem; font-size: 1.7rem; line-height: 1.1; color: #ffc878; }
+.scene-caption p { margin: 0; color: inherit; }
+
+/* Reading sections: a slim column of light cards, with the warehouse open beside it. */
+body { --card-glass: rgba(20, 48, 58, 0.72); }
+body.light { --card-glass: rgba(255, 253, 248, 0.86); }
+.sheet { background: none; max-width: none; margin: 0; padding: 7rem 1.5rem 7rem max(1.5rem, calc((100vw - 1200px) / 2)) !important; scroll-margin-top: 0; }
+.sheet > * { max-width: min(46vw, 640px); }
+.sheet .card, .sheet .contact-form, .sheet #skills, .sheet .section-title, #about > div > div:first-child {
+    background: var(--card-glass); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); border: 1px solid rgba(190, 230, 238, 0.2);
+    border-radius: 14px; box-shadow: 0 8px 26px rgba(8, 20, 26, 0.22);
+}
+.sheet #skills, #about > div > div:first-child { padding: 1.6rem; }
+.sheet .section-title { padding: 0.7rem 1.4rem 0.7rem 1.7rem; margin-bottom: 1.4rem; font-size: 2rem; }
+.sheet .section-title::before { left: 0.8rem; top: 0.9rem; bottom: 0.9rem; }
+.sheet > div:not(.filter-bar), .sheet .career-grid { grid-template-columns: 1fr !important; gap: 1.2rem !important; }
+.sheet > div.project-grid, .sheet > div.training-grid { grid-template-columns: 1fr 1fr !important; }
+.sheet p, .sheet li { color: var(--text-main) !important; }
+.filter-bar { justify-content: flex-start; gap: 0.6rem; margin-bottom: 1.4rem; }
+.filter-btn:not(.active) { background: var(--card-glass); color: var(--text-main); }
+body.light .filter-btn.active { color: #fff; }
+.contact-form input, .contact-form textarea { background: rgba(255, 255, 255, 0.92) !important; color: #14252b !important; }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: #5b6b71; }
+
+/* Projects: a real picture, what it does, and a plain link */
+.project-grid > .project { display: flex; flex-direction: column; padding: 1.2rem; }
+.sheet .more-projects li.project[hidden], .project-grid > .project[hidden], .more-projects[hidden] { display: none; }
+.project-shot { display: block; width: calc(100% + 1.2rem); max-width: none; height: auto; margin: -0.6rem -0.6rem 0.9rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.project-shot--name { display: grid; place-items: center; background: linear-gradient(140deg, #7d2b5c, #2b3a7d); color: #fff; font-size: 1.7rem; font-weight: 700; }
+.sheet .project p { margin: 0 0 0.7rem; font-size: 0.95rem; line-height: 1.5; }
+.sheet .project .project-badge { margin: 0 0 0.2rem; font-size: 0.82rem; font-weight: 700; color: var(--primary) !important; }
+.project-grid h3 { font-size: 1.15rem; line-height: 1.25; }
+.sheet .project .project-note { font-size: 0.82rem; }
+.project .card-tech { margin: auto 0 0.8rem; gap: 0.4rem; }
+.project .project-note:last-child { margin: 0; }
+.project-link { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 0.35rem 0; align-self: flex-start; }
+.more-projects { margin-top: 1.2rem; padding: 1.1rem 1.4rem; }
+.more-projects summary { cursor: pointer; font-weight: 700; padding: 0.3rem 0; }
+.more-projects ul { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+.sheet .more-projects li.project { display: grid; gap: 0.15rem; line-height: 1.5; padding: 0.7rem 0; border-top: 1px solid rgba(190, 230, 238, 0.2); }
+.more-projects .project-link { font-size: 0.9rem; justify-self: start; }
+
+/* Education: each course has a real 3D object, turning in the light */
+.training-object { display: block; width: calc(100% + 1.2rem); margin: -0.6rem -0.6rem 0.7rem; aspect-ratio: 16 / 9; border-radius: 10px; background: linear-gradient(160deg, #8fb9c2, #e9cfa4); }
+.no-objects .training-object { display: none; }
+.training-grid h3 { font-size: 1.08rem; line-height: 1.25; }
+.sheet .card-meta { color: var(--primary) !important; font-size: 0.86rem; margin: 0.4rem 0 0; }
+.training-grid .matric { margin: 0; font-weight: 600; align-self: start; }
+
+@media (max-width: 999px) {                       /* no room beside: open warehouse first, then the words */
+    .sheet { padding: 46vh 1rem 5rem !important; }
+    .sheet > * { max-width: 40rem; }
+    .still .sheet { padding-top: 4rem !important; }
+}
+@media (max-width: 520px) { .sheet > div.project-grid, .sheet > div.training-grid { grid-template-columns: 1fr !important; } }
+
+/* No 3D (less motion asked for, or not supported): a still picture of the opening scene */
+.still .hero, .still .scene-drive { background: none; }
+.still #canvas-container { background: #14202a url('../assets/sunrise-still.jpg') center / cover no-repeat; }
+.still .scene { min-height: 0; padding: 2rem 0; }
+
+@media (max-width: 768px) {
+    .hero { justify-content: flex-start; padding-top: 6.5rem; align-items: flex-start !important; text-align: left !important; }
+    .hero .hero-name { font-size: 2.9rem !important; }
+    .hero-btns { flex-direction: row !important; }
+    .scene-caption { margin-left: 1rem; margin-right: 4.6rem; }
+}
+@media print { #scene-curtain, .scene { display: none !important; } }
+
+/* Colours follow the story: warm light, teal paint. The old neon green is gone. */
+body[data-profile="terminal"] { --text-primary: var(--text-main); --border-color: var(--primary); --bg-app: #0a171d; }
+nav { background: linear-gradient(rgba(9, 20, 26, 0.78), rgba(9, 20, 26, 0.5)); }
+nav .logo, nav .nav-links a, nav .hamburger, nav #mode-toggle { color: #f6efe2; }
+nav .logo span, nav #local-time { color: #ffc878 !important; }
+.hero .btn { background: #ffb35c; color: #1c1408; border-color: #ffb35c; font-weight: 700; }
+.hero .btn-ghost { background: rgba(9, 20, 26, 0.6); color: #fff1dc; border-color: rgba(255, 241, 220, 0.55); }
+.hero .btn:hover { color: #1c1408; background: #ffd9a0; }
+
+/* Job lists: keep the bold word and its sentence on the same line */
+.card li { display: block; position: relative; padding-left: 1.2rem; }
+.card li::before { position: absolute; left: 0; }
+.card li strong { margin-right: 0.3em; }
+
+.light .map-text { fill: #0f2a30; }
+
+.sheet .system-map { height: auto; min-height: 0; margin: 0; padding: 0; }
+.sheet .system-map svg { display: block; width: 100%; height: auto; margin: -1.2rem 0; }
+
+/* Phone menu: a solid panel in the colours of the theme, so its words always stand out */
+.hamburger { background: none; border: 0; font: inherit; font-size: 1.5rem; line-height: 1; padding: 0; }
+@media (max-width: 1000px) {
+    nav .hamburger { display: block; position: absolute; top: 0.6rem; right: 0.6rem; width: 44px; height: 44px; }
+    nav .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; align-items: stretch; gap: 0; padding: 0.4rem 0 0.8rem; background: #10262e; backdrop-filter: none; border-bottom: 1px solid rgba(190, 230, 238, 0.25); box-shadow: 0 18px 40px rgba(4, 12, 16, 0.45); max-height: calc(100vh - 100%); overflow-y: auto; }
+    nav .nav-links.active { display: flex; }
+    nav .nav-links a { margin: 0; padding: 0.85rem 1.4rem; font-size: 1.05rem; font-weight: 600; border-radius: 0; border-bottom: 1px solid rgba(190, 230, 238, 0.12); }
+    nav .nav-right { margin: 0.8rem 1.4rem 0; padding: 0; border: 0; justify-content: space-between; }
+    nav #mode-toggle { width: 44px; height: 44px; border-color: rgba(190, 230, 238, 0.4); }
+    .light nav .nav-links { background: #f4eee2; border-bottom-color: #d8cdb8; }
+    .light nav .nav-links a { color: #14252b; border-bottom-color: rgba(20, 37, 43, 0.12); }
+    .light nav .nav-links a:hover { color: #0c6675; background: rgba(12, 102, 117, 0.08); }
+    .light nav #local-time { color: #7a4208 !important; }
+    .light nav #mode-toggle { color: #14252b; border-color: rgba(20, 37, 43, 0.35); }
+}
+
+/* Phones: frosted glass over a moving scene is slow, so panels are nearly solid instead */
+@media (max-width: 1000px), (pointer: coarse) {
+    body { --card-glass: rgba(20, 48, 58, 0.93); }
+    body.light { --card-glass: rgba(255, 253, 248, 0.95); }
+    nav, .card, .sheet .card, .sheet .contact-form, .sheet #skills, .sheet .section-title, #about > div > div:first-child, .scene-caption { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .scene-caption { background: rgba(20, 48, 58, 0.92); }
+    nav { background: rgba(9, 20, 26, 0.92); }
+}
+@media (hover: none) { .cursor-dot, .cursor-outline { display: none; } }
+@media (min-width: 769px) and (max-width: 1000px) { nav { padding: 1rem 2rem; } .hero { justify-content: flex-start; padding-top: 6rem; } .hero .hero-line { max-width: 20em; } }
+
+/* The ring around the mouse must not blur the thing it points at */
+body.hovering .cursor-outline { backdrop-filter: none; -webkit-backdrop-filter: none; background-color: rgba(255, 255, 255, 0.06); border-color: var(--primary); }
+#chatbot-btn { display: grid; place-items: center; padding: 0; line-height: 1; }
+/* Small screens: the chat button sits in the top bar, so it never covers the text */
+@media (max-width: 1000px) { #chatbot-btn { position: fixed; top: 0.7rem; right: 3.7rem; bottom: auto; left: auto; width: 40px; height: 40px; font-size: 1.15rem; box-shadow: none; z-index: 1001; } }
+@media (min-width: 1001px) { .hero .hero-line { max-width: 19em; } }
+
+/* The assistant: a solid panel in the colours of the theme */
+.chat-window { width: min(370px, calc(100vw - 1.5rem)); height: min(540px, calc(100dvh - 190px)); background: #10262e; color: #f1eadc; border-color: rgba(190, 230, 238, 0.25); backdrop-filter: none; visibility: hidden; transition: transform 0.2s ease-out, visibility 0.2s; }
+.chat-window.open { visibility: visible; }
+.chat-header { background: rgba(0, 0, 0, 0.25); font-weight: 600; padding: 0.3rem 0.4rem 0.3rem 1rem; }
+#close-chat { width: 44px; height: 40px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.chat-msg { white-space: pre-line; overflow-wrap: anywhere; max-width: 88%; line-height: 1.45; }
+.chat-msg.bot { background: rgba(190, 230, 238, 0.1); }
+.chat-msg.user { background: #ffb35c; color: #1c1408; }
+.chat-links, .chat-next { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chat-links { margin-top: 0.6rem; }
+.chat-links a, .chat-next button { font: inherit; text-transform: none; letter-spacing: normal; font-size: 0.85rem; min-height: 34px; display: inline-flex; align-items: center; padding: 0.2rem 0.8rem; border-radius: 17px; cursor: pointer; text-decoration: none; text-align: left; }
+.chat-links a { background: #8fe0ec; color: #0b2229; font-weight: 600; }
+.chat-next button { background: none; border: 1px solid rgba(190, 230, 238, 0.45); color: inherit; }
+.chat-next button:hover { background: rgba(190, 230, 238, 0.14); }
+.chat-input-area input { min-width: 0; font-size: 16px; padding: 0.55rem 0.9rem; color: inherit; border: 1px solid rgba(190, 230, 238, 0.35); }
+.chat-input-area input::placeholder { color: inherit; opacity: 0.75; }
+.chat-input-area button { background: #ffb35c; color: #1c1408; font-weight: 700; }
+.light .chat-window { background: #fbf7ee; color: #14252b; border-color: #d8cdb8; }
+.light .chat-header { background: #eee5d3; }
+.light .chat-msg.bot { background: #ebe4d5; }
+.light .chat-links a { background: #0c6675; color: #fff; }
+.light .chat-next button, .light .chat-input-area input { border-color: rgba(20, 37, 43, 0.4); }
+.light .chat-input-area input { background: #fff; }
+@media (max-width: 1000px) { .chat-window { top: 4.4rem; bottom: auto; right: 0.75rem; height: min(560px, calc(100dvh - 5.4rem)); transform-origin: top right; } }

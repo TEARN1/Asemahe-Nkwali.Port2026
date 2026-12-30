@@ -3,62 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Asemahle Nkwali | Junior Front-end Developer</title>
-    <meta name="description" content="Asemahle Nkwali, junior front-end developer in Midrand with a background in production planning, stock control and warehousing.">
+    <title>Asemahle Nkwali | Junior Software Developer</title>
+    <meta name="description" content="Asemahle Nkwali, junior software developer in Midrand with a background in production planning, stock control and warehousing.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tearn1.github.io/Asemahe-Nkwali.Port2026/">
-    <meta property="og:title" content="Asemahle Nkwali | Junior Front-end Developer">
+    <meta property="og:title" content="Asemahle Nkwali | Junior Software Developer">
     <meta property="og:description" content="Websites and apps that fix everyday problems.">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Person","name":"Asemahle Nkwali","jobTitle":"Junior Front-end Developer","url":"https://tearn1.github.io/Asemahe-Nkwali.Port2026/","sameAs":["https://github.com/TEARN1","https://www.linkedin.com/in/asemahle-nkwali-5538731b8"],"knowsAbout":["WMS","ERP","MS Dynamics 365","Generative AI","Supply Chain Optimization","Web Development"]}
+    {"@context":"https://schema.org","@type":"Person","name":"Asemahle Nkwali","jobTitle":"Junior Software Developer","url":"https://tearn1.github.io/Asemahe-Nkwali.Port2026/","sameAs":["https://github.com/TEARN1","https://www.linkedin.com/in/asemahle-nkwali-5538731b8"],"knowsAbout":["WMS","ERP","MS Dynamics 365","Generative AI","Supply Chain Optimization","Web Development"]}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700;900&family=Courier+Prime&display=swap" rel="stylesheet" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <noscript><style>.locked{overflow:visible!important}#preloader{display:none!important}body{background:#050505!important;color:#fff!important}</style></noscript>
-    <script>
-        setTimeout(() => {
-            const b = document.body;
-            if (b && b.classList.contains('locked')) {
-                b.classList.remove('locked');
-                const p = document.getElementById('preloader');
-                if (p) p.style.display = 'none';
-            }
-        }, 5000);
-    </script>
+    <link rel="stylesheet" href="css/story.css">
+    <script async src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="modulepreload" href="js/vendor/three-r136.min.js" media="(prefers-reduced-motion: no-preference)">
+    <link rel="modulepreload" href="js/galaxy.js" media="(prefers-reduced-motion: no-preference)">
+    <link rel="modulepreload" href="js/kit.js" media="(prefers-reduced-motion: no-preference)">
+    <link rel="modulepreload" href="js/shapes.js" media="(prefers-reduced-motion: no-preference)">
+    <link rel="modulepreload" href="js/sunrise.js" media="(prefers-reduced-motion: no-preference)">
+    <link rel="modulepreload" href="js/warehouse.js" media="(prefers-reduced-motion: no-preference)">
+    <link rel="modulepreload" href="js/journey.js" media="(prefers-reduced-motion: no-preference)">
+    <link rel="modulepreload" href="js/people.js" media="(prefers-reduced-motion: no-preference)">
     <style>
         @media (prefers-reduced-motion: reduce) {
             .glitch,.glitch::before,.glitch::after{animation:none!important;text-shadow:none!important}
-            #canvas-container{display:none!important}
+            .scene{min-height:0!important;padding:2rem 0!important}
             .reveal{opacity:1!important;transform:none!important;transition:none!important}
         }
     </style>
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
-<body class="locked">
+<body>
     <div id="scroll-progress"></div>
 
     <!-- Preloader -->
-    <div id="preloader">
-        <h2 style="color:#fff;letter-spacing:6px;font-weight:300;font-size:1rem;">SYSTEM BOOT</h2>
-        <div class="loader-bar"><div class="loader-progress" id="progress-bar"></div></div>
-        <p style="color:#555;margin-top:10px;font-size:0.75rem;font-family:monospace;">Initialising 3D Warehouse Environment...</p>
-    </div>
-
     <!-- Custom Cursor -->
     <div class="cursor-dot" data-cursor-dot></div>
     <div class="cursor-outline" data-cursor-outline></div>
 
     <!-- 3D Canvas -->
-    <div id="canvas-container"></div>
+    <div id="canvas-container"><div id="scene-curtain"></div></div>
 
     <!-- Navigation -->
     <header>
         <nav aria-label="Main Navigation">
             <div class="logo">ASEMAHLE<span>NKWALI</span></div>
-            <div class="hamburger" id="hamburger-btn" aria-label="Open Menu" aria-expanded="false" role="button">☰</div>
-            <div class="nav-links">
+            <button type="button" class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">☰</button>
+            <div class="nav-links" id="site-menu">
                 <a href="#about">About</a>
                 <a href="#experience">Experience</a>
                 <a href="#projects">Projects</a>
@@ -79,42 +72,30 @@
     <main id="main-content">
         <!-- Hero -->
         <section class="hero container" aria-labelledby="hero-heading">
-            <div style="position:relative;display:inline-block;">
-                <div class="reveal" role="img" aria-label="Asemahle Nkwali" style="width:140px;height:140px;border-radius:50%;border:3px solid var(--primary);box-shadow:0 0 40px rgba(0,242,255,0.25);margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:700;color:var(--primary);">AN</div>
-                <div class="profile-hud">
-                    <div class="hud-stat" style="top:10%;right:-55px;">STATUS: ACTIVE</div>
-                    <div class="hud-stat" style="bottom:10%;left:-55px;">LOC: MIDRAND, ZA</div>
-                </div>
-            </div>
-            <div id="hero-log" style="font-family:'Courier Prime',monospace;color:var(--primary);font-size:0.7rem;margin-bottom:1rem;min-height:1rem;"></div>
-            <h1 id="hero-heading" class="glitch" data-text="Junior Front-end Developer">Junior Front-end Developer</h1>
-            <p style="color:var(--primary);font-weight:600;margin-bottom:1.2rem;letter-spacing:2px;font-size:0.95rem;">Websites &nbsp;|&nbsp; Apps &nbsp;|&nbsp; Planning &amp; Logistics Background</p>
-
-            <!-- Key Stats Grid -->
-            <div class="hero-stats reveal">
-                <div class="stat-card">
-                    <span class="stat-number">6</span>
-                    <span class="stat-label">Bottling Lines Planned Daily</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number">~40</span>
-                    <span class="stat-label">Pickers Used My Training Tool</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-number">~300</span>
-                    <span class="stat-label">Healthcare Sites Planned (Compass)</span>
-                </div>
-            </div>
-
-            <div id="live-experience" style="font-family:'Courier Prime',monospace;color:var(--primary);font-size:0.75rem;margin-bottom:1.5rem;opacity:0.8;">CCBSA SERVICE: <span id="exp-timer">MAY 2024 – AUG 2026</span></div>
-            <div class="hero-btns reveal">
+            <h1 id="hero-heading" class="hero-name">Asemahle Nkwali</h1>
+            <p class="hero-role">Junior Software Developer</p>
+            <p class="hero-line">I learned where things get stuck. Then I built tools to fix it.</p>
+            <div class="hero-btns">
                 <a href="#projects" class="btn" id="warpBtn">View My Work</a>
                 <a href="Asemahle_Nkwali_IT_CV.pdf" class="btn btn-ghost" download>Download CV</a>
+                <a href="game.html" class="btn btn-ghost">Play the warehouse game</a>
+            </div>
+        </section>
+
+        <!-- The drive to the depot: scrolling moves the truck -->
+        <section id="drive" class="scene scene-drive" aria-label="The drive to the depot">
+            <p class="scene-caption">One crate. Follow it from the road to the warehouse, and see what I can do.</p>
+        </section>
+
+        <section id="station-receiving" class="scene scene-story" data-shot="receiving" aria-labelledby="station-receiving-title">
+            <div class="scene-caption">
+                <h2 id="station-receiving-title">Receiving</h2>
+                <p>The truck is unloaded, and the crate is scanned before it goes anywhere.</p>
             </div>
         </section>
 
         <!-- About & Skills -->
-        <section id="about" class="container" aria-labelledby="summary-heading">
+        <section id="about" class="container sheet" data-shot="checking" aria-labelledby="summary-heading">
             <h2 id="summary-heading" class="section-title reveal">Professional Summary</h2>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4rem;align-items:start;">
                 <div>
@@ -129,11 +110,11 @@
                             <title>System Architecture Diagram</title>
                             <defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="var(--primary)"/></marker></defs>
                             <rect x="20" y="60" width="140" height="80" rx="10" class="map-node"/>
-                            <text x="90" y="105" text-anchor="middle" class="map-text">Physical Warehouse</text>
+                            <text x="90" y="105" text-anchor="middle" class="map-text" style="font-size:12px;">Warehouse floor</text>
                             <rect x="340" y="60" width="140" height="80" rx="10" class="map-node"/>
-                            <text x="410" y="105" text-anchor="middle" class="map-text">Digital SCM (MSD 365)</text>
+                            <text x="410" y="105" text-anchor="middle" class="map-text" style="font-size:12px;">MS Dynamics 365</text>
                             <path d="M 160 100 L 330 100" class="map-arrow"/>
-                            <text x="250" y="88" text-anchor="middle" class="map-text" style="font-size:11px;fill:var(--primary);">Hybrid Bridge</text>
+                            <text x="250" y="88" text-anchor="middle" class="map-text" style="font-size:11px;fill:var(--primary);">Kept in step</text>
                         </svg>
                     </div>
                 </div>
@@ -189,8 +170,29 @@
             </div>
         </section>
 
+        <section id="station-stock" class="scene scene-story" data-shot="stock" aria-labelledby="station-stock-title">
+            <div class="scene-caption">
+                <h2 id="station-stock-title">Stock control</h2>
+                <p>I balanced system stock against the floor every day in MS Dynamics 365. I also built an expiry tracker for supervisors: the red tags are the stock to move first.</p>
+            </div>
+        </section>
+
+        <section id="station-picking" class="scene" data-shot="picking" aria-labelledby="station-picking-title">
+            <div class="scene-caption">
+                <h2 id="station-picking-title">Picking</h2>
+                <p>One light for each of 136 product codes. About 40 pickers learned them with a training tool I built.</p>
+            </div>
+        </section>
+
+        <section id="station-production" class="scene" data-shot="production" aria-labelledby="station-production-title">
+            <div class="scene-caption">
+                <h2 id="station-production-title">Production</h2>
+                <p>I planned six bottling lines a day, and built a planning tool that kept the team working during the move to Blue Yonder.</p>
+            </div>
+        </section>
+
         <!-- Professional Experience -->
-        <section id="experience" class="container" aria-labelledby="experience-heading">
+        <section id="experience" class="container sheet" data-shot="planning" aria-labelledby="experience-heading">
             <h2 id="experience-heading" class="section-title reveal">Professional Experience</h2>
             <div class="career-grid">
                 <div class="card reveal">
@@ -209,12 +211,6 @@
                         <li><strong>Shortages:</strong> Chose substitutes when preforms, caps or packaging ran short.</li>
                         <li><strong>Systems:</strong> Used Blue Yonder daily, and Outperform before that.</li>
                     </ul>
-                    <div class="anime-scene" title="Coca-Cola Production Planning Simulation">
-                        <div class="conveyor-belt"></div>
-                        <div class="bottle" style="animation-delay:0s;"></div>
-                        <div class="bottle" style="animation-delay:1.5s;"></div>
-                        <div class="bottle" style="animation-delay:3s;"></div>
-                    </div>
                 </div>
                 <div class="card reveal">
                     <h3>Supply Chain Learner: Stock and Warehouse</h3>
@@ -224,14 +220,6 @@
                         <li><strong>Automation:</strong> Built an expiry tracker that shows supervisors which stock to move first.</li>
                         <li><strong>Productivity:</strong> Built a training tool used by about 40 pickers to learn product codes.</li>
                     </ul>
-                    <div class="anime-scene" title="Warehouse Ops Simulation">
-                        <div class="box-stack">
-                            <div class="anime-box" style="animation-delay:0s;"></div>
-                            <div class="anime-box" style="animation-delay:0.2s;"></div>
-                            <div class="anime-box" style="animation-delay:0.4s;"></div>
-                        </div>
-                        <div class="coded-icon icon-db"></div>
-                    </div>
                 </div>
                 <div class="card reveal">
                     <h3>Management Certificate Learnership</h3>
@@ -240,269 +228,153 @@
                         <li><strong>Process Mapping:</strong> Identified dispatch bottlenecks to improve fleet loading.</li>
                         <li><strong>Audit Control:</strong> Fixed data feed issues affecting KPI reports.</li>
                     </ul>
-                    <div class="anime-scene">
-                        <div class="icon-chart coded-icon" style="height:30px;">
-                            <div class="chart-line" style="animation-delay:0s;"></div>
-                            <div class="chart-line" style="animation-delay:0.2s;"></div>
-                            <div class="chart-line" style="animation-delay:0.4s;"></div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Systems & Projects -->
-        <section id="projects" class="container" aria-labelledby="projects-heading">
-            <h2 id="projects-heading" class="section-title reveal">Technical Systems & Repositories</h2>
-            <div class="filter-bar reveal">
-                <button class="filter-btn active" data-filter="all">All Systems</button>
-                <button class="filter-btn" data-filter="ai">AI & Logic</button>
-                <button class="filter-btn" data-filter="logistics">Logistics</button>
-                <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+        <section id="station-systems" class="scene" data-shot="systems" aria-labelledby="station-systems-title">
+            <div class="scene-caption">
+                <h2 id="station-systems-title">Systems</h2>
+                <p>From the warehouse floor to the code. These are the tools and apps I built.</p>
+            </div>
+        </section>
+
+        <!-- Projects: the same six as the CV, in the same order, then the smaller ones -->
+        <section id="projects" class="container sheet" data-shot="projects" aria-labelledby="projects-heading">
+            <h2 id="projects-heading" class="section-title reveal">Projects</h2>
+            <div class="filter-bar reveal" role="group" aria-label="Show projects">
+                <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-btn" data-filter="live" aria-pressed="false">Live now</button>
+                <button class="filter-btn" data-filter="warehouse" aria-pressed="false">Warehouse</button>
+                <button class="filter-btn" data-filter="web" aria-pressed="false">Apps and websites</button>
             </div>
             <div class="project-grid">
-
-                <!-- Nomimi AI -->
-                <div class="project-card-container reveal" data-tags="ai logic architecture">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div class="card-icon card-icon--ai"></div>
-                            <h3>Nomimi AI</h3>
-                            <div class="card-tech"><span class="tech-mini">Python</span><span class="tech-mini">Experiment</span></div>
-                            <p>An early Python experiment in planning complex systems step by step.</p>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>System Core</h3>
-                            <p>A learning project, still at the idea stage.</p>
-                            <div class="anime-scene"><div class="neural-net"><div class="node" style="animation-delay:0s;"></div><div class="node" style="animation-delay:0.3s;"></div><div class="node" style="animation-delay:0.6s;"></div></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TheResident -->
-                <div class="project-card-container reveal" data-tags="fullstack" data-url="https://theresidentcrew.com">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div class="card-icon card-icon--security"></div>
-                            <h3>TheResidentCrew</h3>
-                            <div class="card-tech"><span class="tech-mini">TypeScript</span><span class="tech-mini">Next.js</span><span class="tech-mini">TailwindCSS</span></div>
-                            <p>A live community website for South Africa, with rooms to rent, safety alerts, local services and a map.</p>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>What it does</h3>
-                            <ul class="card-list"><li>Rooms to rent</li><li>Safety alerts</li><li>Local services and map</li></ul>
-                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">Visit Live Site</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Logistics KPI Dashboard -->
-                <div class="project-card-container reveal" data-tags="react d3 logistics">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div class="card-icon card-icon--chart"></div>
-                            <h3>Logistics KPI Dashboard</h3>
-                            <div class="card-tech"><span class="tech-mini">React</span><span class="tech-mini">D3.js</span></div>
-                            <p>Prototype dashboard for warehouse throughput.</p>
-                            <p style="color:var(--primary);font-weight:700;font-size:0.82rem;margin-top:0.5rem;">Tracks throughput and dwell time</p>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>What it shows</h3>
-                            <ul class="card-list"><li>Interactive D3 Charts</li><li>Throughput and dwell time views</li></ul>
-                            <p style="margin-top:1rem;font-size:0.8rem;color:var(--primary);">Private project</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- The_Gruvs -->
-                <div class="project-card-container reveal" data-tags="fullstack">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div class="card-icon card-icon--event"></div>
-                            <h3>The Gruvs</h3>
-                            <div class="card-tech"><span class="tech-mini">React Native</span><span class="tech-mini">JavaScript</span></div>
-                            <p>An events app that helps people in South African cities find events that match their interests.</p>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>What it does</h3>
-                            <ul class="card-list"><li>Find events</li><li>RSVP and check in</li><li>Map view</li></ul>
-                            <p style="margin-top:1rem;font-size:0.8rem;color:var(--primary);">Private project</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Excellency -->
-                <div class="project-card-container reveal" data-tags="fullstack logistics" data-url="https://excellencyacs.com">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div class="card-icon card-icon--erp"></div>
-                            <h3>Excellency</h3>
-                            <div class="card-tech"><span class="tech-mini">Website</span></div>
-                            <p>A live website where people practise Excel and workplace software by doing it.</p>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>What it does</h3>
-                            <ul class="card-list"><li>Hands-on practice</li><li>From basics to harder tasks</li><li>Progress saved on your device</li></ul>
-                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">Visit Live Site</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CCBSA Pickers Accelerator -->
-                <div class="project-card-container reveal" data-tags="logistics" data-url="https://github.com/TEARN1/CCBSA-Pickers-Accelerator">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div class="card-icon card-icon--forklift"></div>
-                            <h3>CCBSA Pickers Accelerator</h3>
-                            <div class="card-tech"><span class="tech-mini">HTML5</span><span class="tech-mini">CSS3</span><span class="tech-mini">JavaScript</span></div>
-                            <p>A practice tool that taught about 40 Coca-Cola pickers product codes and locations. Covers 136 products.</p>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>How it works</h3>
-                            <ul class="card-list"><li>Five practice modes</li><li>136 product codes</li><li>Works in the browser</li></ul>
-                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">View Repository</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Mariclan Logistics -->
-                <div class="project-card-container reveal" data-tags="logistics" data-url="https://github.com/TEARN1/Mariclan-Logistics">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div class="card-icon card-icon--truck"></div>
-                            <h3>Mariclan Logistics</h3>
-                            <div class="card-tech"><span class="tech-mini">HTML5</span><span class="tech-mini">CSS3</span><span class="tech-mini">JavaScript</span></div>
-                            <p>An early website project (2023) for a trucking and delivery business.</p>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>What it has</h3>
-                            <ul class="card-list"><li>Services</li><li>Questions and answers</li><li>Contact details</li></ul>
-                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">View Repository</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Dr. T.Monyai Medical -->
-                <div class="project-card-container reveal" data-tags="fullstack" data-url="https://github.com/TEARN1/Dr.-T.Monyai-Medical">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div class="card-icon card-icon--medical"></div>
-                            <h3>Dr. T.Monyai Medical Portal</h3>
-                            <div class="card-tech"><span class="tech-mini">JavaScript</span><span class="tech-mini">CSS3</span><span class="tech-mini">Formspree</span></div>
-                            <p>Website design for a medical practice in Tembisa, with services and contact sections.</p>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>What it has</h3>
-                            <ul class="card-list"><li>Appointment section</li><li>Services directory</li><li>Fully responsive design</li></ul>
-                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">View Repository</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CyPee -->
-                <div class="project-card-container reveal" data-tags="fullstack">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div class="card-icon card-icon--db"></div>
-                            <h3>CyPee Student Information</h3>
-                            <div class="card-tech"><span class="tech-mini">TypeScript</span><span class="tech-mini">Tailwind</span><span class="tech-mini">PostgreSQL</span></div>
-                            <p>Student Information System for course planning, performance tracking, and roster administration.</p>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>System Core</h3>
-                            <ul class="card-list"><li>Class scheduling ledger</li><li>Postgres index queries</li><li>Encrypted student files</li></ul>
-                            <p style="margin-top:1rem;font-size:0.8rem;color:var(--primary);">Private project</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Bull Game -->
-                <div class="project-card-container reveal" data-tags="fullstack" data-url="https://github.com/TEARN1/Bull-game-2025-Tearn">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div class="card-icon card-icon--game"></div>
-                            <h3>Bull Game 2025</h3>
-                            <div class="card-tech"><span class="tech-mini">JavaScript</span><span class="tech-mini">HTML5 Canvas</span><span class="tech-mini">Audio API</span></div>
-                            <p>Dynamic arcade game — first entry into high-frequency state updates and canvas animation loops.</p>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>Mechanics</h3>
-                            <ul class="card-list"><li>60FPS animation loop</li><li>Keyboard & touch inputs</li><li>Synthesised sound effects</li></ul>
-                            <button class="btn btn-ghost preview-btn" style="margin-top:1rem;width:100%;font-size:0.8rem;">View Repository</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Roomy -->
-                <div class="project-card-container reveal" data-tags="fullstack">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div class="card-icon card-icon--cloud"></div>
-                            <h3>Roomy (formerly Township OS)</h3>
-                            <div class="card-tech"><span class="tech-mini">Next.js</span><span class="tech-mini">Supabase</span></div>
-                            <p>The earlier version of TheResidentCrew, for finding rooms to rent.</p>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>Infrastructure</h3>
-                            <p>Built with Next.js and Supabase.</p>
-                            <div class="coded-icon icon-cloud"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tank & PD Optimizer -->
-                <div class="project-card-container reveal" data-tags="logic logistics">
-                    <div class="project-card-inner">
-                        <div class="project-card-front card">
-                            <div class="card-icon card-icon--logic"></div>
-                            <h3>Tank & PD Slot Optimizer</h3>
-                            <div class="card-tech"><span class="tech-mini">Rule Engine</span><span class="tech-mini">Logic</span></div>
-                            <p>Rule-engine prototype for sequencing production to cut down on changeovers.</p>
-                        </div>
-                        <div class="project-card-back card">
-                            <h3>Optimization Logic</h3>
-                            <p>Automated slotting logic based on SKU high-velocity demand curves to minimise tank swaps.</p>
-                        </div>
-                    </div>
-                </div>
-
+                <article class="project card reveal" data-tags="live web">
+                    <img class="project-shot" src="assets/projects/resident.webp" width="960" height="540" loading="lazy" alt="Home page of TheResidentCrew, with a suburb search and a live neighbourhood map">
+                    <p class="project-badge">Live</p>
+                    <h3>TheResidentCrew</h3>
+                    <p>Rooms to rent, safety alerts and local services, on the web and Android.</p>
+                    <div class="card-tech"><span class="tech-mini">Next.js</span><span class="tech-mini">TypeScript</span></div>
+                    <a class="project-link" href="https://theresidentcrew.com" target="_blank" rel="noopener noreferrer" aria-label="Visit the website: TheResidentCrew (opens in a new tab)">Visit the website</a>
+                </article>
+                <article class="project card reveal" data-tags="warehouse">
+                    <img class="project-shot" src="assets/projects/picker.webp" width="960" height="540" loading="lazy" alt="A practice question asking for the code of a product, with a timer and points">
+                    <p class="project-badge">Used at work</p>
+                    <h3>Picker training tool</h3>
+                    <p>Five practice modes for 136 product codes. Used by about 40 pickers at Coca-Cola.</p>
+                    <div class="card-tech"><span class="tech-mini">React</span><span class="tech-mini">Tailwind CSS</span></div>
+                    <a class="project-link" href="https://github.com/TEARN1/CCBSA-Pickers-Accelerator" target="_blank" rel="noopener noreferrer" aria-label="See the code: Picker training tool (opens in a new tab)">See the code</a>
+                </article>
+                <article class="project card reveal" data-tags="live web warehouse">
+                    <img class="project-shot" src="assets/projects/excellency.webp" width="960" height="540" loading="lazy" alt="Home page of Excellency, with a button to start a short task">
+                    <p class="project-badge">Live</p>
+                    <h3>Excellency</h3>
+                    <p>A website where people practise Excel and workplace software by doing it.</p>
+                    <div class="card-tech"><span class="tech-mini">React</span><span class="tech-mini">TypeScript</span></div>
+                    <a class="project-link" href="https://excellencyacs.com" target="_blank" rel="noopener noreferrer" aria-label="Visit the website: Excellency (opens in a new tab)">Visit the website</a>
+                </article>
+                <article class="project card reveal" data-tags="web">
+                    <img class="project-shot" src="assets/projects/ipac.webp" width="960" height="540" loading="lazy" alt="The race clock running, with a button for each runner">
+                    <p class="project-badge">Works offline</p>
+                    <h3>Ivory Park Athletics Club app</h3>
+                    <p>Times runners and maps routes for the club, even without a signal. Over 200 automated tests.</p>
+                    <p class="project-note">Shown with sample runners.</p>
+                    <div class="card-tech"><span class="tech-mini">React</span><span class="tech-mini">TypeScript</span><span class="tech-mini">Node.js</span></div>
+                    <a class="project-link" href="https://github.com/TEARN1/Ivory-Park-Athletics-Club" target="_blank" rel="noopener noreferrer" aria-label="See the code: Ivory Park Athletics Club app (opens in a new tab)">See the code</a>
+                </article>
+                <article class="project card reveal" data-tags="warehouse">
+                    <img class="project-shot" src="assets/projects/stock.webp" width="960" height="540" loading="lazy" alt="Stock rotation tasks, each showing where to move the stock and the time left">
+                    <p class="project-badge">Stock control</p>
+                    <h3>Stock rotation app</h3>
+                    <p>Shows which expiring stock to check first, and logs each check.</p>
+                    <p class="project-note">Shown with sample stock.</p>
+                    <div class="card-tech"><span class="tech-mini">React</span><span class="tech-mini">Node.js</span><span class="tech-mini">SQL</span></div>
+                    <a class="project-link" href="https://github.com/TEARN1/Smart-Stock-Rotation-FEFO-Audit-Engine" target="_blank" rel="noopener noreferrer" aria-label="See the code: Stock rotation app (opens in a new tab)">See the code</a>
+                </article>
+                <article class="project card reveal" data-tags="web">
+                    <div class="project-shot project-shot--name" aria-hidden="true">The Gruvs</div>
+                    <p class="project-badge">Events app</p>
+                    <h3>The Gruvs</h3>
+                    <p>Helps people in South African cities find events that match their interests.</p>
+                    <div class="card-tech"><span class="tech-mini">React Native</span><span class="tech-mini">JavaScript</span></div>
+                    <p class="project-note">Private code</p>
+                </article>
             </div>
+            <details class="more-projects card reveal">
+                <summary>Smaller and earlier projects</summary>
+                <ul>
+                    <li class="project" data-tags="warehouse web"><strong>Mariclan Logistics</strong><span>A 2023 website for a trucking and delivery business.</span><a class="project-link" href="https://github.com/TEARN1/Mariclan-Logistics" target="_blank" rel="noopener noreferrer" aria-label="See the code: Mariclan Logistics (opens in a new tab)">See the code</a></li>
+                    <li class="project" data-tags="web"><strong>Dr. T.Monyai Medical</strong><span>A website design for a doctor in Tembisa.</span><a class="project-link" href="https://github.com/TEARN1/Dr.-T.Monyai-Medical" target="_blank" rel="noopener noreferrer" aria-label="See the code: Dr. T.Monyai Medical (opens in a new tab)">See the code</a></li>
+                    <li class="project" data-tags="web"><strong>Khulani Pre-School</strong><span>A website for a pre-school.</span><a class="project-link" href="https://github.com/TEARN1/Khulani-Pre-School" target="_blank" rel="noopener noreferrer" aria-label="See the code: Khulani Pre-School (opens in a new tab)">See the code</a></li>
+                    <li class="project" data-tags="web"><strong>Bull Game 2025</strong><span>An arcade game in the browser, with keyboard and touch controls.</span><a class="project-link" href="https://github.com/TEARN1/Bull-game-2025-Tearn" target="_blank" rel="noopener noreferrer" aria-label="See the code: Bull Game 2025 (opens in a new tab)">See the code</a></li>
+                    <li class="project" data-tags="web"><strong>CyPee Student Information</strong><span>Course planning and class lists for a school. Private code.</span></li>
+                    <li class="project" data-tags="web"><strong>Roomy</strong><span>The earlier version of TheResidentCrew.</span></li>
+                    <li class="project" data-tags="warehouse"><strong>Logistics KPI Dashboard</strong><span>A prototype that charts warehouse throughput and waiting time. Private code.</span></li>
+                    <li class="project" data-tags="warehouse"><strong>Tank and Slot Optimizer</strong><span>A prototype that orders production to cut down on changeovers.</span></li>
+                    <li class="project" data-tags="other"><strong>Nomimi AI</strong><span>An early Python experiment in planning step by step.</span></li>
+                </ul>
+            </details>
         </section>
 
         <!-- Education -->
-        <section id="education" class="container" aria-labelledby="education-heading">
+        <section id="education" class="container sheet" data-shot="training" aria-labelledby="education-heading">
             <h2 id="education-heading" class="section-title reveal">Education & Certifications</h2>
-            <div class="career-grid">
+            <div class="career-grid training-grid">
                 <div class="card reveal">
-                    <h3>GenAI for Software Engineers</h3>
-                    <p style="color:var(--primary);">WeThinkCode_ | 2026</p>
-                    <div class="anime-scene"><div class="neural-net"><div class="node"></div><div class="node" style="animation-delay:0.2s;"></div><div class="node" style="animation-delay:0.4s;"></div></div></div>
+                    <canvas class="training-object" data-object="laptop" role="img" aria-label="A laptop with code and an AI assistant"></canvas>
+                    <h3>GenAI Course for Software Engineers</h3>
+                    <p class="card-meta">WeThinkCode_ | 2026</p>
                 </div>
                 <div class="card reveal">
-                    <h3>Full-Stack Development Certification</h3>
-                    <p style="color:var(--primary);">IT Varsity / FNB App Academy | 2025</p>
-                    <div class="anime-scene"><div class="stack-layers"><div class="layer" style="background:#7000ff;"></div><div class="layer" style="background:#00f2ff;"></div><div class="layer" style="background:#fff;"></div></div></div>
+                    <canvas class="training-object" data-object="desk" role="img" aria-label="A website on a screen and on a phone"></canvas>
+                    <h3>Full Stack Development</h3>
+                    <p class="card-meta">FNB App Academy | 32 credits | 2025</p>
                 </div>
                 <div class="card reveal">
-                    <h3>Data Engineering & ML on Azure</h3>
-                    <p style="color:var(--primary);">Microsoft | 2024</p>
-                    <div class="anime-scene"><div class="cloud-flow"></div><div class="data-particle"></div></div>
+                    <canvas class="training-object" data-object="data" role="img" aria-label="A server cabinet sending data to storage"></canvas>
+                    <h3>Data Engineering on Azure</h3>
+                    <p class="card-meta">Microsoft | 2024 | With data in Azure Machine Learning</p>
                 </div>
                 <div class="card reveal">
+                    <canvas class="training-object" data-object="chart" role="img" aria-label="A bar chart and a magnifying glass"></canvas>
+                    <h3>Data Analytics Virtual Internship</h3>
+                    <p class="card-meta">Oasis Infobyte | In progress, to January 2027</p>
+                </div>
+                <div class="card reveal">
+                    <canvas class="training-object" data-object="books" role="img" aria-label="Four books and a coffee cup"></canvas>
+                    <h3>Four Developer Certificates</h3>
+                    <p class="card-meta">freeCodeCamp | 2023 | About 300 hours each</p>
+                </div>
+                <div class="card reveal">
+                    <canvas class="training-object" data-object="clipboard" role="img" aria-label="A clipboard with a checklist and a hard hat"></canvas>
+                    <h3>National Certificate: Management</h3>
+                    <p class="card-meta">NQF Level 3 | 2026</p>
+                </div>
+                <div class="card reveal">
+                    <canvas class="training-object" data-object="forklift" role="img" aria-label="A forklift lifting a pallet"></canvas>
                     <h3>National Certificate: Freight Handling</h3>
-                    <p style="color:var(--primary);">TETA | 2025</p>
-                    <div class="anime-scene"><div class="forklift-anime"><div class="forklift-body"></div><div class="forklift-mast"></div><div class="forklift-fork"></div></div></div>
+                    <p class="card-meta">TETA | NQF Level 3 | 2025</p>
                 </div>
-                <div class="card reveal">
-                    <h3>National Certificate in Management</h3>
-                    <p style="color:var(--primary);">NQF Level 3 | Completed 2026</p>
-                    <div class="anime-scene"><div class="coded-icon icon-brain"></div></div>
-                </div>
+                <p class="card matric reveal">National Senior Certificate (Matric)</p>
+            </div>
+        </section>
+
+        <section id="station-dispatch" class="scene" data-shot="dispatch" aria-labelledby="station-dispatch-title">
+            <div class="scene-caption">
+                <h2 id="station-dispatch-title">Dispatch</h2>
+                <p>One light for each of about 300 healthcare sites. I planned their daily supply and captured the orders in SAP.</p>
+            </div>
+        </section>
+
+        <section id="station-loading" class="scene scene-story" data-shot="loading" aria-labelledby="station-loading-title">
+            <div class="scene-caption">
+                <h2 id="station-loading-title">On its way</h2>
+                <p>The same crate you followed in from the road is loaded, and leaves for its site.</p>
             </div>
         </section>
 
         <!-- Contact -->
-        <section id="contact" class="container" aria-labelledby="contact-heading">
+        <section id="contact" class="container sheet" data-shot="delivered" aria-labelledby="contact-heading">
             <h2 id="contact-heading" class="section-title reveal">Get In Touch</h2>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;align-items:start;">
                 <div class="card reveal">
@@ -543,17 +415,17 @@
     <button id="back-to-top" aria-label="Back to Top" title="Back to Top">↑</button>
 
     <!-- Chatbot -->
-    <button id="chatbot-btn" aria-label="Open AI Assistant" title="Ask AI Assistant">💬</button>
-    <div class="chat-window" id="chat-window">
+    <button id="chatbot-btn" aria-label="Ask about Asemahle" title="Ask about Asemahle" aria-expanded="false" aria-controls="chat-window">💬</button>
+    <div class="chat-window" id="chat-window" role="dialog" aria-label="Ask about Asemahle">
         <div class="chat-header">
-            <span>AI Assistant</span>
-            <span style="cursor:pointer;" id="close-chat" aria-label="Close Chat">✕</span>
+            <span>Ask about Asemahle</span>
+            <button type="button" id="close-chat" aria-label="Close chat">✕</button>
         </div>
-        <div class="chat-messages" id="chat-messages">
-            <div class="chat-msg bot">Hello! I can answer questions about Asemahle's skills, experience, or projects.</div>
+        <div class="chat-messages" id="chat-messages" aria-live="polite">
+            <div class="chat-msg bot">Hello! Ask me anything about Asemahle's work, projects and skills. I answer from the CV and this site.</div>
         </div>
         <div class="chat-input-area">
-            <input type="text" id="chat-input" placeholder="Ask something..." aria-label="Chat Message">
+            <input type="text" id="chat-input" placeholder="Ask something..." aria-label="Your question" maxlength="400" autocomplete="off">
             <button id="chat-send">Send</button>
         </div>
     </div>
@@ -564,18 +436,10 @@
         <div class="cp-results" id="cp-results"></div>
     </div>
 
-    <!-- Logistics Terminal (bottom corner) -->
-    <div class="logistics-terminal" id="logistics-terminal">
-        <div class="terminal-line">SYSTEM BOOT SUCCESSFUL <span class="status-tag">ACTIVE</span></div>
-        <div class="terminal-line">MSD 365 MASTER DATA SYNC... <span class="status-tag">OK</span></div>
-        <div class="terminal-line">BLUE YONDER ENGINE... <span class="status-tag">READY</span></div>
-        <div class="terminal-line">INVENTORY AUDIT... <span class="status-tag">STABLE</span></div>
-    </div>
-
     <footer class="container" style="margin-top:5rem;padding:2rem 0;border-top:1px solid rgba(255,255,255,0.05);font-family:'Courier Prime',monospace;font-size:0.75rem;color:var(--text-muted);">
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
             <div>
-                <p>&copy; 2026 ASEMAHLE NKWALI | JUNIOR FRONT-END DEVELOPER</p>
+                <p>&copy; 2026 ASEMAHLE NKWALI | JUNIOR SOFTWARE DEVELOPER</p>
                 <p style="margin-top:0.5rem;">BUILT FOR OPERATIONAL CLARITY & SYSTEMIC EFFICIENCY.</p>
             </div>
             <div style="text-align:right;">

@@ -1,4 +1,12 @@
-import { setGalaxyState, updateStarColors, rebuildShapes, setTargetSpeed, getTargetSpeed, takeScreenshot } from './galaxy.js';
+import { initChatbot } from './chat.js';
+// The 3D background loads on its own, so the page still works without it. People who
+// ask their device for less motion get a still picture instead (see css/story.css).
+let galaxy = null;
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.classList.add('still');
+else import('./galaxy.js').then(m => { galaxy = m; galaxy.setDark(isDarkMode); return m.firstPicture; }).then(() => document.body.classList.add('lit')).catch(err => {
+    console.warn('3D scene not available:', err.message);
+    document.body.classList.add('still');
+});
 
 // --- THEME DATA ---
 const themes = {
@@ -14,19 +22,16 @@ let isDarkMode = true;
 
 // --- INITIALIZATION ---
 document.addEventListener('DOMContentLoaded', () => {
-    emailjs.init("wZ2bF3cSKuEfDbcsu"); // Initialize with your key
     initTheme();
     initCursor();
     initScrollReveal();
     initInteraction();
     initChatbot();
     initForms();
-    initPreloader();
     initCommandPalette();
     initClock();
     initScrollProgress();
     initProjectFilters();
-    initHeroLog();
 });
 
 // --- SESSION ANALYTICS DATA ---
@@ -38,23 +43,22 @@ const sessionData = {
 // --- PROJECT FILTERS ---
 function initProjectFilters() {
     const btns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.project-card-container');
+    const cards = document.querySelectorAll('#projects .project');
+    const more = document.querySelector('.more-projects');
 
     btns.forEach(btn => {
         btn.addEventListener('click', () => {
-            btns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            btns.forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn); });
 
             const filter = btn.getAttribute('data-filter');
 
             cards.forEach(card => {
-                const tags = card.getAttribute('data-tags') || '';
-                if(filter === 'all' || tags.includes(filter)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
+                card.hidden = filter !== 'all' && !card.dataset.tags.split(' ').includes(filter);
             });
+            // The smaller projects open by themselves when the filter finds some there
+            const found = more.querySelectorAll('.project:not([hidden])').length;
+            more.hidden = !found;
+            more.open = filter !== 'all' && found > 0;
             playSound('click');
         });
     });
@@ -80,25 +84,6 @@ function initClock() {
     };
     setInterval(update, 1000);
     update();
-}
-
-// --- HERO LOG ---
-function initHeroLog() {
-    const log = document.getElementById('hero-log');
-    if (!log) return;
-    const messages = [
-        "INITIALIZING ASEMAHLE.OS...",
-        "LOADING LOGISTICS KERNEL...",
-        "SYNCING MSD 365 MASTER DATA...",
-        "ESTABLISHING FULL-STACK UPLINK...",
-        "SYSTEM OPTIMIZED. WELCOME."
-    ];
-    let i = 0;
-    const interval = setInterval(() => {
-        log.innerText = messages[i];
-        i++;
-        if(i >= messages.length) clearInterval(interval);
-    }, 900);
 }
 
 // --- COMMAND PALETTE ---
@@ -174,21 +159,21 @@ function applyTheme() {
     target.setProperty('--letter-spacing', theme.spacing);
 
     if (isDarkMode) {
-        target.setProperty('--primary', '#00f2ff');
-        target.setProperty('--secondary', '#a855f7');
-        target.setProperty('--accent-color', '#00f2ff');
-        target.setProperty('--text-main', '#f8fafc');
-        target.setProperty('--text-muted', '#94a3b8');
-        target.setProperty('--glass-bg', 'rgba(13, 14, 28, 0.88)');
+        target.setProperty('--primary', '#6fd6e6');
+        target.setProperty('--secondary', '#ffc878');
+        target.setProperty('--accent-color', '#ffc878');
+        target.setProperty('--text-main', '#f6efe2');
+        target.setProperty('--text-muted', '#bcc8cc');
+        target.setProperty('--glass-bg', 'rgba(10, 23, 29, 0.93)');
         target.setProperty('--bg-gradient', 'radial-gradient(circle at center, #06050b 0%, #000000 100%)');
-        target.setProperty('--bg-panel', 'rgba(13, 14, 28, 0.88)');
+        target.setProperty('--bg-panel', 'rgba(10, 23, 29, 0.93)');
         target.setProperty('--btn-text-hover', '#000000');
-        target.setProperty('--btn-shadow', '0 0 28px rgba(0, 242, 255, 0.4)');
+        target.setProperty('--btn-shadow', '0 6px 20px rgba(0, 0, 0, 0.35)');
         target.setProperty('--input-bg', 'rgba(0, 0, 0, 0.45)');
     } else {
-        target.setProperty('--primary', '#0284c7');
-        target.setProperty('--secondary', '#7c3aed');
-        target.setProperty('--accent-color', '#0284c7');
+        target.setProperty('--primary', '#0c6675');
+        target.setProperty('--secondary', '#a05a10');
+        target.setProperty('--accent-color', '#0c6675');
         target.setProperty('--text-main', '#0f172a');
         target.setProperty('--text-muted', '#475569');
         target.setProperty('--glass-bg', 'rgba(255, 255, 255, 0.93)');
@@ -199,9 +184,8 @@ function applyTheme() {
         target.setProperty('--input-bg', 'rgba(240, 244, 248, 0.95)');
     }
 
-    setGalaxyState(currentBrand, isDarkMode);
-    updateStarColors(isDarkMode ? theme.stars : [0xffffff, 0x0284c7, 0x7c3aed], isDarkMode);
-    rebuildShapes(currentBrand, theme, isDarkMode);
+    document.body.classList.toggle('light', !isDarkMode);
+    galaxy?.setDark(isDarkMode);
 }
 
 // --- CURSOR ---
@@ -225,6 +209,14 @@ function initCursor() {
         el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
     });
 }
+
+// --- 3D OBJECTS IN EDUCATION: loaded when the reader gets close ---
+const education = document.getElementById('education');
+if (education) new IntersectionObserver((list, watch) => {
+    if (!list.some(e => e.isIntersecting)) return;
+    watch.disconnect();
+    import('./training.js').catch(e => { console.warn('Education objects not available:', e.message); education.classList.add('no-objects'); });
+}, { rootMargin: '1200px' }).observe(education);
 
 // --- SCROLL REVEAL ---
 function initScrollReveal() {
@@ -255,7 +247,7 @@ function initInteraction() {
     }
 
     // 3D Tilt on Cards
-    const cards = document.querySelectorAll('.card:not(.project-card-front):not(.project-card-back), .project-card-container');
+    const cards = document.querySelectorAll('.card:not(.more-projects)');
     cards.forEach(card => {
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
@@ -285,29 +277,13 @@ function initInteraction() {
         });
     });
 
-    // Flip Cards
-    document.querySelectorAll('.project-card-container').forEach(container => {
-        container.addEventListener('click', (e) => {
-            if(e.target.tagName === 'A' || e.target.classList.contains('preview-btn')) {
-                // If it is the view repository button, navigate to the URL directly
-                const url = container.getAttribute('data-url');
-                if (url && url !== '#') {
-                    window.open(url, '_blank', 'noopener,noreferrer');
-                }
-                return;
-            }
-            container.classList.toggle('flipped');
-            playSound('click');
-        });
-    });
-
     // Warp speed toggle & smooth scroll flow
     const warpBtn = document.getElementById('warpBtn');
     if (warpBtn) {
         warpBtn.addEventListener('click', (e) => {
             e.preventDefault();
             // 1. Engage high warp speed
-            setTargetSpeed(10.0);
+            galaxy?.setTargetSpeed(5);
             
             // 2. Smoothly scroll to projects section
             const targetSection = document.getElementById('projects');
@@ -317,27 +293,25 @@ function initInteraction() {
             
             // 3. Decelerate back to normal speed after scroll finishes (1.2 seconds)
             setTimeout(() => {
-                setTargetSpeed(0.2);
+                galaxy?.setTargetSpeed(1);
             }, 1200);
             playSound('click');
         });
     }
 
-    // Hamburger Menu Mobile
-    const hamburger = document.getElementById('hamburger-btn');
-    const navLinks = document.querySelector('.nav-links');
-    if (hamburger && navLinks) {
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            hamburger.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
-        });
-        // Close menu on click link
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                hamburger.textContent = '☰';
-            });
-        });
+    // Phone menu
+    const menuButton = document.getElementById('hamburger-btn'), menu = document.querySelector('.nav-links');
+    if (menuButton && menu) {
+        const show = open => {
+            menu.classList.toggle('active', open);
+            menuButton.textContent = open ? '✕' : '☰';
+            menuButton.setAttribute('aria-expanded', open);
+            menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        };
+        menuButton.addEventListener('click', () => show(!menu.classList.contains('active')));
+        menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => show(false)));
+        document.addEventListener('click', e => { if (!e.target.closest('nav')) show(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('active')) { show(false); menuButton.focus(); } });
     }
 }
 
@@ -363,49 +337,6 @@ function playSound(type) {
     }
 }
 
-// --- CHATBOT ---
-function initChatbot() {
-    const btn = document.getElementById('chatbot-btn');
-    const win = document.getElementById('chat-window');
-    const input = document.getElementById('chat-input');
-    const send = document.getElementById('chat-send');
-    const messages = document.getElementById('chat-messages');
-
-    btn.addEventListener('click', () => win.classList.toggle('open'));
-    document.getElementById('close-chat').addEventListener('click', () => win.classList.remove('open'));
-
-    function addMsg(text, sender) {
-        const div = document.createElement('div');
-        div.className = `chat-msg ${sender}`; div.textContent = text;
-        messages.appendChild(div); messages.scrollTop = messages.scrollHeight;
-    }
-
-    function handleChat() {
-        const text = input.value.trim();
-        if(!text) return;
-        addMsg(text, 'user'); input.value = '';
-        setTimeout(() => addMsg(getAIResponse(text), 'bot'), 400);
-    }
-
-    send.addEventListener('click', handleChat);
-    input.addEventListener('keypress', (e) => e.key === 'Enter' && handleChat());
-}
-
-function getAIResponse(input) {
-    const text = input.toLowerCase();
-    if (text.includes('who') || text.includes('name')) return "I am Asemahle Nkwali's digital assistant. He is a junior front-end developer based in Midrand, with a background in planning, stock control and warehousing.";
-    if (text.includes('skill') || text.includes('stack')) return "He works with JavaScript, TypeScript, React, Next.js and SQL, and has used MS Dynamics 365, SAP, Blue Yonder and Outperform at work.";
-    if (text.includes('contact') || text.includes('email')) return "You can reach him at asemahlenkwali@gmail.com or +27 68 820 3806. He worked at CCBSA until August 2026 and is available immediately.";
-    if (text.includes('certification') || text.includes('cert')) return "Asemahle is certified in GenAI (WeThinkCode_), Data Engineering on Azure (Microsoft), and holds a National Certificate in Management (NQF 3).";
-    if (text.includes('coke') || text.includes('coca-cola') || text.includes('bottle') || text.includes('picker')) return "At Coca-Cola, Asemahle built the CCBSA Pickers Accelerator (used by about 40 pickers), a planning tool the team used during a system change, and an expiry tracker for supervisors.";
-    if (text.includes('resident')) return "TheResidentCrew is a live community website with rooms to rent, safety alerts and local services: theresidentcrew.com.";
-    if (text.includes('gruv')) return "The Gruvs is an events app that helps people find events that match their interests.";
-    if (text.includes('excel')) return "Excellency is a live website where people practise Excel and workplace software: excellencyacs.com.";
-    if (text.includes('project') || text.includes('system') || text.includes('repo')) return "Some of his notable projects include TheResidentCrew, Excellency, the CCBSA Pickers Accelerator, The Gruvs, Mariclan Logistics and Bull Game 2025.";
-    if (text.includes('joke')) return "Why do programmers prefer dark mode? Because light attracts bugs.";
-    return "I'm not sure about that, but you should check out TheResidentCrew, Excellency or the tools he built at CCBSA.";
-}
-
 // --- FORMS ---
 function initForms() {
     const form = document.querySelector('.contact-form');
@@ -418,7 +349,7 @@ function initForms() {
 
         if(!name || !email || !message) return alert("Please fill in required fields.");
 
-        btn.innerText = "Transmitting...";
+        btn.innerText = "Sending...";
         btn.disabled = true;
 
         const duration = Math.floor((Date.now() - sessionData.startTime) / 1000);
@@ -429,35 +360,21 @@ function initForms() {
             message: message
         };
 
-        emailjs.send('service_07w6w6d', 'template_dpzjmqc', templateParams)
+        const failed = () => Promise.reject(new Error('The email helper did not load'));
+        window.emailjs?.init("wZ2bF3cSKuEfDbcsu");
+        (window.emailjs ? emailjs.send('service_07w6w6d', 'template_dpzjmqc', templateParams) : failed())
             .then(() => {
-                btn.innerText = "Transmission Sent";
+                btn.innerText = "Message sent";
                 form.reset();
                 setTimeout(() => { btn.innerText = "Send Message"; btn.disabled = false; }, 3000);
             })
             .catch((err) => {
                 console.error("EmailJS Error:", err);
-                btn.innerText = "Transmission Failed";
-                btn.style.background = "#ff0000";
-                setTimeout(() => { btn.innerText = "Send Message"; btn.disabled = false; btn.style.background = ""; }, 3000);
+                btn.innerText = "Not sent. Please email me";
+                btn.style.background = "#b3261e"; btn.style.color = "#fff";
+                setTimeout(() => { btn.innerText = "Send Message"; btn.disabled = false; btn.style.background = btn.style.color = ""; }, 5000);
             });
     });
 }
 
 // --- PRELOADER ---
-function initPreloader() {
-    window.addEventListener('load', () => {
-        const preloader = document.getElementById('preloader');
-        const bar = document.getElementById('progress-bar');
-        if(bar) bar.style.width = '100%';
-        setTimeout(() => {
-            if (preloader) {
-                preloader.style.opacity = '0';
-                setTimeout(() => {
-                    preloader.style.display = 'none';
-                    document.body.classList.remove('locked');
-                }, 800);
-            }
-        }, 1500);
-    });
-}
